@@ -186,7 +186,8 @@ importing.
 - A `completed` competition places every competed athlete with a result. An
   athlete without a `TotalKg`, or without a score in a RIS contest, stays
   unplaced.
-- When the source publishes no places, place by the contest's rule and say so.
+- When the source publishes no places, place by the contest's rule, and tell the
+  reviewer before the import.
 - Leave it empty while the competition is `live`, and fill it when it moves to
   `completed`.
 

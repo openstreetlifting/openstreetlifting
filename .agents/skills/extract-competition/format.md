@@ -64,7 +64,7 @@ The place is the official result, so it comes from the source and nothing else.
 - Copy each place as published, ties included. Never reorder it.
 - Check every place against the source's totals and published RIS. When they disagree, keep the published place and report the disagreement, so the user can tell the organiser before importing.
 - The contest is the one the organiser placed. When the source places men and women apart, or by weight class, the entries must match those contests.
-- When the source publishes no places, place by the contest's rule (`TotalKg` or published RIS, higher first) and say so in the PR. Ties share a place unless the source breaks them.
+- When the source publishes no places, place by the contest's rule (`TotalKg` or published RIS, higher first). Ties share a place unless the source breaks them. Before opening the PR, tell the user which contests you placed this way, so they can check with the organiser; the PR body does not mention it.
 - When the source places a lifter we record as `disqualified`, keep the source's order for the others and renumber from 1.
 
 ### Country
