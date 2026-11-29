@@ -17,7 +17,6 @@ export default {
   Rankings: 'Rankingi',
   Competitions: 'Zawody',
   Federations: 'Federacje',
-  Countries: 'Kraje',
   Documentation: 'Dokumentacja',
   Contact: 'Kontakt',
   Privacy: 'Prywatność',
@@ -28,49 +27,28 @@ export default {
   'Open menu': 'Otwórz menu',
   'Close menu': 'Zamknij menu',
   'Performance over time': 'Wyniki w czasie',
-  Performance: 'Wynik',
   Event: 'Format',
   Best: 'Najlepszy',
-  on: 'z',
-  at: 'na zawodach',
   Date: 'Data',
-  'One result recorded. A trend will appear after another competition.':
-    'Na razie jeden wynik. Trend pojawi się po kolejnych zawodach.',
-  'RIS scores are shown as recorded; formula editions and reported scores may differ.':
-    'Wyniki RIS są wyświetlane zgodnie z zapisem; wersje wzoru i opublikowane wartości mogą się różnić.',
   'Lift balance': 'Balans bojów',
   'About lift balance': 'O balansie bojów',
   'Lift balance compared with other athletes in {category}':
     'Balans bojów w porównaniu z innymi zawodnikami w {category}',
   'Lift shares of best total': 'Udział bojów w najlepszym wyniku',
+  'Share of total': 'Udział w sumie',
+  Difference: 'Różnica',
   'Total by bodyweight': 'Suma według masy ciała',
-  'About total by bodyweight': 'O sumie według masy ciała',
-  'Each point is an athlete with a recorded bodyweight. The lines show the total needed for a RIS of 100 at each bodyweight, using the {year} edition.':
-    'Każdy punkt to zawodnik z zapisaną masą ciała. Linie pokazują sumę potrzebną do RIS 100 przy każdej masie ciała, według edycji {year}.',
-  'Points above their line scored more than 100 RIS.':
-    'Punkty powyżej swojej linii mają ponad 100 RIS.',
   'RIS 100, {sex}': 'RIS 100, {sex}',
   'Total by bodyweight for {count} athletes, {above} of them above a RIS of 100.':
     'Suma według masy ciała dla {count} zawodników, z czego {above} powyżej RIS 100.',
   Edition: 'Edycja',
-  'In this competition, RIS is recomputed with the current formula.':
-    'W tych zawodach RIS jest przeliczany według aktualnego wzoru.',
-  'In this competition, RIS scores are shown as published.':
-    'W tych zawodach wyniki RIS są pokazane tak, jak je opublikowano.',
   'Plots each lift as a proportion of the athlete’s best total ({total} {unit}, {competition}) against the mean proportion of {count} {category} athletes. Outward deviation indicates emphasis on that lift.':
     'Przedstawia każdy bój jako udział w najlepszym wyniku łącznym zawodnika ({total} {unit}, {competition}) na tle średniego udziału {count} zawodników w kategorii {category}. Odchylenie na zewnątrz oznacza większy nacisk na ten bój.',
-  'Plots each lift as a proportion of the athlete’s best total ({total} {unit}, {competition}).':
-    'Przedstawia każdy bój jako udział w najlepszym wyniku łącznym zawodnika ({total} {unit}, {competition}).',
   '{class} class': 'Kategoria {class}',
   Reference: 'Odniesienie',
   '{movement}: {share} of total, reference {average}':
     '{movement}: {share} totalu, odniesienie {average}',
-  'of total · reference {average}': 'totalu · odniesienie {average}',
   'of total': 'totalu',
-  'Too few athletes in this weight class to compare.':
-    'Za mało zawodników w tej kategorii wagowej, aby porównać.',
-  'A completed MPDS competition is needed to show lift balance.':
-    'Do pokazania balansu potrzebne są ukończone zawody MPDS.',
   'Match these movements exactly': 'Wybierz dokładny zestaw bojów',
   'Clear movements': 'Wyczyść wybór bojów',
   'Clear selection': 'Wyczyść wybór',
@@ -83,7 +61,6 @@ export default {
   Athlete: 'Zawodnik',
   Total: 'Suma',
   'Classic Total': 'Suma Classic',
-  Name: 'Nazwisko',
   Sex: 'Płeć',
   Class: 'Kategoria',
   'Streetlifting rankings': 'Rankingi streetliftingu',
@@ -96,9 +73,9 @@ export default {
   Year: 'Rok',
   'All Classes': 'Wszystkie kategorie',
   'Sort by': 'Sortuj według',
-  'Sort by {sort}': 'Sortuj według {sort}',
-  'Also found in other events: {athletes}': 'Znaleziono też w innych formatach: {athletes}',
-  'Show every event': 'Pokaż wszystkie formaty',
+  'By {sort}': 'Według {sort}',
+  'By class': 'Według kategorii',
+  'By index': 'Według wskaźnika',
   'Streetlifting competition results': 'Wyniki zawodów streetliftingowych',
   'Streetlifting competitions': 'Zawody streetliftingowe',
   'Hey! Those competitions are currently running': 'Hej! Te zawody właśnie trwają',
@@ -110,7 +87,6 @@ export default {
     'Aby uzyskać informacje na temat swoich danych osobowych lub poprosić o usunięcie nazwiska, wyślij wiadomość e-mail na adres {email}. Prosimy o zachowanie poufności tych wniosków. Więcej informacji znajdziesz w {privacyNotice}.',
   'privacy notice': 'polityce prywatności',
   'Join the server': 'Dołącz do serwera',
-  'Streetlifting by country': 'Streetlifting według krajów',
   Country: 'Kraj',
   Athletes: 'Zawodnicy',
   Upcoming: 'Nadchodzące',
@@ -242,11 +218,10 @@ export default {
   'Next page': 'Następna strona',
   Next: 'Następna',
   Category: 'Kategoria',
-  'Total, {unit}': 'Suma, {unit}',
   'RIS 100 benchmark': 'Poziom odniesienia RIS 100',
   Bodyweight: 'Masa ciała',
-  'Bodyweight, {unit}': 'Masa ciała, {unit}',
   Age: 'Wiek',
+  Weight: 'Waga',
   'Hover or touch to inspect a performance. With the chart focused, use the left and right arrow keys to browse performances, Home or End to jump, Enter to select, and Escape to clear the selection.':
     'Najedź kursorem lub dotknij punktu, aby sprawdzić wynik. Gdy wykres jest aktywny, przeglądaj wyniki strzałkami w lewo i w prawo. Klawisze Home i End przenoszą na początek i koniec, Enter wybiera wynik, a Escape czyści wybór.',
   'Figure 1.': 'Rysunek 1.',
@@ -255,16 +230,6 @@ export default {
   'No recorded performances are available for this category.':
     'Brak zapisanych wyników w tej kategorii.',
   'Selected performances': 'Wybrane wyniki',
-  'What a RIS score is and where it came from': 'Czym jest wynik RIS i skąd pochodzi',
-  'What is RIS?': 'Czym jest RIS?',
-  'The Relative Index for Streetlifting (RIS) provides the definitive method for comparing Streetlifting athletes across weight classes within the same gender. Developed specifically for All-4 competitions, this scoring system normalizes strength performance using comprehensive data from elite competitors. Updated annually to reflect evolving standards, RIS offers a fair benchmark for athletes, coaches, and competition organizers worldwide.':
-    'Relative Index for Streetlifting (RIS) służy do porównywania zawodników streetliftingu z różnych kategorii wagowych w obrębie tej samej płci. System opracowano z myślą o zawodach MPDS. Normalizuje wyniki siłowe na podstawie szerokiego zbioru danych czołowych zawodników. Coroczne aktualizacje uwzględniają rozwój poziomu sportowego, zapewniając wspólny punkt odniesienia zawodnikom, trenerom i organizatorom na całym świecie.',
-  'We recalculate RIS with the current formula, so scores may differ from published results.':
-    'Przeliczamy RIS według bieżącego wzoru, dlatego wyniki mogą różnić się od opublikowanych.',
-  'When bodyweight is missing, we estimate it from the published RIS where possible. Otherwise, we keep the reported score, marked {mark}.':
-    'W przypadku braku danych dotyczących masy ciała szacujemy ją na podstawie opublikowanych danych RIS, o ile to możliwe. W przeciwnym razie zachowujemy zgłoszony wynik, oznaczając go symbolem {mark}.',
-  'Learn more on the ris page of OpenStreetlifting':
-    'Dowiedz się więcej na stronie RIS w OpenStreetlifting',
   'Calculate your RIS': 'Oblicz swój RIS',
   'Choose your category and enter your bodyweight and MPDS total. Add a target score to explore the corresponding total or bodyweight.':
     'Wybierz kategorię, a następnie podaj masę ciała i sumę MPDS. Dodaj docelowy RIS, aby sprawdzić odpowiadającą mu sumę lub masę ciała.',
@@ -294,20 +259,18 @@ export default {
   Division: 'Dywizja',
   'No competition history available': 'Brak historii startów',
   Venue: 'Obiekt',
-  Scoring: 'Klasyfikacja',
+  'Ranked by': 'Klasyfikacja',
+  Divisions: 'Dywizje',
+  '{division}, ranked by {metric}': '{division}, klasyfikacja: {metric}',
   Recomputed: 'Przeliczony',
-  Reported: 'Opublikowany',
-  Computed: 'Obliczony',
-  Recorded: 'Zapisany',
   Unavailable: 'Niedostępny',
   'Why RIS is unavailable': 'Dlaczego RIS jest niedostępny',
-  'Published RIS scores are missing from the source.':
-    'W źródle nie ma opublikowanych wyników RIS.',
-  'RIS scores are unavailable because the required bodyweight or total is missing.':
-    'Do obliczenia RIS brakuje masy ciała lub sumy.',
-  None: 'Brak',
-  'Weight classes': 'Kategorie wagowe',
-  'No weight classes': 'Bez kategorii wagowych',
+  total: 'sumy',
+  'Ranked by {rule}': 'Klasyfikacja według {rule}',
+  'Ranked by {rule}, by weight class:': 'Klasyfikacja według {rule}, według kategorii wagowych:',
+  'Ranked by {rule}, open weight': 'Klasyfikacja według {rule}, bez kategorii wagowych',
+  'open weight': 'bez kategorii',
+  'Men and women': 'Mężczyźni i kobiety',
   'Edit competition on GitHub': 'Edytuj dane zawodów na GitHubie',
   'Results are not available yet.': 'Wyniki nie są jeszcze dostępne.',
   'Results will appear here once they are published.':
@@ -354,8 +317,6 @@ export default {
   athletes: 'zawodników',
   competition: 'zawody',
   competitions: 'zawodów',
-  country: 'kraj',
-  countries: 'krajów',
   federation: 'federacja',
   federations: 'federacji',
   entry: 'start',
@@ -365,14 +326,12 @@ export default {
   'in category {category}': 'w kategorii {category}',
   'Attempt {slot}: {weight} {unit}, {result}': 'Podejście {slot}: {weight} {unit}, {result}',
   'Attempt {slot} not recorded': 'Nie zapisano podejścia {slot}',
+  'Attempt success': 'Skuteczność podejść',
+  'Attempt {number}': 'Podejście {number}',
   'good lift': 'zaliczone',
   'no lift': 'niezaliczone',
   'No successful {movement}': 'Brak zaliczonego podejścia: {movement}',
   "{category}'s weight classes": 'Kategorie wagowe: {category}',
-  '{label} over time': '{label} w czasie',
-  'No dated {movement} results available.': '{movement}: brak wyników z datą.',
-  'No dated {movement} results available for {format}.':
-    '{movement}: brak wyników z datą dla formatu {format}.',
   'Enter a number between {min} and {max} {unit}.': 'Podaj liczbę od {min} do {max} {unit}.',
   '{label} slider': 'Suwak: {label}',
   'The calculated score is above the target of {target} RIS.':
@@ -418,6 +377,15 @@ export default {
   'Weight unit': 'Jednostka masy',
   'Your weight unit preference is saved in your browser.':
     'Wybrana jednostka masy jest zapisywana w przeglądarce.',
+  'Non-MPDS results': 'Wyniki spoza MPDS',
+  'No valid lift': 'Brak zaliczonego boju',
+  '{count} more. Type more of the name to narrow the list.':
+    'Jeszcze {count}. Wpisz więcej liter nazwiska, aby zawęzić listę.',
+  'Search athletes': 'Szukaj zawodników',
+  'Close search': 'Zamknij wyszukiwanie',
+  'Couldn’t search athletes': 'Nie udało się wyszukać zawodników',
+  'Type a name to find any athlete.': 'Wpisz nazwisko, aby znaleźć dowolnego zawodnika.',
+  'No athlete matches “{query}”.': 'Żaden zawodnik nie pasuje do „{query}”.',
 } satisfies Record<Message, string>;
 
 export const counts = {
@@ -432,12 +400,6 @@ export const counts = {
     few: 'imprezy',
     many: 'imprez',
     other: 'imprezy',
-  },
-  country: {
-    one: 'kraj',
-    few: 'kraje',
-    many: 'krajów',
-    other: 'kraju',
   },
   federation: {
     one: 'federacja',

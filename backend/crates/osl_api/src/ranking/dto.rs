@@ -22,9 +22,22 @@ pub enum RankingMetric {
     Total,
     #[serde(rename = "classic_total")]
     ClassicTotal,
-    Name,
     #[default]
     Ris,
+}
+
+impl From<RankingMovement> for RankingMetric {
+    fn from(movement: RankingMovement) -> Self {
+        match movement {
+            RankingMovement::Muscleup => Self::Muscleup,
+            RankingMovement::Pullup => Self::Pullup,
+            RankingMovement::Dips => Self::Dips,
+            RankingMovement::Squat => Self::Squat,
+            RankingMovement::Total => Self::Total,
+            RankingMovement::ClassicTotal => Self::ClassicTotal,
+            RankingMovement::Ris => Self::Ris,
+        }
+    }
 }
 
 impl From<RankingMetric> for RankingMovement {
@@ -36,7 +49,6 @@ impl From<RankingMetric> for RankingMovement {
             RankingMetric::Squat => Self::Squat,
             RankingMetric::Total => Self::Total,
             RankingMetric::ClassicTotal => Self::ClassicTotal,
-            RankingMetric::Name => Self::Name,
             RankingMetric::Ris => Self::Ris,
         }
     }
@@ -47,7 +59,7 @@ pub struct GlobalRankingFilter {
     #[serde(flatten)]
     #[param(ignore)]
     pub pagination: crate::shared::dto::PaginationParams,
-    /// Gender. `MX` requires `competition_id`.
+    /// Athlete sex.
     pub gender: Option<RankedGender>,
     /// Athlete country (ISO 3166-1 alpha-2).
     #[param(example = "FR")]
@@ -58,8 +70,7 @@ pub struct GlobalRankingFilter {
     pub series: Option<String>,
     /// Search on athlete name.
     ///
-    /// Narrows the selected board and keeps each athlete's rank on it. To find
-    /// an athlete who only competed a shorter event, rank by `name`.
+    /// Narrows the selected board and keeps each athlete's rank on it.
     pub q: Option<String>,
     /// Metric to rank on. Defaults to `ris`.
     #[serde(default)]
@@ -73,20 +84,13 @@ pub struct GlobalRankingFilter {
     /// Weight class, such as `-80kg` or `+101kg`.
     #[param(example = "-80kg")]
     pub category: Option<String>,
-
     /// Competition year.
     pub year: Option<i32>,
-    /// Rank one competition. Otherwise each athlete appears once.
-    pub competition_id: Option<Uuid>,
 }
 
 impl GlobalRankingFilter {
     pub fn validate(&self) -> Result<(), String> {
         self.pagination.validate()?;
-        if self.gender == Some(RankedGender::Mx) && self.competition_id.is_none() {
-            return Err("MX requires competition_id; global rankings use athlete sex".into());
-        }
-
         if let Some(ref category) = self.category {
             WeightClass::from_str(category)?;
         }
@@ -107,13 +111,7 @@ impl GlobalRankingFilter {
     }
 
     pub fn filters(&self) -> Filters<RankingBy> {
-        let gender = self.gender.map(Gender::from).map(|gender| {
-            if self.competition_id.is_some() {
-                RankingBy::CategoryGender(gender)
-            } else {
-                RankingBy::Sex(gender)
-            }
-        });
+        let gender = self.gender.map(|gender| RankingBy::Sex(gender.into()));
         let class = self
             .category
             .as_deref()
@@ -126,7 +124,6 @@ impl GlobalRankingFilter {
             self.series.clone().map(RankingBy::Series),
             class.map(RankingBy::Class),
             self.year.map(RankingBy::Year),
-            self.competition_id.map(RankingBy::Competition),
         ]
         .into_iter()
         .flatten()
@@ -143,7 +140,7 @@ impl GlobalRankingFilter {
         let movement: RankingMovement = self.movement.into();
 
         let event = match movement {
-            RankingMovement::ClassicTotal | RankingMovement::Name => None,
+            RankingMovement::ClassicTotal => None,
             _ => Some(
                 self.requested_event()
                     .unwrap_or_else(|| osl_domain::FULL_EVENT.to_string()),
@@ -362,7 +359,7 @@ impl GlobalRankingEntry {
     }
 }
 
-fn decimal_to_f64(decimal: Decimal) -> f64 {
+pub(crate) fn decimal_to_f64(decimal: Decimal) -> f64 {
     decimal.to_string().parse().unwrap_or(0.0)
 }
 
@@ -388,7 +385,6 @@ mod tests {
             event: None,
             category: None,
             year: None,
-            competition_id: None,
         }
         .to_db_filter()
     }
@@ -426,17 +422,5 @@ mod tests {
             Some(osl_domain::CLASSIC_EVENT),
             "Classic Total always means the PD event"
         );
-    }
-
-    #[test]
-    fn the_name_directory_spans_every_event_so_shorter_events_are_reachable() {
-        let filter = request(Some("kowalski"), RankingMetric::Name);
-        assert_eq!(filter.movement, RankingMovement::Name);
-        assert_eq!(
-            filter.event, None,
-            "an athlete who only competed a shorter event must still be listed"
-        );
-        assert_eq!(filter.event_scope(), None);
-        assert_eq!(filter.name.as_deref(), Some("kowalski"));
     }
 }

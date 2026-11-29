@@ -3,23 +3,14 @@ use sqlx::{Postgres, QueryBuilder};
 use osl_domain::{Movement, WeightClass};
 use uuid::Uuid;
 
+use super::name_search::push_name_terms_match;
 use crate::filter::Predicate;
 use crate::params::{RankingBy, RankingFilter, RankingMovement};
-
-fn escape_like(pattern: &str) -> String {
-    pattern
-        .replace('\\', "\\\\")
-        .replace('%', "\\%")
-        .replace('_', "\\_")
-}
 
 impl Predicate for RankingBy {
     fn push(&self, query: &mut QueryBuilder<Postgres>) {
         match self {
             Self::Sex(gender) => query.push("a.gender = ").push_bind(gender.as_str()),
-            Self::CategoryGender(gender) => query
-                .push("COALESCE(cp.category_gender, wc.gender, a.gender) = ")
-                .push_bind(gender.as_str()),
             Self::Country(country) => query.push("a.country = ").push_bind(country.clone()),
             Self::Federation(federation) => query.push("f.name = ").push_bind(federation.clone()),
             Self::Series(series) => query.push("c.series = ").push_bind(series.clone()),
@@ -30,7 +21,6 @@ impl Predicate for RankingBy {
             Self::Year(year) => query
                 .push("EXTRACT(YEAR FROM c.start_date)::int = ")
                 .push_bind(*year),
-            Self::Competition(id) => query.push("c.competition_id = ").push_bind(*id),
         };
     }
 }
@@ -48,7 +38,6 @@ fn scored_on(movement: RankingMovement) -> String {
     match movement {
         RankingMovement::Ris => "cp.ris_score IS NOT NULL".to_owned(),
         RankingMovement::Total | RankingMovement::ClassicTotal => "cp.total IS NOT NULL".to_owned(),
-        RankingMovement::Name => "TRUE".to_owned(),
         RankingMovement::Muscleup => lifted(Movement::MuscleUp),
         RankingMovement::Pullup => lifted(Movement::PullUp),
         RankingMovement::Dips => lifted(Movement::Dips),
@@ -60,9 +49,7 @@ fn push_ranked_on_metric(query: &mut QueryBuilder<Postgres>, filter: &RankingFil
     query.push(" AND ");
     query.push(scored_on(filter.movement));
 
-    if !filter.in_competition()
-        && let Some(event) = filter.event_scope()
-    {
+    if let Some(event) = filter.event_scope() {
         query.push(" AND c.event_code = ");
         query.push_bind(event.to_owned());
     }
@@ -81,13 +68,10 @@ pub(crate) fn ranked_results(
             INNER JOIN competitions c ON cp.competition_id = c.competition_id
             INNER JOIN federations f ON c.federation_id = f.federation_id
             LEFT JOIN weight_classes wc ON wc.weight_class_id = cp.weight_class_id
-            WHERE TRUE
+            WHERE cp.status = 'competed'
         ",
     );
-    if !filter.in_competition() {
-        query.push(" AND cp.status = 'competed' ");
-        push_ranked_on_metric(&mut query, filter);
-    }
+    push_ranked_on_metric(&mut query, filter);
     filter.by.without(own).push_and(&mut query);
     query
 }
@@ -168,17 +152,7 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
 }
 
 pub(crate) fn push_ranking_pool(query: &mut QueryBuilder<Postgres>, filter: &RankingFilter) {
-    if filter.in_competition() {
-        query.push(" ranking_pool AS ( SELECT * FROM movement_weights ) ");
-        return;
-    }
-
     query.push(" ranking_pool AS ( SELECT DISTINCT ON (athlete_id) * FROM movement_weights ORDER BY athlete_id, ");
-    if filter.movement == RankingMovement::Name {
-        query.push("total DESC NULLS LAST, start_date DESC, participant_id ) ");
-        return;
-    }
-
     query.push(filter.movement.as_column());
     query.push(" DESC NULLS LAST");
     if filter.movement.ranks_total() {
@@ -192,9 +166,9 @@ pub(crate) fn push_name_match(query: &mut QueryBuilder<Postgres>, filter: &Ranki
         return;
     };
 
-    query.push(" WHERE (first_name || ' ' || last_name) ILIKE '%' || ");
-    query.push_bind(escape_like(name));
-    query.push(" || '%' ");
+    query.push(" WHERE athlete_id IN ( SELECT athletes.athlete_id FROM athletes WHERE ");
+    push_name_terms_match(query, "athletes.match_key", name);
+    query.push(" ) ");
 }
 
 pub(crate) fn push_metric_candidates(query: &mut QueryBuilder<Postgres>) {

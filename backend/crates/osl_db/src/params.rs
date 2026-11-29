@@ -1,5 +1,4 @@
 use osl_domain::{CompetitionStatus, Gender, RecordLift, WeightClass};
-use uuid::Uuid;
 
 use crate::filter::Filters;
 
@@ -17,7 +16,6 @@ pub enum RankingMovement {
     Squat,
     Total,
     ClassicTotal,
-    Name,
     #[default]
     Ris,
 }
@@ -40,7 +38,6 @@ impl RankingMovement {
             Self::Dips => "dips",
             Self::Squat => "squat",
             Self::Total | Self::ClassicTotal => "total",
-            Self::Name => "last_name",
             Self::Ris => "ris_score",
         }
     }
@@ -54,7 +51,6 @@ impl RankingMovement {
             Self::Squat => "squat",
             Self::Total => "total",
             Self::ClassicTotal => "classic_total",
-            Self::Name => "name",
             Self::Ris => "ris",
         }
     }
@@ -69,10 +65,8 @@ impl std::str::FromStr for RankingMovement {
     type Err = String;
 
     fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
-        for movement in [Self::ClassicTotal, Self::Name] {
-            if s == movement.as_str() {
-                return Ok(movement);
-            }
+        if s == Self::ClassicTotal.as_str() {
+            return Ok(Self::ClassicTotal);
         }
 
         Self::ALL
@@ -104,13 +98,11 @@ impl SortDirection {
 #[derive(Debug, Clone)]
 pub enum RankingBy {
     Sex(Gender),
-    CategoryGender(Gender),
     Country(String),
     Federation(String),
     Series(String),
     Class(WeightClass),
     Year(i32),
-    Competition(Uuid),
 }
 
 #[derive(Debug, Clone)]
@@ -125,11 +117,9 @@ pub struct RankingFilter {
 }
 
 impl RankingFilter {
-    #[must_use]
-    pub fn in_competition(&self) -> bool {
-        self.by.any(|by| matches!(by, RankingBy::Competition(_)))
-    }
-
+    /// The event board a metric is ranked on. Classic Total is always the
+    /// pull-up plus dips event; the other scored metrics follow the requested
+    /// event.
     #[must_use]
     pub fn event_scope(&self) -> Option<&str> {
         match self.movement {
@@ -138,8 +128,7 @@ impl RankingFilter {
             RankingMovement::Muscleup
             | RankingMovement::Pullup
             | RankingMovement::Dips
-            | RankingMovement::Squat
-            | RankingMovement::Name => None,
+            | RankingMovement::Squat => None,
         }
     }
 }

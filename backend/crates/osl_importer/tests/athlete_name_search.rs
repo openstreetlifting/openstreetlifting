@@ -3,7 +3,6 @@ use osl_db::params::{RankingBy, RankingFilter, RankingMovement, SortDirection};
 use osl_db::repository::ranking::RankingRepository;
 use osl_importer::canonical::models::{AthleteData, CanonicalFormat};
 use sqlx::PgPool;
-use uuid::Uuid;
 
 mod common;
 
@@ -26,14 +25,6 @@ fn filter(name: Option<&str>) -> RankingFilter {
         event: Some(osl_domain::FULL_EVENT.to_string()),
         offset: 0,
         limit: 50,
-    }
-}
-
-fn name_directory(name: &str) -> RankingFilter {
-    RankingFilter {
-        movement: RankingMovement::Name,
-        event: None,
-        ..filter(Some(name))
     }
 }
 
@@ -138,23 +129,31 @@ async fn counts_matching_athletes(pool: PgPool) {
 async fn combines_search_with_ranking_filters(pool: PgPool) {
     seed(&pool).await;
 
-    let unknown_competition = RankingFilter {
-        by: [RankingBy::Competition(Uuid::nil())].into(),
+    let unknown_country = RankingFilter {
+        by: [RankingBy::Country("ZZ".into())].into(),
         ..filter(Some("dupont"))
     };
-    let (_, total) = search(&pool, &unknown_competition).await;
+    let (_, total) = search(&pool, &unknown_country).await;
 
     assert_eq!(total, 0);
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]
-async fn matches_wildcards_literally(pool: PgPool) {
+async fn matches_nobody_without_letters(pool: PgPool) {
     seed(&pool).await;
 
-    for wildcard in ["%", "_", "%dupont%"] {
+    for wildcard in ["%", "_", " - "] {
         let (_, total) = search(&pool, &filter(Some(wildcard))).await;
         assert_eq!(total, 0, "{wildcard} should match nobody");
     }
+}
+
+#[sqlx::test(migrations = "../osl_db/migrations")]
+async fn ignores_punctuation_around_names(pool: PgPool) {
+    seed(&pool).await;
+
+    let (names, _) = search(&pool, &filter(Some("%dupont%"))).await;
+    assert_eq!(names, ["Jean Dupont", "Marie Dupont"]);
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]
@@ -225,66 +224,5 @@ async fn keeps_the_board_rank_when_searching(pool: PgPool) {
         placings,
         vec![("Pierre Martin".to_string(), 2)],
         "the rank is the athlete's place on the board, not a position in the results"
-    );
-}
-
-#[sqlx::test(migrations = "../osl_db/migrations")]
-async fn lists_classic_only_athletes_in_the_name_directory(pool: PgPool) {
-    seed(&pool).await;
-    import(
-        &pool,
-        common::classic_competition(
-            "polish-classic",
-            vec![common::classic_athlete("Jan", "Kowalski", "60", "100")],
-        ),
-    )
-    .await;
-
-    let (mpds, _) = search(&pool, &filter(Some("kowalski"))).await;
-    assert!(
-        mpds.is_empty(),
-        "the MPDS board cannot reach a Classic-only athlete"
-    );
-
-    let (listed, total) = search(&pool, &name_directory("kowalski")).await;
-    assert_eq!(total, 1);
-    assert_eq!(listed, vec!["Jan Kowalski"]);
-}
-
-#[sqlx::test(migrations = "../osl_db/migrations")]
-async fn name_directory_lists_every_event_and_lift(pool: PgPool) {
-    seed(&pool).await;
-    import(
-        &pool,
-        common::classic_competition(
-            "polish-classic",
-            vec![common::classic_athlete("Paul", "Martin", "60", "90")],
-        ),
-    )
-    .await;
-
-    let (listed, total) = search(&pool, &name_directory("martin")).await;
-
-    assert_eq!(total, 2);
-    assert_eq!(
-        listed,
-        vec!["Paul Martin", "Pierre Martin"],
-        "an MPDS total and a Classic total are both listed, alphabetically"
-    );
-}
-
-#[sqlx::test(migrations = "../osl_db/migrations")]
-async fn name_directory_ranks_alphabetically(pool: PgPool) {
-    seed(&pool).await;
-
-    let (placings, _) = placings(&pool, &name_directory("dupont")).await;
-
-    assert_eq!(
-        placings,
-        vec![
-            ("Jean Dupont".to_string(), 1),
-            ("Marie Dupont".to_string(), 2),
-        ],
-        "a name list is ordered by name, not by a score"
     );
 }

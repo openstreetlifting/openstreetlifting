@@ -1,5 +1,6 @@
 <script lang="ts">
   import RecordMark from '#lib/components/ui/record-mark.svelte';
+  import { liftTone } from '#lib/constants/lift.js';
   import { LAYOUT } from '#lib/constants/layout.js';
   import { useI18n } from '#lib/i18n/index.js';
   import { useWeightUnit } from '#lib/state/weight-unit.svelte.js';
@@ -26,8 +27,10 @@
   } from '#lib/components/ui/index.js';
   import { InstagramIcon } from '#lib/components/icons/index.js';
   import Seo from '#lib/components/seo.svelte';
+  import AthletesWithoutMpds from '#lib/components/athletes-without-mpds.svelte';
   import { resolve } from '$app/paths';
   import { page, navigating } from '$app/state';
+  import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { afterNavigate, refreshAll } from '$app/navigation';
   import { formatDate, countryName, formatAthleteName } from '#lib/utils/index.js';
   import { CELL, FIGURE, NO_VALUE, SORTED_COLUMN, TEXT_CELL } from '#lib/constants/table.js';
@@ -62,6 +65,14 @@
   const seo = $derived(listingSeo(page.url));
 
   const focused = $derived(page.url.searchParams.get('athlete'));
+
+  function countryFilterHref(code: string): string {
+    const params = new SvelteURLSearchParams(page.url.search);
+    params.set('country', code.toUpperCase());
+    params.delete('page');
+    params.delete('athlete');
+    return `/?${params}`;
+  }
 
   afterNavigate(({ type, shallow }) => {
     if (shallow) return;
@@ -120,7 +131,7 @@
         >
           {#each sorts as sort (sort.value)}
             <option value={sort.value}>
-              {i18n.t('Sort by {sort}', { sort: i18n.t(sort.label) })}
+              {i18n.t('By {sort}', { sort: i18n.t(sort.label) })}
             </option>
           {/each}
         </SelectField>
@@ -193,20 +204,6 @@
       </SelectField>
     </FilterBar>
 
-    {#if data.otherEventAthletes > 0}
-      <p
-        class="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-stroke px-3 py-2 text-micro text-secondary"
-      >
-        {i18n.t('Also found in other events: {athletes}', {
-          athletes: i18n.count('athlete', data.otherEventAthletes),
-        })}
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- pageHref returns a resolved URL -->
-        <a href={table.pageHref(1, table.search.applied, 'name')} class="underline hover:text-ink">
-          {i18n.t('Show every event')}
-        </a>
-      </p>
-    {/if}
-
     {#if data.error}
       <ResultState
         embedded
@@ -215,11 +212,11 @@
         retry={refreshAll}
       />
     {:else if rankings.length === 0 && !busy}
-      <RankingsEmpty
-        embedded
-        canReset={table.narrowed || pagination.page > 1}
-        resetHref={i18n.href(resolve(''))}
-      />
+      {#if !data.otherAthletes}<RankingsEmpty
+          embedded
+          canReset={table.narrowed || pagination.page > 1}
+          resetHref={i18n.href(resolve(''))}
+        />{/if}
     {:else}
       <Table
         embedded
@@ -277,6 +274,9 @@
                   <span class="flex min-w-0 items-center gap-2">
                     <Flag
                       link
+                      href={entry.athlete.country
+                        ? countryFilterHref(entry.athlete.country)
+                        : undefined}
                       countryCode={entry.athlete.country}
                       class="shrink-0 [--flag-height:1.25em]"
                     />
@@ -313,28 +313,24 @@
                 <RisScore value={entry.ris} source={entry.ris_source} />
               </td>
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-                {weights.format(entry.muscleup, i18n.locale)}<RecordMark
-                  worldOnly
-                  mark={recordFor(entry.records, 'Muscle-up')}
-                />
+                <span style:color={liftTone('muscleup')}>
+                  {weights.format(entry.muscleup, i18n.locale)}
+                </span><RecordMark worldOnly mark={recordFor(entry.records, 'Muscle-up')} />
               </td>
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-                {weights.format(entry.pullup, i18n.locale)}<RecordMark
-                  worldOnly
-                  mark={recordFor(entry.records, 'Pull-up')}
-                />
+                <span style:color={liftTone('pullup')}>
+                  {weights.format(entry.pullup, i18n.locale)}
+                </span><RecordMark worldOnly mark={recordFor(entry.records, 'Pull-up')} />
               </td>
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-                {weights.format(entry.dips, i18n.locale)}<RecordMark
-                  worldOnly
-                  mark={recordFor(entry.records, 'Dips')}
-                />
+                <span style:color={liftTone('dips')}>
+                  {weights.format(entry.dips, i18n.locale)}
+                </span><RecordMark worldOnly mark={recordFor(entry.records, 'Dips')} />
               </td>
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-                {weights.format(entry.squat, i18n.locale)}<RecordMark
-                  worldOnly
-                  mark={recordFor(entry.records, 'Squat')}
-                />
+                <span style:color={liftTone('squat')}>
+                  {weights.format(entry.squat, i18n.locale)}
+                </span><RecordMark worldOnly mark={recordFor(entry.records, 'Squat')} />
               </td>
               <td class="{TABLE_CELL} {CELL.data}">{entry.event ?? NO_VALUE}</td>
               <td class="{TABLE_CELL} {CELL.data}">
@@ -368,4 +364,8 @@
       </Table>
     {/if}
   </section>
+
+  {#if data.otherAthletes && !busy}
+    <AthletesWithoutMpds hits={data.otherAthletes.hits} total={data.otherAthletes.total} />
+  {/if}
 </div>

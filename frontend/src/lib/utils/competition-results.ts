@@ -1,5 +1,7 @@
 import type { CategoryDetail, Participant } from '#lib/types/competition.js';
-import type { Gender, Movement, RankingMetric } from '#lib/types/enums.js';
+import type { AthleteStatus, Gender, Movement, RankBy, RankingMetric } from '#lib/types/enums.js';
+import { formatAthleteName } from './format.js';
+import { slugify } from './slug.js';
 
 /** Class labels are shared across divisions; capped classes precede open classes. */
 export function weightClasses(categories: CategoryDetail[], gender: Gender): string[] {
@@ -15,7 +17,9 @@ export function weightClasses(categories: CategoryDetail[], gender: Gender): str
   ].sort((a, b) => max(a) - max(b) || min(a) - min(b));
 }
 
-type LiftMetric = Exclude<RankingMetric, 'total' | 'ris' | 'classic_total' | 'name'>;
+type LiftMetric = Exclude<RankingMetric, 'total' | 'ris' | 'classic_total'>;
+
+const FIELD_ORDER: Gender[] = ['F', 'M', 'MX'];
 
 const movements: Record<LiftMetric, Movement> = {
   muscleup: 'Muscle-up',
@@ -24,19 +28,166 @@ const movements: Record<LiftMetric, Movement> = {
   squat: 'Squat',
 };
 
-/** The leaderboard omits missing scores; the competition page still lists those entries. */
-export function hasRankingResult(participant: Participant, metric: RankingMetric): boolean {
-  if (participant.status !== 'competed') return false;
-  if (metric === 'ris') return participant.ris_score != null;
-  if (metric === 'total') return participant.total != null;
-  if (metric === 'classic_total') {
-    return ['Pull-up', 'Dips'].every((movement) =>
-      participant.lifts.some((lift) => lift.movement_name === movement && lift.best_weight != null)
-    );
+export function resultValue(participant: Participant, metric: RankingMetric): number | null {
+  if (participant.status !== 'competed') return null;
+  if (metric === 'classic_total') return null;
+  const value =
+    metric === 'ris'
+      ? participant.ris_score
+      : metric === 'total'
+        ? participant.total
+        : participant.lifts.find((lift) => lift.movement_name === movements[metric])?.best_weight;
+  return value == null ? null : Number(value);
+}
+
+export type ResultEntry = { participant: Participant; category: CategoryDetail['category'] };
+export type ResultRow = ResultEntry & { rank: number | null };
+export type ResultTable = { category: CategoryDetail['category']; rows: ResultRow[] };
+
+const STATUS_ORDER: AthleteStatus[] = ['competed', 'disqualified', 'no_show'];
+
+const descending = (a: number | null, b: number | null) => (b ?? -Infinity) - (a ?? -Infinity);
+const lighterFirst = (a: Participant, b: Participant) =>
+  (a.bodyweight == null ? Infinity : Number(a.bodyweight)) -
+  (b.bodyweight == null ? Infinity : Number(b.bodyweight));
+
+const unrankedOrder = (a: ResultEntry, b: ResultEntry) =>
+  STATUS_ORDER.indexOf(a.participant.status) - STATUS_ORDER.indexOf(b.participant.status) ||
+  a.participant.athlete.last_name.localeCompare(b.participant.athlete.last_name);
+
+export function rankResults(entries: ResultEntry[], metric: RankingMetric): ResultRow[] {
+  const value = (entry: ResultEntry) => resultValue(entry.participant, metric);
+  const ranked = entries
+    .filter((entry) => value(entry) != null)
+    .sort(
+      (a, b) =>
+        descending(value(a), value(b)) ||
+        (metric === 'total' ? lighterFirst(a.participant, b.participant) : 0) ||
+        a.participant.athlete.athlete_id.localeCompare(b.participant.athlete.athlete_id)
+    )
+    .map((entry, index) => ({ ...entry, rank: index + 1 }));
+  const unranked = entries
+    .filter((entry) => value(entry) == null)
+    .sort(unrankedOrder)
+    .map((entry) => ({ ...entry, rank: null }));
+  return [...ranked, ...unranked];
+}
+
+const entriesOf = ({ category, participants }: CategoryDetail): ResultEntry[] =>
+  participants.map((participant) => ({ participant, category }));
+
+export function resultTables(categories: CategoryDetail[], metric: RankingMetric): ResultTable[] {
+  const classes = new Map(FIELD_ORDER.map((gender) => [gender, weightClasses(categories, gender)]));
+  const classIndex = ({ category }: CategoryDetail) =>
+    classes.get(category.gender)!.indexOf(category.weight_class);
+  return [...categories]
+    .sort(
+      (a, b) =>
+        FIELD_ORDER.indexOf(a.category.gender) - FIELD_ORDER.indexOf(b.category.gender) ||
+        classIndex(a) - classIndex(b)
+    )
+    .map((detail) => ({ category: detail.category, rows: rankResults(entriesOf(detail), metric) }));
+}
+
+export function mixedResults(categories: CategoryDetail[], metric: RankingMetric): ResultRow[] {
+  return rankResults(categories.flatMap(entriesOf), metric);
+}
+
+export function matchesAthlete(participant: Participant, query: string): boolean {
+  const name = slugify(formatAthleteName(participant.athlete));
+  return slugify(query)
+    .split('-')
+    .every((token) => name.includes(token));
+}
+
+export type CompetitionDivision = { name: string; rankBy: RankBy; entries: number };
+
+/** The largest division opens first; a meet without two named divisions has one board. */
+export function competitionDivisions(categories: CategoryDetail[]): CompetitionDivision[] {
+  const divisions = new Map<string, CompetitionDivision>();
+  for (const { category, participants } of categories) {
+    if (!category.division) continue;
+    let division = divisions.get(category.division);
+    if (!division) {
+      division = { name: category.division, rankBy: category.rank_by, entries: 0 };
+      divisions.set(category.division, division);
+    }
+    division.entries += participants.length;
   }
-  // The name directory lists every competed athlete regardless of what they lifted.
-  if (metric === 'name') return participant.lifts.length > 0 || participant.total != null;
-  return participant.lifts.some(
-    (lift) => lift.movement_name === movements[metric] && lift.best_weight != null
+  return [...divisions.values()].sort(
+    (a, b) => b.entries - a.entries || a.name.localeCompare(b.name)
   );
+}
+
+export type ContestGroup = {
+  gender: Gender;
+  classes: string[];
+  allWeights: boolean;
+  rankBy: RankBy | null;
+};
+
+export type DivisionSummary = {
+  name: string | null;
+  groups: ContestGroup[];
+};
+
+const shared = <T>(values: T[]): T | null =>
+  values.length > 0 && values.every((value) => value === values[0]) ? values[0] : null;
+
+function summarize(name: string | null, categories: CategoryDetail[]): DivisionSummary {
+  const groups = FIELD_ORDER.flatMap((gender) => {
+    const contests = categories.filter(({ category }) => category.gender === gender);
+    if (contests.length === 0) return [];
+    return [
+      {
+        gender,
+        classes: weightClasses(contests, gender).filter((label) => label !== ''),
+        allWeights: contests.some(({ category }) => category.weight_class === ''),
+        rankBy: shared(contests.map(({ category }) => category.rank_by)),
+      },
+    ];
+  });
+  return { name, groups };
+}
+
+/** One entry per division, in the order of the division switcher; a meet without divisions has one. */
+export function contestSummary(categories: CategoryDetail[]): DivisionSummary[] {
+  const divisions = competitionDivisions(categories);
+  if (divisions.length < 2) return [summarize(divisions[0]?.name ?? null, categories)];
+  return divisions.map(({ name }) =>
+    summarize(
+      name,
+      categories.filter(({ category }) => category.division === name)
+    )
+  );
+}
+
+export type AttemptRate = { attempt: 1 | 2 | 3; made: number; taken: number };
+export type MovementAttempts = { movement: Movement; rates: AttemptRate[] };
+
+/** Every recorded attempt counts, whatever the athlete's final status. */
+export function attemptSuccess(
+  categories: CategoryDetail[],
+  movements: Movement[]
+): MovementAttempts[] {
+  const attempts = categories.flatMap(({ participants }) =>
+    participants.flatMap(({ lifts }) =>
+      lifts.flatMap((lift) =>
+        lift.attempts.map((attempt) => ({ ...attempt, movement: lift.movement_name }))
+      )
+    )
+  );
+  return movements.map((movement) => ({
+    movement,
+    rates: ([1, 2, 3] as const).map((number) => {
+      const taken = attempts.filter(
+        (attempt) => attempt.movement === movement && attempt.attempt_number === number
+      );
+      return {
+        attempt: number,
+        made: taken.filter((attempt) => attempt.is_successful).length,
+        taken: taken.length,
+      };
+    }),
+  }));
 }

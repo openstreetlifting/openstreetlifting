@@ -6,8 +6,9 @@
   export const FROZEN_HEAD_CELL = 'sticky z-10 bg-table-head';
   export const FROZEN_RANK = 'w-10 min-w-10 max-w-10 left-0';
   export const ATHLETE_COLUMN = 'w-36 min-w-36 pl-1 sm:w-64 sm:min-w-64 sm:pl-3';
-  export const ATHLETE_COLUMN_FILL = 'w-36 min-w-36 pl-1 sm:w-full sm:min-w-64 sm:pl-3';
+  export const ATHLETE_COLUMN_FILL = 'w-36 min-w-36 pl-1 sm:w-full sm:min-w-48 sm:pl-3';
   export const ATHLETE_CONTENT = 'max-w-[8.25rem] sm:max-w-[14.5rem]';
+  export const ATHLETE_CONTENT_FILL = 'max-w-[8.25rem] sm:max-w-[10.5rem]';
   export const FROZEN_ATHLETE = 'left-10';
 </script>
 
@@ -29,6 +30,7 @@
     rows,
     itemName = 'entry',
     pagination,
+    paged = true,
     pageParam = 'table_page',
     busy = false,
     embedded = false,
@@ -38,8 +40,9 @@
     head: Snippet;
     body: Snippet<[Row[]]>;
     rows: Row[];
-    itemName?: 'athlete' | 'competition' | 'country' | 'federation' | 'entry';
+    itemName?: 'athlete' | 'competition' | 'federation' | 'entry';
     pagination?: TablePagination;
+    paged?: boolean;
     pageParam?: string;
     busy?: boolean;
     /** A parent results frame supplies the outer border and page gutters. */
@@ -58,7 +61,7 @@
       Math.min(totalPages, Math.max(1, Number.isInteger(requestedPage) ? requestedPage : 1))
   );
   const visibleRows = $derived(
-    pagination ? rows : rows.slice((page - 1) * TABLE_PAGE_SIZE, page * TABLE_PAGE_SIZE)
+    pagination || !paged ? rows : rows.slice((page - 1) * TABLE_PAGE_SIZE, page * TABLE_PAGE_SIZE)
   );
   const countLabel = $derived(i18n.count(itemName, totalItems));
   const tableLabel = $derived(
@@ -68,7 +71,6 @@
           {
             athlete: 'Athletes',
             competition: 'Competitions',
-            country: 'Countries',
             federation: 'Federations',
             entry: 'Entries',
           } as const
@@ -139,7 +141,9 @@
 <div
   class={embedded ? 'min-w-0' : `min-w-0 rounded-panel border border-stroke-strong ${EDGE_TO_EDGE}`}
 >
-  <div class="border-b border-stroke">{@render paginationBar('top')}</div>
+  {#if paged}
+    <div class="border-b border-stroke">{@render paginationBar('top')}</div>
+  {/if}
 
   <div
     onfocusin={revealFocus}
@@ -163,7 +167,9 @@
     </table>
   </div>
 
-  <div class="border-t border-stroke">{@render paginationBar('bottom')}</div>
+  {#if paged}
+    <div class="border-t border-stroke">{@render paginationBar('bottom')}</div>
+  {/if}
 </div>
 
 <style>

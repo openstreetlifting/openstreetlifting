@@ -11,7 +11,7 @@
       "name": "Licensing guide",
       "url": "https://docs.openstreetlifting.org/LICENSING.html"
     },
-    "version": "0.81.0"
+    "version": "0.84.0"
   },
   "servers": [
     {
@@ -69,6 +69,69 @@
           },
           "400": {
             "description": "Invalid pagination parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/athletes/search": {
+      "get": {
+        "tags": [
+          "athletes"
+        ],
+        "summary": "Search athletes by name",
+        "description": "Matches every athlete, ranked or not. Each word of `q` must appear in the name.",
+        "operationId": "search_athletes",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Name to search, in any order, ignoring case and accents.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of athletes, from 1 to 20. Defaults to 6.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "without_full_result",
+            "in": "query",
+            "description": "Keep only athletes without an MPDS result. Defaults to `false`.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching athletes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AthleteSearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid limit",
             "content": {
               "application/json": {
                 "schema": {
@@ -481,7 +544,7 @@
           "rankings"
         ],
         "summary": "List ranked results",
-        "description": "Returns results ranked by `movement`, RIS by default. A name search spans\nevery event and ranks totals, so shorter-event athletes are reachable.",
+        "description": "Returns results ranked by `movement`, RIS by default. A name search\nnarrows the selected board and keeps each athlete's rank on it.",
         "operationId": "get_global_ranking",
         "parameters": [
           {
@@ -509,7 +572,7 @@
           {
             "name": "gender",
             "in": "query",
-            "description": "Gender. `MX` requires `competition_id`.",
+            "description": "Athlete sex.",
             "required": false,
             "schema": {
               "oneOf": [
@@ -562,7 +625,7 @@
           {
             "name": "q",
             "in": "query",
-            "description": "Search on athlete name.\n\nNarrows the selected board and keeps each athlete's rank on it. To find\nan athlete who only competed a shorter event, rank by `name`.",
+            "description": "Search on athlete name.\n\nNarrows the selected board and keeps each athlete's rank on it.",
             "required": false,
             "schema": {
               "type": [
@@ -626,19 +689,6 @@
                 "null"
               ],
               "format": "int32"
-            }
-          },
-          {
-            "name": "competition_id",
-            "in": "query",
-            "description": "Rank one competition. Otherwise each athlete appears once.",
-            "required": false,
-            "schema": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uuid"
             }
           }
         ],
@@ -703,7 +753,7 @@
           {
             "name": "gender",
             "in": "query",
-            "description": "Gender. `MX` requires `competition_id`.",
+            "description": "Athlete sex.",
             "required": false,
             "schema": {
               "oneOf": [
@@ -756,7 +806,7 @@
           {
             "name": "q",
             "in": "query",
-            "description": "Search on athlete name.\n\nNarrows the selected board and keeps each athlete's rank on it. To find\nan athlete who only competed a shorter event, rank by `name`.",
+            "description": "Search on athlete name.\n\nNarrows the selected board and keeps each athlete's rank on it.",
             "required": false,
             "schema": {
               "type": [
@@ -820,19 +870,6 @@
                 "null"
               ],
               "format": "int32"
-            }
-          },
-          {
-            "name": "competition_id",
-            "in": "query",
-            "description": "Rank one competition. Otherwise each athlete appears once.",
-            "required": false,
-            "schema": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uuid"
             }
           }
         ],
@@ -1703,6 +1740,169 @@
           }
         }
       },
+      "AthleteSearchEntry": {
+        "type": "object",
+        "description": "One competition entry of a searched athlete.",
+        "required": [
+          "competition",
+          "federation",
+          "event",
+          "status",
+          "status_reason",
+          "gender",
+          "category",
+          "muscleup",
+          "pullup",
+          "dips",
+          "squat"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Weight class, such as `-80kg`. Empty without a weight class."
+          },
+          "competition": {
+            "$ref": "#/components/schemas/CompetitionInfo",
+            "description": "Competition."
+          },
+          "dips": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Dips in kilograms. `null` without a successful lift."
+          },
+          "event": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Event code, such as `PD`."
+          },
+          "federation": {
+            "$ref": "#/components/schemas/RankingFederation",
+            "description": "Federation."
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender",
+            "description": "Gender of the category."
+          },
+          "muscleup": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Muscle-up in kilograms. `null` without a successful lift."
+          },
+          "pullup": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Pull-up in kilograms. `null` without a successful lift."
+          },
+          "squat": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Squat in kilograms. `null` without a successful lift."
+          },
+          "status": {
+            "$ref": "#/components/schemas/AthleteStatus",
+            "description": "Participation status."
+          },
+          "status_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Published reason for the status."
+          }
+        }
+      },
+      "AthleteSearchHit": {
+        "type": "object",
+        "description": "An athlete whose name matches a search.",
+        "required": [
+          "slug",
+          "first_name",
+          "last_name",
+          "gender",
+          "country",
+          "rankings",
+          "best_entry"
+        ],
+        "properties": {
+          "best_entry": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AthleteSearchEntry",
+                "description": "The athlete's best result: the entry whose best lifts add up to the most, then the latest."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Two-letter country code (ISO 3166-1 alpha-2)."
+          },
+          "first_name": {
+            "type": "string",
+            "description": "First name. Empty when redacted."
+          },
+          "gender": {
+            "$ref": "#/components/schemas/Gender",
+            "description": "Gender the athlete competes in."
+          },
+          "last_name": {
+            "type": "string",
+            "description": "Last name, or a placeholder when redacted."
+          },
+          "rankings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankingMetric"
+            },
+            "description": "Rankings the athlete appears in. Empty when the athlete has no valid lift."
+          },
+          "slug": {
+            "type": "string",
+            "description": "URL slug."
+          }
+        }
+      },
+      "AthleteSearchResponse": {
+        "type": "object",
+        "description": "Athletes whose name matches a search, ranked athletes first.",
+        "required": [
+          "data",
+          "total_items"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AthleteSearchHit"
+            },
+            "description": "Matching athletes, up to `limit`."
+          },
+          "total_items": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Number of matching athletes."
+          }
+        }
+      },
       "AthleteStanding": {
         "type": "object",
         "description": "Ranking places by metric. `null` when unranked.",
@@ -1919,7 +2119,8 @@
           "name",
           "division",
           "gender",
-          "weight_class"
+          "weight_class",
+          "rank_by"
         ],
         "properties": {
           "division": {
@@ -1936,6 +2137,10 @@
           "name": {
             "type": "string",
             "description": "Category name, such as `Men -80kg`."
+          },
+          "rank_by": {
+            "$ref": "#/components/schemas/RankBy",
+            "description": "Ranking metric for this contest."
           },
           "weight_class": {
             "type": "string",
@@ -2145,7 +2350,7 @@
           "created_at",
           "slug",
           "status",
-          "scoring",
+          "rank_by",
           "federation_id",
           "city",
           "venue",
@@ -2238,23 +2443,23 @@
             "type": "string",
             "description": "Competition name."
           },
-          "region": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Region."
-          },
-          "scoring": {
+          "rank_by": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Scoring",
+                "$ref": "#/components/schemas/RankBy",
                 "description": "Metric the competition ranks on."
               },
               {
                 "type": "null"
               }
             ]
+          },
+          "region": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Region."
           },
           "slug": {
             "type": "string",
@@ -2989,7 +3194,7 @@
                 "created_at",
                 "slug",
                 "status",
-                "scoring",
+                "rank_by",
                 "federation_id",
                 "city",
                 "venue",
@@ -3082,23 +3287,23 @@
                   "type": "string",
                   "description": "Competition name."
                 },
-                "region": {
-                  "type": [
-                    "string",
-                    "null"
-                  ],
-                  "description": "Region."
-                },
-                "scoring": {
+                "rank_by": {
                   "oneOf": [
                     {
-                      "$ref": "#/components/schemas/Scoring",
+                      "$ref": "#/components/schemas/RankBy",
                       "description": "Metric the competition ranks on."
                     },
                     {
                       "type": "null"
                     }
                   ]
+                },
+                "region": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Region."
                 },
                 "slug": {
                   "type": "string",
@@ -3498,13 +3703,20 @@
           }
         }
       },
+      "RankBy": {
+        "type": "string",
+        "description": "Ranking metric: `total` or `ris`.",
+        "enum": [
+          "total",
+          "ris"
+        ]
+      },
       "RankedGender": {
         "type": "string",
-        "description": "`M`, `F` or `MX`. `MX` requires `competition_id`.",
+        "description": "Athlete sex, `M` or `F`.",
         "enum": [
           "M",
-          "F",
-          "MX"
+          "F"
         ]
       },
       "RankingAthlete": {
@@ -3646,7 +3858,6 @@
           "squat",
           "total",
           "classic_total",
-          "name",
           "ris"
         ]
       },
@@ -4009,14 +4220,6 @@
         "enum": [
           "computed",
           "reported"
-        ]
-      },
-      "Scoring": {
-        "type": "string",
-        "description": "Ranking metric: `total` or `ris`.",
-        "enum": [
-          "total",
-          "ris"
         ]
       },
       "StandingPlace": {

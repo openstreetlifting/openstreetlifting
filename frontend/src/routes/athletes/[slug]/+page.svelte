@@ -2,6 +2,7 @@
   import RecordMark from '#lib/components/ui/record-mark.svelte';
   import type { RecordMark as RecordMarkValue } from '#lib/types/records.js';
   import { LAYOUT } from '#lib/constants/layout.js';
+  import { LIFTS, liftTone, type Lift } from '#lib/constants/lift.js';
   import Select from '#lib/components/ui/select.svelte';
   import { useI18n } from '#lib/i18n/index.js';
   import { useWeightUnit } from '#lib/state/weight-unit.svelte.js';
@@ -9,7 +10,7 @@
   import type { PageData } from './$types';
   import type { AthleteCompetitionSummary } from '#lib/types/athlete.js';
   import type { Attempt } from '#lib/types/competition.js';
-  import type { Gender } from '#lib/types/enums.js';
+  import { asRankingMetric, type Gender, type RankingMetric } from '#lib/types/enums.js';
   import { ATHLETE_STATUS_LABEL, athleteStatusTitle } from '#lib/constants/athlete-status.js';
   import {
     MetricCard,
@@ -32,19 +33,24 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
-  import { athleteFilters } from '#lib/utils/athlete-filters.js';
   import {
     competitionFocusQuery,
+    liftProgress,
     movementMetric,
-    type ProgressMetric,
+    showsProgress,
   } from '#lib/utils/athlete-progress.js';
   import { rankingsHref } from '#lib/state/rankings-return.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { RANKING_SORTS } from '#lib/constants/ranking.js';
-  import { formatDate, formatAthleteName, countryName, countryPath } from '#lib/utils/index.js';
+  import {
+    formatDate,
+    formatAthleteName,
+    countryName,
+    rankingsCountryHref,
+  } from '#lib/utils/index.js';
   import Seo from '#lib/components/seo.svelte';
   import AthleteProgress from '#lib/components/athlete-progress.svelte';
-  import AthleteBalance from '#lib/components/athlete-balance.svelte';
+  import AthleteBalance, { balanceComparable } from '#lib/components/athlete-balance.svelte';
   import AthleteNeighbors from '#lib/components/athlete-neighbors.svelte';
   import { absolute, athleteLd, athleteTitle, breadcrumbLd } from '#lib/seo/index.js';
   import {
@@ -64,17 +70,9 @@
   let { data }: { data: PageData } = $props();
   const { athlete } = $derived(data);
   const showsDivision = $derived(athlete.competitions.some((c) => c.division));
-  const showsProgress = $derived(athlete.total_competitions > 1);
-  const showsBalance = $derived(Boolean(athlete.lift_balance));
-
-  const LIFTS = [
-    { key: 'muscleup', code: 'M', movement: 'Muscle-up', label: 'Muscle Up' },
-    { key: 'pullup', code: 'P', movement: 'Pull-up', label: 'Pull Up' },
-    { key: 'dips', code: 'D', movement: 'Dips', label: 'Dips' },
-    { key: 'squat', code: 'S', movement: 'Squat', label: 'Squat' },
-  ] as const;
-
-  type Lift = (typeof LIFTS)[number];
+  const progress = $derived(liftProgress(athlete.competitions));
+  const charted = $derived(showsProgress(progress));
+  const balance = $derived(balanceComparable(athlete.lift_balance) ? athlete.lift_balance : null);
 
   // Without an event code, recorded lifts are the only evidence of contested movements.
   function contestedBy(competition: AthleteCompetitionSummary, lift: Lift): boolean {
@@ -142,18 +140,16 @@
     athlete.best_total && athlete.best_ris ? 'md:col-span-2' : 'col-span-2 md:col-span-4'
   );
 
-  const filters = $derived(athleteFilters(page.url.searchParams));
-  const selectedMetric = $derived(filters.ranking);
+  const selectedMetric = $derived.by((): Exclude<RankingMetric, 'classic_total'> => {
+    const metric = asRankingMetric(page.url.searchParams.get('ranking'));
+    // Classic Total is a rankings board only; athlete standings span the four lifts.
+    return metric && metric !== 'classic_total' ? metric : 'ris';
+  });
 
-  function updateFilter(key: 'ranking' | 'performance', value: string) {
+  function updateRanking(value: string) {
     const params = new SvelteURLSearchParams(page.url.search);
-    const defaults = {
-      ranking: 'ris',
-      performance: 'total',
-    };
-    params.delete('event');
-    if (value === defaults[key]) params.delete(key);
-    else params.set(key, value);
+    if (value === 'ris') params.delete('ranking');
+    else params.set('ranking', value);
     const query = params.toString();
 
     return goto(
@@ -177,7 +173,7 @@
         }
   );
 
-  function competitionHref(slug: string, metric: ProgressMetric) {
+  function competitionHref(slug: string, metric: RankingMetric) {
     const query = competitionFocusQuery(metric, athlete.slug);
     return i18n.href(resolve(`competitions/${slug}?${query}`));
   }
@@ -207,7 +203,7 @@
         ? [
             {
               name: countryName(athlete.country, 'en'),
-              path: countryPath(athlete.country),
+              path: rankingsCountryHref(athlete.country),
             },
           ]
         : []),
@@ -224,7 +220,7 @@
         ? [
             {
               label: countryName(athlete.country, i18n.locale),
-              href: countryPath(athlete.country),
+              href: rankingsCountryHref(athlete.country),
             },
           ]
         : []),
@@ -317,7 +313,7 @@
           <Select
             name="ranking"
             value={selectedMetric}
-            onchange={(event) => updateFilter('ranking', event.currentTarget.value)}
+            onchange={(event) => updateRanking(event.currentTarget.value)}
             class="px-3 py-1.5"
           >
             {#each RANKING_SORTS as metric (metric.value)}
@@ -408,7 +404,9 @@
             record={pr.record}
             href={competitionHref(pr.competition_slug, movementMetric(pr.movement_name))}
           >
-            <span class={TEXT.cardFigure}>{weights.format(pr.max_weight, i18n.locale)}</span>
+            <span class={TEXT.cardFigure} style:color={liftTone(pr.movement_name)}>
+              {weights.format(pr.max_weight, i18n.locale)}
+            </span>
             <span class="font-mono text-meta text-secondary">{weights.unit}</span>
             {#snippet footer()}
               {@render competitionFooter(pr.competition_name, pr.date)}
@@ -427,23 +425,15 @@
     />
   {/key}
 
-  {#if showsProgress || showsBalance}
-    <div>
-      <Text as="h2" variant="heading" class="mb-3 text-ink">{i18n.t('Performance')}</Text>
-      <div class="grid items-stretch gap-tile lg:auto-rows-fr lg:grid-cols-2">
-        {#if showsProgress}
-          <AthleteProgress
-            athleteSlug={athlete.slug}
-            competitions={athlete.competitions}
-            metric={filters.performance}
-            onMetricChange={(value) => updateFilter('performance', value)}
-          />
-        {/if}
+  {#if charted || balance}
+    <div class="grid items-stretch gap-tile lg:auto-rows-fr lg:grid-cols-2">
+      {#if charted}
+        <AthleteProgress athleteSlug={athlete.slug} {progress} />
+      {/if}
 
-        {#if showsBalance}
-          <AthleteBalance balance={athlete.lift_balance} />
-        {/if}
-      </div>
+      {#if balance}
+        <AthleteBalance {balance} />
+      {/if}
     </div>
   {/if}
 
@@ -559,7 +549,9 @@
                           {NO_RESULT}
                         </span>
                       {:else}
-                        {weights.format(cell.best, i18n.locale)}<RecordMark mark={cell.record} />
+                        <span style:color={lift.tone}>
+                          {weights.format(cell.best, i18n.locale)}
+                        </span><RecordMark mark={cell.record} />
                       {/if}
                     </span>
                   </span>

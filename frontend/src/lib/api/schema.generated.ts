@@ -15,6 +15,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/athletes/search': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['search_athletes'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/athletes/{slug}': {
     parameters: {
       query?: never;
@@ -289,6 +305,32 @@ export interface components {
       standing?: components['schemas']['AthleteStanding'] | null;
       total_competitions?: number;
     };
+    AthleteSearchEntry: {
+      category: string;
+      competition: components['schemas']['CompetitionInfo'];
+      dips: number | null;
+      event: string | null;
+      federation: components['schemas']['RankingFederation'];
+      gender: components['schemas']['Gender'];
+      muscleup: number | null;
+      pullup: number | null;
+      squat: number | null;
+      status: components['schemas']['AthleteStatus'];
+      status_reason: string | null;
+    };
+    AthleteSearchHit: {
+      best_entry: components['schemas']['AthleteSearchEntry'] | null;
+      country: string | null;
+      first_name: string;
+      gender: components['schemas']['Gender'];
+      last_name: string;
+      rankings: components['schemas']['RankingMetric'][];
+      slug: string;
+    };
+    AthleteSearchResponse: {
+      data: components['schemas']['AthleteSearchHit'][];
+      total_items: number;
+    };
     AthleteStanding: {
       dips: components['schemas']['MetricStanding'] | null;
       muscleup: components['schemas']['MetricStanding'] | null;
@@ -325,6 +367,7 @@ export interface components {
       division: string | null;
       gender: components['schemas']['Gender'];
       name: string;
+      rank_by: components['schemas']['RankBy'];
       weight_class: string;
     };
     CompetitionAthlete: {
@@ -374,8 +417,8 @@ export interface components {
       lifter_count: number | null;
       movements?: components['schemas']['MovementInfo'][];
       name: string;
+      rank_by: components['schemas']['RankBy'] | null;
       region: string | null;
-      scoring: components['schemas']['Scoring'] | null;
       slug: string;
       start_date: string | null;
       status: components['schemas']['CompetitionStatus'];
@@ -504,8 +547,8 @@ export interface components {
         lifter_count: number | null;
         movements?: components['schemas']['MovementInfo'][];
         name: string;
+        rank_by: components['schemas']['RankBy'] | null;
         region: string | null;
-        scoring: components['schemas']['Scoring'] | null;
         slug: string;
         start_date: string | null;
         status: components['schemas']['CompetitionStatus'];
@@ -567,7 +610,8 @@ export interface components {
       movement_name: components['schemas']['Movement'];
       record: components['schemas']['RecordMark'] | null;
     };
-    RankedGender: 'M' | 'F' | 'MX';
+    RankBy: 'total' | 'ris';
+    RankedGender: 'M' | 'F';
     RankingAthlete: {
       athlete_id: string;
       bodyweight: number | null;
@@ -589,8 +633,7 @@ export interface components {
       abbreviation: string | null;
       name: string;
     };
-    RankingMetric:
-      'muscleup' | 'pullup' | 'dips' | 'squat' | 'total' | 'classic_total' | 'name' | 'ris';
+    RankingMetric: 'muscleup' | 'pullup' | 'dips' | 'squat' | 'total' | 'classic_total' | 'ris';
     RankingSeries: {
       federation: string;
       name: string;
@@ -658,7 +701,6 @@ export interface components {
       total: string;
     };
     RisSource: 'computed' | 'reported';
-    Scoring: 'total' | 'ris';
     StandingPlace: {
       field: number;
       place: number;
@@ -690,6 +732,37 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['PaginatedResponse_AthleteResponse'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponse'];
+        };
+      };
+    };
+  };
+  search_athletes: {
+    parameters: {
+      query: {
+        q: string;
+        limit?: number;
+        without_full_result?: boolean;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AthleteSearchResponse'];
         };
       };
       400: {
@@ -866,7 +939,6 @@ export interface operations {
         event?: string | null;
         category?: string | null;
         year?: number | null;
-        competition_id?: string | null;
       };
       header?: never;
       path?: never;
@@ -924,7 +996,6 @@ export interface operations {
         event?: string | null;
         category?: string | null;
         year?: number | null;
-        competition_id?: string | null;
       };
       header?: never;
       path?: never;
@@ -1155,12 +1226,16 @@ export const genderValues: ReadonlyArray<FlattenedDeepRequired<components>['sche
 export const movementValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['Movement']
 > = ['Muscle-up', 'Pull-up', 'Dips', 'Squat'];
+export const rankByValues: ReadonlyArray<FlattenedDeepRequired<components>['schemas']['RankBy']> = [
+  'total',
+  'ris',
+];
 export const rankedGenderValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['RankedGender']
-> = ['M', 'F', 'MX'];
+> = ['M', 'F'];
 export const rankingMetricValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['RankingMetric']
-> = ['muscleup', 'pullup', 'dips', 'squat', 'total', 'classic_total', 'name', 'ris'];
+> = ['muscleup', 'pullup', 'dips', 'squat', 'total', 'classic_total', 'ris'];
 export const recordGenderValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['RecordGender']
 > = ['M', 'F'];
@@ -1173,5 +1248,3 @@ export const recordMovementValues: ReadonlyArray<
 export const risSourceValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['RisSource']
 > = ['computed', 'reported'];
-export const scoringValues: ReadonlyArray<FlattenedDeepRequired<components>['schemas']['Scoring']> =
-  ['total', 'ris'];
