@@ -18,56 +18,6 @@ fn lifter(
     athlete
 }
 
-async fn placings(
-    pool: &PgPool,
-    heavy: Option<&str>,
-    light: Option<&str>,
-) -> Vec<(String, i32, rust_decimal::Decimal)> {
-    let category = common::men_80(vec![
-        lifter("Heavy", "100", "320", heavy),
-        lifter("Light", "60", "300", light),
-    ]);
-    let mut canonical = common::competition("published", vec![category]);
-    canonical.competition.rank_by = Some(RankBy::Ris);
-    CanonicalTransformer::new(pool)
-        .import_to_database(canonical)
-        .await
-        .unwrap();
-    let detail = CompetitionRepository::new(pool)
-        .find_by_slug_detailed("published")
-        .await
-        .unwrap();
-    detail.categories[0]
-        .participants
-        .iter()
-        .map(|p| {
-            (
-                p.athlete.first_name.clone(),
-                p.rank.unwrap(),
-                p.ris_score.unwrap(),
-            )
-        })
-        .collect()
-}
-
-#[sqlx::test(migrations = "../osl_db/migrations")]
-async fn places_by_published_ris_but_shows_current_ris(pool: PgPool) {
-    let placed = placings(&pool, Some("900"), Some("800")).await;
-    assert_eq!(placed[0].0, "Heavy");
-    assert_eq!(placed[1].0, "Light");
-    assert!(
-        placed[1].2 > placed[0].2,
-        "current RIS stays on display: {placed:?}"
-    );
-}
-
-#[sqlx::test(migrations = "../osl_db/migrations")]
-async fn places_by_current_ris_without_published_scores(pool: PgPool) {
-    let placed = placings(&pool, None, None).await;
-    assert_eq!(placed[0].0, "Light");
-    assert_eq!(placed[1].0, "Heavy");
-}
-
 #[sqlx::test(migrations = "../osl_db/migrations")]
 async fn places_by_the_announced_place_over_any_score(pool: PgPool) {
     let mut heavy = lifter("Heavy", "100", "320", Some("900"));

@@ -2,10 +2,7 @@ use osl_db::filter::Filters;
 use osl_db::params::{RankingBy, RankingFilter, RankingMovement, SortDirection};
 use osl_db::repository::{athlete::AthleteRepository, ranking::RankingRepository};
 use osl_domain::CountryCode;
-use osl_importer::canonical::{
-    models::CanonicalFormat, store, transformer::CanonicalTransformer,
-    validator::CanonicalValidator,
-};
+use osl_importer::canonical::{models::CanonicalFormat, store, transformer::CanonicalTransformer};
 use sqlx::PgPool;
 use uuid::Uuid;
 
@@ -31,7 +28,7 @@ async fn identity(pool: &PgPool) -> (Uuid, String, Option<String>) {
 #[test]
 fn preserves_unknown_country_on_round_trip() {
     let canonical = meet("unknown", None);
-    CanonicalValidator::validate(&canonical).unwrap();
+    common::validate(&canonical).unwrap();
     let directory = std::env::temp_dir().join(format!("osl-country-{}", Uuid::new_v4()));
     std::fs::create_dir_all(&directory).unwrap();
     store::write(&directory, &canonical).unwrap();

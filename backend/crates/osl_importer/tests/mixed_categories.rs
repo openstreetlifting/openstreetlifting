@@ -2,10 +2,7 @@ use osl_db::filter::Filters;
 use osl_db::params::{RankingBy, RankingFilter};
 use osl_db::repository::{athlete::AthleteRepository, competition::CompetitionRepository};
 use osl_domain::{Gender, RankBy};
-use osl_importer::canonical::{
-    models::CanonicalFormat, store, transformer::CanonicalTransformer,
-    validator::CanonicalValidator,
-};
+use osl_importer::canonical::{models::CanonicalFormat, store};
 use sqlx::PgPool;
 use uuid::Uuid;
 
@@ -29,11 +26,11 @@ fn mixed(rank_by: Option<RankBy>, classed: bool) -> CanonicalFormat {
 
 #[test]
 fn requires_athlete_sex_but_not_rank_by_for_mixed_contests() {
-    CanonicalValidator::validate(&mixed(None, false)).unwrap();
+    common::validate(&mixed(None, false)).unwrap();
     let mut canonical = mixed(Some(RankBy::Ris), false);
     canonical.categories[0].athletes[0].gender = Gender::Mx;
     assert!(
-        CanonicalValidator::validate(&canonical)
+        common::validate(&canonical)
             .unwrap_err()
             .to_string()
             .contains("Sex must be M or F")
@@ -42,7 +39,7 @@ fn requires_athlete_sex_but_not_rank_by_for_mixed_contests() {
     canonical.movements.pop();
     canonical.categories[0].weight_class_max = Some(common::decimal("80"));
     assert!(
-        CanonicalValidator::validate(&canonical)
+        common::validate(&canonical)
             .unwrap_err()
             .to_string()
             .contains("MPDS")
@@ -52,7 +49,7 @@ fn requires_athlete_sex_but_not_rank_by_for_mixed_contests() {
 #[test]
 fn preserves_athlete_sex_on_round_trip() {
     let canonical = mixed(Some(RankBy::Ris), false);
-    CanonicalValidator::validate(&canonical).unwrap();
+    common::validate(&canonical).unwrap();
     let path = std::env::temp_dir().join(format!("osl-mixed-{}", Uuid::new_v4()));
     std::fs::create_dir_all(&path).unwrap();
     store::write(&path, &canonical).unwrap();
@@ -93,10 +90,7 @@ async fn uses_athlete_sex_and_declared_rank_by(pool: PgPool) {
     for classed in [false, true] {
         for rank_by in [RankBy::Ris, RankBy::Total] {
             let canonical = mixed(Some(rank_by), classed);
-            CanonicalTransformer::new(&pool)
-                .import_to_database(canonical)
-                .await
-                .unwrap();
+            common::import(&pool, canonical).await;
             let detail = CompetitionRepository::new(&pool)
                 .find_by_slug_detailed("mixed")
                 .await
@@ -146,10 +140,7 @@ async fn uses_athlete_sex_and_declared_rank_by(pool: PgPool) {
 async fn omits_rank_when_ranking_metric_is_missing(pool: PgPool) {
     let mut canonical = mixed(Some(RankBy::Ris), false);
     canonical.categories[0].athletes[0].bodyweight = None;
-    CanonicalTransformer::new(&pool)
-        .import_to_database(canonical)
-        .await
-        .unwrap();
+    common::import(&pool, canonical).await;
     let detail = CompetitionRepository::new(&pool)
         .find_by_slug_detailed("mixed")
         .await
@@ -170,10 +161,7 @@ async fn shares_identity_across_contest_types(pool: PgPool) {
     men.gender = Gender::M;
     men.athletes.retain(|a| a.gender == Gender::M);
     canonical.categories.push(men);
-    CanonicalTransformer::new(&pool)
-        .import_to_database(canonical)
-        .await
-        .unwrap();
+    common::import(&pool, canonical).await;
     let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM athletes")
         .fetch_one(&pool)
         .await

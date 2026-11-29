@@ -60,10 +60,12 @@ Keep existing provenance columns; `prepare` sets column order.
 
 The place is the official result, so it comes from the source and nothing else.
 
-- Copy each place as published, ties included. Never compute or reorder it.
+- A completed competition needs a `Place` for every competed athlete with a result: a `TotalKg`, or a score in a RIS contest. A bombed-out athlete stays unplaced.
+- Copy each place as published, ties included. Never reorder it.
 - Check every place against the source's totals and published RIS. When they disagree, keep the published place and report the disagreement, so the user can tell the organiser before importing.
 - The contest is the one the organiser placed. When the source places men and women apart, or by weight class, the entries must match those contests.
-- A source without places leaves `Place` empty for the whole contest; report it.
+- When the source publishes no places, place by the contest's rule (`TotalKg` or published RIS, higher first) and say so in the PR. Ties share a place unless the source breaks them.
+- When the source places a lifter we record as `disqualified`, keep the source's order for the others and renumber from 1.
 
 ### Country
 

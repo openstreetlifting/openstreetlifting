@@ -275,7 +275,7 @@ impl CanonicalValidator {
                     && athlete.reported_ris.is_none()
                 {
                     report.warnings.push(format!(
-                        "Athlete '{label}' has no published RIS; non-MPDS events require ReportedRis for a RIS placing"
+                        "Athlete '{label}' has no published RIS; a non-MPDS event shows a RIS only from ReportedRis"
                     ));
                 }
                 if athlete.status == AthleteStatus::Competed
@@ -411,6 +411,10 @@ impl CanonicalValidator {
 
     fn check_places(canonical: &CanonicalFormat, report: &mut ValidationReport) {
         let live = canonical.competition.status == Some(CompetitionStatus::Live);
+        let completed = matches!(
+            canonical.competition.status,
+            None | Some(CompetitionStatus::Completed)
+        );
 
         for category in &canonical.categories {
             let label = category.label();
@@ -437,14 +441,14 @@ impl CanonicalValidator {
                 }
             }
 
-            if placed.is_empty() {
-                continue;
-            }
-            if unplaced > 0 {
+            if unplaced > 0 && completed {
                 report.errors.push(format!(
                     "Category '{label}': {unplaced} athlete(s) with a result have no Place. \
-                     A contest is placed for everyone with a result or for no one"
+                     A completed competition places everyone with a result"
                 ));
+            }
+            if placed.is_empty() {
+                continue;
             }
 
             placed.sort_by_key(|(place, _)| *place);
@@ -642,7 +646,10 @@ mod tests {
             weight_class_slug: Some(WeightClassSlug::M80),
             weight_class_min: None,
             weight_class_max: None,
-            athletes: vec![athlete("Alice", "Alpha")],
+            athletes: vec![AthleteData {
+                place: Some(1),
+                ..athlete("Alice", "Alpha")
+            }],
         }];
         canonical
     }
@@ -656,6 +663,7 @@ mod tests {
     fn accepts_live_results() {
         let mut canonical = completed();
         canonical.competition.status = Some(CompetitionStatus::Live);
+        canonical.categories[0].athletes[0].place = None;
         assert!(CanonicalValidator::validate(&canonical).is_ok());
     }
 
@@ -924,6 +932,12 @@ mod tests {
     }
 
     #[test]
+    fn rejects_completed_competitions_without_places() {
+        let canonical = placed(&[("Ann", 120, None), ("Bea", 110, None)]);
+        assert!(errors(&canonical).contains("2 athlete(s) with a result have no Place"));
+    }
+
+    #[test]
     fn leaves_lifters_without_a_result_unplaced() {
         let mut canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, None)]);
         let bea = &mut canonical.categories[0].athletes[1];
@@ -993,6 +1007,7 @@ mod tests {
         let mut canonical = completed();
         canonical.categories[0].athletes[0].status = AthleteStatus::Disqualified;
         canonical.categories[0].athletes[0].total = None;
+        canonical.categories[0].athletes[0].place = None;
         canonical.categories[0].athletes[0].lifts[0].attempts = Some(vec![AttemptData {
             attempt_number: 1,
             weight: Decimal::from(100),

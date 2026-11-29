@@ -1,8 +1,6 @@
 use osl_db::repository::competition::CompetitionRepository;
 use osl_domain::{Gender, RankBy};
-use osl_importer::canonical::{
-    models::CanonicalFormat, transformer::CanonicalTransformer, validator::CanonicalValidator,
-};
+use osl_importer::canonical::models::CanonicalFormat;
 use sqlx::PgPool;
 
 mod common;
@@ -37,10 +35,10 @@ fn split() -> CanonicalFormat {
 
 #[test]
 fn accepts_mixed_contests_ranked_by_division_or_default() {
-    CanonicalValidator::validate(&split()).unwrap();
+    common::validate(&split()).unwrap();
     let mut canonical = split();
     canonical.competition.divisions.remove("Elite");
-    CanonicalValidator::validate(&canonical).unwrap();
+    common::validate(&canonical).unwrap();
 }
 
 #[test]
@@ -51,7 +49,7 @@ fn rejects_unused_division_rank_by() {
         .divisions
         .insert("Masters".into(), RankBy::Ris);
     assert!(
-        CanonicalValidator::validate(&canonical)
+        common::validate(&canonical)
             .unwrap_err()
             .to_string()
             .contains("Masters")
@@ -62,10 +60,7 @@ fn rejects_unused_division_rank_by() {
 async fn ranks_each_division_by_its_own_rule(pool: PgPool) {
     let mut canonical = split();
     canonical.competition.divisions.remove("Elite");
-    CanonicalTransformer::new(&pool)
-        .import_to_database(canonical)
-        .await
-        .unwrap();
+    common::import(&pool, canonical).await;
     let detail = CompetitionRepository::new(&pool)
         .find_by_slug_detailed("split")
         .await
