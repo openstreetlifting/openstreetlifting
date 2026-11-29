@@ -1,7 +1,7 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Przemysław,Drzymalski,,PL,,,,disqualified,No valid dip,,,,,,,,,,,,,,,,
-M,Bartosz,Jaszczak,,PL,,,80,competed,,,,,,,,,,,,,80,,,,
-M,Konrad,Polak,,PL,,,120,competed,,,,,,,,,,,,,120,,,,
-M,Adrian,Ratajczyk,,PL,,,70,competed,,,,,,,,,,,,,70,,,,
-M,Wiktor,Twardowski,,PL,,,45,competed,,,,,,,,,,,,,45,,,,
-M,Michał,Wieliński,,PL,,,43,competed,,,,,,,,,,,,,43,,,,
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Przemysław,Drzymalski,,PL,,,,,disqualified,No valid dip,,,,,,,,,,,,,,,,
+M,Bartosz,Jaszczak,,PL,,,80,2,competed,,,,,,,,,,,,,80,,,,
+M,Konrad,Polak,,PL,,,120,1,competed,,,,,,,,,,,,,120,,,,
+M,Adrian,Ratajczyk,,PL,,,70,3,competed,,,,,,,,,,,,,70,,,,
+M,Wiktor,Twardowski,,PL,,,45,4,competed,,,,,,,,,,,,,45,,,,
+M,Michał,Wieliński,,PL,,,43,5,competed,,,,,,,,,,,,,43,,,,

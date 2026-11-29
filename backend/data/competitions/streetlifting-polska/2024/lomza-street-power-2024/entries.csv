@@ -1,8 +1,8 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Dawid,Bieniek,,PL,,,15,competed,,10,15,22.5x,15,,,,,,,,,,,,
-M,Robert,Brodzik,,PL,,,20,competed,,5,12.5,20,20,,,,,,,,,,,,
-M,Damian,Dzięgielewski,,PL,,,17.5,competed,,10,17.5,22.5x,17.5,,,,,,,,,,,,
-M,Przemysław,Grużewski,,PL,,,15,competed,,10,15,20x,15,,,,,,,,,,,,
-M,Szymon,Tarantowicz,,PL,,,35,competed,,20,30,35,35,,,,,,,,,,,,
-M,Łukasz,Tarnowski,,PL,,,10,competed,,5,10,15x,10,,,,,,,,,,,,
-M,Krystian,Tercjak,,PL,,,12.5,competed,,7.5,12.5,17.5x,12.5,,,,,,,,,,,,
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Dawid,Bieniek,,PL,,,15,4,competed,,10,15,22.5x,15,,,,,,,,,,,,
+M,Robert,Brodzik,,PL,,,20,2,competed,,5,12.5,20,20,,,,,,,,,,,,
+M,Damian,Dzięgielewski,,PL,,,17.5,3,competed,,10,17.5,22.5x,17.5,,,,,,,,,,,,
+M,Przemysław,Grużewski,,PL,,,15,4,competed,,10,15,20x,15,,,,,,,,,,,,
+M,Szymon,Tarantowicz,,PL,,,35,1,competed,,20,30,35,35,,,,,,,,,,,,
+M,Łukasz,Tarnowski,,PL,,,10,7,competed,,5,10,15x,10,,,,,,,,,,,,
+M,Krystian,Tercjak,,PL,,,12.5,6,competed,,7.5,12.5,17.5x,12.5,,,,,,,,,,,,
