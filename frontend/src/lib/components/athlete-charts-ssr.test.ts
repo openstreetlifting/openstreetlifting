@@ -4,9 +4,17 @@ import AthleteProgress from './athlete-progress.svelte';
 import AthleteBalance from './athlete-balance.svelte';
 import { MOVEMENTS } from '#lib/types/enums.js';
 import { WEIGHT_UNIT_CONTEXT, WeightPreference } from '#lib/state/weight-unit.svelte.js';
-import { liftProgress } from '#lib/utils/athlete-progress.js';
+import { meetTotals } from '#lib/utils/athlete-progress.js';
 
-const meet = (id: string, date: string, pullup: string, dips: string) => ({
+const FULL = (squat: string) =>
+  MOVEMENTS.map((movement_name) => ({
+    movement_name,
+    best_weight: movement_name === 'Squat' ? squat : '50',
+    record: null,
+    attempts: [],
+  }));
+
+const meet = (id: string, date: string, squat: string, total: string) => ({
   competition_id: id,
   competition_name: id,
   competition_slug: id,
@@ -14,35 +22,31 @@ const meet = (id: string, date: string, pullup: string, dips: string) => ({
   category_name: 'Men -80kg',
   division: null,
   rank: 1,
-  total: null,
+  total,
   total_record: null,
   ris_score: null,
   ris_source: null,
   status: 'competed' as const,
-  event: 'PD',
-  lifts: [
-    { movement_name: 'Pull-up' as const, best_weight: pullup, record: null, attempts: [] },
-    { movement_name: 'Dips' as const, best_weight: dips, record: null, attempts: [] },
-  ],
+  event: 'MPDS',
+  lifts: FULL(squat),
 });
 
 it.each(['kg', 'lb'] as const)(
-  'renders every lift line and %s weights in the initial HTML without client effects',
+  'renders every stacked bar and %s totals in the initial HTML without client effects',
   (unit) => {
     const { body } = render(AthleteProgress, {
       context: new Map([[WEIGHT_UNIT_CONTEXT, new WeightPreference(() => unit)]]),
       props: {
-        progress: liftProgress([
-          meet('euros', '2024-11-02', '40', '100'),
-          meet('worlds', '2025-06-01', '45', '110'),
+        meets: meetTotals([
+          meet('euros', '2024-11-02', '150', '300'),
+          meet('worlds', '2025-06-01', '160', '310'),
         ]),
       },
     });
     expect(body).toContain('aria-label="Performance over time"');
-    expect(body).toContain(unit === 'kg' ? 'Dips 100 kg' : 'Dips 220.46 lb');
-    expect(body.match(/<path[^>]*stroke="var\(--color-lift-/g)).toHaveLength(2);
-    expect(body).toMatch(/<circle cx="[\d.-]+" cy="[\d.-]+" r="4"/);
-    expect(body).not.toMatch(/(?:cx|cy|d)="[^"]*NaN/);
+    expect(body).toContain(unit === 'kg' ? 'Total 310 kg' : 'Total 683.43 lb');
+    expect(body.match(/<rect[^>]*fill="var\(--color-lift-/g)).toHaveLength(8);
+    expect(body).not.toMatch(/(?:x|y|width|height)="[^"]*NaN/);
   }
 );
 

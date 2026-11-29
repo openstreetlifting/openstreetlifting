@@ -35,9 +35,8 @@
   import { goto } from '$app/navigation';
   import {
     competitionFocusQuery,
-    liftProgress,
+    meetTotals,
     movementMetric,
-    showsProgress,
   } from '#lib/utils/athlete-progress.js';
   import { rankingsHref } from '#lib/state/rankings-return.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
@@ -70,8 +69,7 @@
   let { data }: { data: PageData } = $props();
   const { athlete } = $derived(data);
   const showsDivision = $derived(athlete.competitions.some((c) => c.division));
-  const progress = $derived(liftProgress(athlete.competitions));
-  const charted = $derived(showsProgress(progress));
+  const meets = $derived(meetTotals(athlete.competitions));
   const balance = $derived(balanceComparable(athlete.lift_balance) ? athlete.lift_balance : null);
 
   // Without an event code, recorded lifts are the only evidence of contested movements.
@@ -421,17 +419,13 @@
     />
   {/key}
 
-  {#if charted || balance}
-    <div class="grid items-stretch gap-tile lg:auto-rows-fr lg:grid-cols-2">
-      {#if charted}
-        <AthleteProgress athleteSlug={athlete.slug} {progress} />
-      {/if}
+  <div class="grid items-stretch gap-tile lg:auto-rows-fr lg:grid-cols-2">
+    <AthleteProgress athleteSlug={athlete.slug} {meets} />
 
-      {#if balance}
-        <AthleteBalance {balance} />
-      {/if}
-    </div>
-  {/if}
+    {#if balance}
+      <AthleteBalance {balance} />
+    {/if}
+  </div>
 
   <div class={LAYOUT.section}>
     <Text as="h2" variant="heading" class="mb-3 text-ink">{i18n.t('Competition history')}</Text>
@@ -509,6 +503,7 @@
                       {#each [1, 2, 3] as slot (slot)}
                         {@const attempt = cell.attempts.find((a) => a.attempt_number === slot)}
                         <span
+                          style:color={attempt?.is_successful ? lift.tone : undefined}
                           class="text-right {attempt && !attempt.is_successful
                             ? CELL.discounted
                             : CELL.data}"

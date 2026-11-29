@@ -3,226 +3,260 @@
   import { useI18n } from '#lib/i18n/index.js';
   import { useWeightUnit } from '#lib/state/weight-unit.svelte.js';
   import { CHART, TEXT } from '#lib/constants/typography.js';
-  import { AXIS, PLOT_PADDING, yTitle } from '#lib/utils/chart.js';
+  import { AXIS, BAND_AXIS, PLOT_PADDING, yTitle } from '#lib/utils/chart.js';
   import {
+    MIN_CHARTED_MEETS,
     competitionFocusQuery,
-    type LiftProgress,
-    type ProgressPoint,
+    type MeetTotal,
   } from '#lib/utils/athlete-progress.js';
-  import type { Lift } from '#lib/constants/lift.js';
+  import { LIFTS } from '#lib/constants/lift.js';
   import { formatLongDate } from '#lib/utils/format.js';
   import { resolve } from '$app/paths';
-  import { Chart, Layer, Axis, Spline, Circle } from 'layerchart/svg';
-  import { Tooltip, type ChartState } from 'layerchart';
-  import { scaleUtc, scaleLinear } from 'd3-scale';
-  import { utcMonth } from 'd3-time';
+  import { Chart, Tooltip, type ChartState } from 'layerchart';
+  import { scaleBand, scaleLinear, type ScaleBand } from 'd3-scale';
 
   const i18n = useI18n();
   const weights = useWeightUnit();
 
+  let { meets, athleteSlug }: { meets: MeetTotal[]; athleteSlug?: string } = $props();
+
+  const BAR_WIDTH = 40;
+  const LABEL_ROOM = 18;
+  const STACK_ORDER = [...LIFTS].reverse();
+
   let chartWidth = $state<number>();
   let measuredHeight = $state<number>();
   const chartHeight = $derived(measuredHeight || 448);
+  type BarChart = ChartState<MeetTotal, ScaleBand<string>>;
+  let chartContext = $state<BarChart>();
 
-  let { progress, athleteSlug }: { progress: LiftProgress[]; athleteSlug?: string } = $props();
-
-  type PlottedPoint = ProgressPoint & { lift: Lift; plotted: number };
-
-  const series = $derived(
-    progress.map(({ lift, points }) => ({
-      lift,
-      points: points.map((point): PlottedPoint => ({
-        ...point,
-        lift,
-        plotted: weights.value(point.value),
-      })),
-    }))
-  );
-  const chartPoints = $derived(series.flatMap(({ points }) => points));
-  let chartContext = $state<ChartState<PlottedPoint>>();
-
+  const charted = $derived(meets.length >= MIN_CHARTED_MEETS);
   const yDomain = $derived.by(() => {
-    const values = chartPoints.map((point) => point.plotted);
-    const low = Math.min(...values);
-    const high = Math.max(...values);
-    const margin = (high - low) * 0.1 || high * 0.1;
+    const high = Math.max(...meets.map((meet) => weights.value(meet.total)));
     return scaleLinear()
-      .domain([Math.max(0, low - margin), high + margin])
+      .domain([0, high * 1.08])
       .nice(4)
       .domain();
   });
-  const xDomain = $derived.by(() => {
-    const times = chartPoints.map((point) => point.timestamp);
-    return [
-      utcMonth.floor(new Date(Math.min(...times))),
-      utcMonth.offset(utcMonth.floor(new Date(Math.max(...times))), 1),
-    ];
-  });
+  const month = $derived(
+    new Intl.DateTimeFormat(i18n.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' })
+  );
+  const labels = $derived(
+    new Map(meets.map((meet) => [meet.competition.competition_id, month.format(meet.timestamp)]))
+  );
 
-  function competitionLink(point: PlottedPoint) {
-    const query = competitionFocusQuery(point.lift.key, athleteSlug);
-    return i18n.href(resolve(`competitions/${point.competition.competition_slug}?${query}`));
+  function segments(meet: MeetTotal) {
+    let base = 0;
+    return STACK_ORDER.map((lift) => {
+      const value = meet.lifts.find((entry) => entry.lift.key === lift.key)?.value ?? 0;
+      const segment = { lift, from: base, to: base + weights.value(value) };
+      base = segment.to;
+      return segment;
+    });
   }
 
-  function pointLabel(point: PlottedPoint): string {
-    return `${point.competition.competition_name}, ${formatLongDate(point.competition.competition_date, i18n.locale)}, ${i18n.t(point.lift.label)} ${weights.format(point.value, i18n.locale)} ${weights.unit}`;
+  function competitionLink(meet: MeetTotal) {
+    const query = competitionFocusQuery('total', athleteSlug);
+    return i18n.href(resolve(`competitions/${meet.competition.competition_slug}?${query}`));
+  }
+
+  function barLabel(meet: MeetTotal): string {
+    const lifts = meet.lifts
+      .map(({ lift, value }) => `${i18n.t(lift.label)} ${weights.format(value, i18n.locale)}`)
+      .join(', ');
+    return `${meet.competition.competition_name}, ${formatLongDate(meet.competition.competition_date, i18n.locale)}, ${i18n.t('Total')} ${weights.format(meet.total, i18n.locale)} ${weights.unit}: ${lifts}`;
+  }
+
+  function hide(context: BarChart) {
+    context.tooltip.isHoveringTooltipContent = false;
+    context.tooltip.hide();
   }
 </script>
 
 <ChartPanel title={i18n.t('Performance over time')}>
   <ul class="{TEXT.meta} mb-2 flex flex-wrap gap-x-4 gap-y-1 text-secondary">
-    {#each series as { lift } (lift.key)}
+    {#each LIFTS as lift (lift.key)}
       <li class="flex items-center gap-2">
-        <span class="h-0.5 w-4 rounded-full" style:background={lift.tone} aria-hidden="true"></span>
+        <span class="size-2.5 rounded-xs" style:background={lift.tone} aria-hidden="true"></span>
         {i18n.t(lift.label)}
       </li>
     {/each}
   </ul>
 
-  {#key weights.unit}
-    <div
-      class="{CHART.plot} w-full"
-      bind:clientWidth={chartWidth}
-      bind:clientHeight={measuredHeight}
-      onfocusout={(event) => {
-        if (
-          event.relatedTarget instanceof Node &&
-          event.currentTarget.contains(event.relatedTarget)
-        )
-          return;
-        if (chartContext) {
-          chartContext.tooltip.isHoveringTooltipContent = false;
-          chartContext.tooltip.hide();
-        }
-      }}
-    >
-      <Chart
-        bind:context={chartContext}
-        ssr
-        width={chartWidth || 400}
-        class="relative h-full! w-full! overflow-hidden [container-type:inline-size]"
-        height={chartHeight}
-        data={chartPoints}
-        x="timestamp"
-        y="plotted"
-        xScale={scaleUtc()}
-        {xDomain}
-        {yDomain}
-        padding={{ ...PLOT_PADDING, right: 28, bottom: 36 }}
-        tooltipContext={{ mode: 'manual' }}
+  {#if charted}
+    {#key weights.unit}
+      <div
+        class="{CHART.plot} w-full"
+        bind:clientWidth={chartWidth}
+        bind:clientHeight={measuredHeight}
+        onfocusout={(event) => {
+          if (
+            event.relatedTarget instanceof Node &&
+            event.currentTarget.contains(event.relatedTarget)
+          )
+            return;
+          if (chartContext) hide(chartContext);
+        }}
       >
-        {#snippet children({ context })}
-          <Layer
-            viewBox={`0 0 ${context.containerWidth} ${context.containerHeight}`}
-            style="width: 100cqw; height: 100%"
-            aria-label={i18n.t('Performance over time')}
-            role="group"
-          >
-            <Axis placement="bottom" {...AXIS} tickMultiline tickOcclusion />
-            <Axis
-              placement="left"
-              {...AXIS}
-              {...yTitle(weights.unit)}
-              ticks={4}
-              format={(value: number) => i18n.number(value)}
-              grid={{ class: 'stroke-stroke' }}
-            />
-            {#each series as { lift, points } (lift.key)}
-              {#if points.length > 1}
-                <Spline
-                  data={points}
-                  x="timestamp"
-                  y="plotted"
-                  stroke={lift.tone}
-                  strokeWidth={2}
-                />
-              {/if}
-            {/each}
-            {#each chartPoints as point (`${point.lift.key}:${point.competition.competition_id}`)}
-              {@const cx = context.xScale(point.timestamp)}
-              {@const cy = context.yScale(point.plotted)}
-              <Circle
-                {cx}
-                {cy}
-                r={context.tooltip.data === point ? 6 : 4}
-                fill={point.lift.tone}
-                class="stroke-canvas"
-                strokeWidth={2}
-              />
-              <Circle
-                {cx}
-                {cy}
-                r={16}
+        <Chart
+          bind:context={chartContext}
+          ssr
+          width={chartWidth || 400}
+          height={chartHeight}
+          data={meets}
+          x={(meet: MeetTotal) => meet.competition.competition_id}
+          y={(meet: MeetTotal) => weights.value(meet.total)}
+          xScale={scaleBand().paddingInner(0.3).paddingOuter(0.15)}
+          yScale={scaleLinear()}
+          {yDomain}
+          padding={{ ...PLOT_PADDING, right: 12, bottom: 36 }}
+          axis
+          grid={{ x: false, y: true }}
+          rule={false}
+          tooltipContext={{ mode: 'manual' }}
+          props={{
+            svg: {
+              viewBox: `0 0 ${chartWidth || 400} ${chartHeight}`,
+              preserveAspectRatio: 'none',
+            },
+            xAxis: {
+              ...BAND_AXIS,
+              tickLabelProps: { ...BAND_AXIS.tickLabelProps, class: CHART.tick },
+              format: (id: string) => labels.get(id) ?? '',
+            },
+            yAxis: {
+              ...AXIS,
+              ...yTitle(weights.unit),
+              ticks: 4,
+              format: (value: number) => i18n.number(value),
+            },
+          }}
+          role="group"
+          aria-label={i18n.t('Performance over time')}
+          class="relative max-h-full max-w-full"
+        >
+          {#snippet marks({ context })}
+            {@const band = context.xScale.bandwidth?.() ?? 0}
+            {@const width = Math.min(band, BAR_WIDTH)}
+            {#each meets as meet (meet.competition.competition_id)}
+              {@const x =
+                (context.xScale(meet.competition.competition_id) ?? 0) + (band - width) / 2}
+              {@const top = context.yScale(weights.value(meet.total))}
+              {@const active = context.tooltip.data === meet}
+              <g opacity={context.tooltip.data && !active ? 0.55 : 1}>
+                {#each segments(meet) as segment (segment.lift.key)}
+                  <rect
+                    {x}
+                    y={context.yScale(segment.to)}
+                    {width}
+                    height={Math.max(0, context.yScale(segment.from) - context.yScale(segment.to))}
+                    fill={segment.lift.tone}
+                    class="stroke-canvas"
+                    stroke-width="1"
+                  />
+                {/each}
+              </g>
+              <text
+                x={x + width / 2}
+                y={top - 6}
+                text-anchor="middle"
+                class="pointer-events-none fill-secondary font-mono text-micro"
+                aria-hidden="true"
+              >
+                {i18n.number(weights.value(meet.total))}
+              </text>
+              <rect
+                {x}
+                y={top - LABEL_ROOM}
+                {width}
+                height={Math.max(0, context.yScale(0) - top + LABEL_ROOM)}
                 fill="transparent"
                 class="cursor-pointer outline-none focus-visible:stroke-focus"
-                strokeWidth={2}
+                stroke-width="2"
                 role="button"
-                tabindex={0}
-                aria-label={pointLabel(point)}
-                aria-pressed={context.tooltip.data === point}
+                tabindex="0"
+                aria-label={barLabel(meet)}
+                aria-pressed={active}
                 onpointerenter={(event) => {
-                  if (event.pointerType !== 'touch') context.tooltip.show({ data: point });
+                  if (event.pointerType !== 'touch') context.tooltip.show({ data: meet });
                 }}
                 onpointerleave={(event) => {
                   if (event.pointerType !== 'touch') context.tooltip.hide();
                 }}
-                onclick={() => context.tooltip.show({ data: point })}
-                onfocus={() => context.tooltip.show({ data: point })}
+                onclick={() => context.tooltip.show({ data: meet })}
+                onfocus={() => context.tooltip.show({ data: meet })}
                 onkeydown={(event) => {
-                  if (event.key === 'Escape') {
-                    context.tooltip.isHoveringTooltipContent = false;
-                    context.tooltip.hide();
-                  }
+                  if (event.key === 'Escape') hide(context);
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    context.tooltip.show({ data: point });
+                    context.tooltip.show({ data: meet });
                   }
                 }}
               />
             {/each}
-          </Layer>
-          <Tooltip.Root
-            {context}
-            x="data"
-            y="data"
-            yOffset={12}
-            anchor="bottom"
-            contained="container"
-            portal={false}
-            pointerEvents
-            motion="none"
-            fadeDuration={0}
-            variant="none"
-            onkeydown={(event) => {
-              if (event.key === 'Escape') {
-                context.tooltip.isHoveringTooltipContent = false;
-                context.tooltip.hide();
-              }
-            }}
-            classes={{
-              content: CHART.tooltip,
-            }}
-          >
-            {#snippet children({ data: point })}
-              <div role="tooltip" aria-live="polite">
-                <a
-                  href={competitionLink(point)}
-                  class="{CHART.tooltipTitle} underline decoration-stroke-strong underline-offset-4"
-                >
-                  {point.competition.competition_name}
-                </a>
-                <dl class={CHART.tooltipRows}>
-                  <dt>{i18n.t(point.lift.label)}</dt>
-                  <dd class={CHART.tooltipValue}>
-                    {weights.format(point.value, i18n.locale)}
-                    {weights.unit}
-                  </dd>
-                </dl>
-              </div>
-            {/snippet}
-          </Tooltip.Root>
-        {/snippet}
-      </Chart>
+          {/snippet}
+          {#snippet tooltip({ context })}
+            <Tooltip.Root
+              {context}
+              x="data"
+              y="data"
+              xOffset={(context.xScale.bandwidth?.() ?? 0) / 2}
+              yOffset={LABEL_ROOM + 6}
+              anchor="bottom"
+              contained="container"
+              portal={false}
+              pointerEvents
+              motion="none"
+              fadeDuration={0}
+              variant="none"
+              onkeydown={(event) => {
+                if (event.key === 'Escape') hide(context);
+              }}
+              classes={{ content: CHART.tooltip }}
+            >
+              {#snippet children({ data: meet })}
+                <div role="tooltip" aria-live="polite">
+                  <a
+                    href={competitionLink(meet)}
+                    class="{CHART.tooltipTitle} underline decoration-stroke-strong underline-offset-4"
+                  >
+                    {meet.competition.competition_name}
+                  </a>
+                  <dl class={CHART.tooltipRows}>
+                    {#each meet.lifts as { lift, value } (lift.key)}
+                      <dt class="flex items-center gap-2">
+                        <span
+                          class="size-2 rounded-xs"
+                          style:background={lift.tone}
+                          aria-hidden="true"
+                        ></span>
+                        {i18n.t(lift.label)}
+                      </dt>
+                      <dd class={CHART.tooltipValue}>
+                        {weights.format(value, i18n.locale)}
+                        {weights.unit}
+                      </dd>
+                    {/each}
+                    <dt class="font-medium text-ink">{i18n.t('Total')}</dt>
+                    <dd class="{CHART.tooltipValue} font-medium">
+                      {weights.format(meet.total, i18n.locale)}
+                      {weights.unit}
+                    </dd>
+                  </dl>
+                </div>
+              {/snippet}
+            </Tooltip.Root>
+          {/snippet}
+        </Chart>
+      </div>
+    {/key}
+  {:else}
+    <div
+      class="{CHART.plot} flex w-full items-center justify-center rounded-sm border border-dashed border-stroke"
+    >
+      <p class="{TEXT.meta} text-muted">
+        {i18n.t('Shown after two full MPDS meets.')}
+      </p>
     </div>
-  {/key}
+  {/if}
 </ChartPanel>

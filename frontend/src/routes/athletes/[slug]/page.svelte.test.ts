@@ -375,13 +375,13 @@ it('keeps global rankings and history when country is not recorded', async () =>
     .toBeVisible();
 });
 
-it('drops both chart sections when neither chart has data to show', async () => {
+it('keeps an empty performance frame and drops lift balance when neither has data', async () => {
   const lifter = athlete();
   lifter.total_competitions = 1;
   lifter.lift_balance = { ...balance('Elite Men -80kg'), field: 9 };
   render(AthletePage, { data: { locale: 'en', risEdition: 2026, athlete: lifter } });
   await expect.element(page.getByRole('heading', { name: /Alex Martin/, level: 1 })).toBeVisible();
-  expect(page.getByRole('heading', { name: 'Performance over time' }).elements()).toHaveLength(0);
+  await expect.element(page.getByText('Shown after two full MPDS meets.')).toBeVisible();
   expect(page.getByRole('heading', { name: 'Lift balance' }).elements()).toHaveLength(0);
 });
 
@@ -392,7 +392,7 @@ it('shows lift balance as its own section after a single competition', async () 
   render(AthletePage, { data: { locale: 'en', risEdition: 2026, athlete: lifter } });
   await expect.element(page.getByRole('heading', { name: 'Lift balance', level: 2 })).toBeVisible();
   expect(page.getByRole('heading', { name: 'Performance', level: 2 }).elements()).toHaveLength(0);
-  expect(page.getByRole('heading', { name: 'Performance over time' }).elements()).toHaveLength(0);
+  await expect.element(page.getByText('Shown after two full MPDS meets.')).toBeVisible();
 });
 
 it('marks a lift that is a current record', async () => {

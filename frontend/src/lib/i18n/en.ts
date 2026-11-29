@@ -24,6 +24,7 @@ export const messages = [
   'Open menu',
   'Close menu',
   'Performance over time',
+  'Shown after two full MPDS meets.',
   'Event',
   'Best',
   'Date',

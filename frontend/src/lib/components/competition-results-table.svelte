@@ -219,6 +219,7 @@
                 {#each [1, 2, 3] as slot (slot)}
                   {@const attempt = cell.attempts.find((a) => a.attempt_number === slot)}
                   <span
+                    style:color={attempt?.is_successful ? lift.tone : undefined}
                     class="text-right {attempt && !attempt.is_successful
                       ? CELL.discounted
                       : CELL.data}"

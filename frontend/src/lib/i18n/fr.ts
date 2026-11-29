@@ -27,6 +27,7 @@ export default {
   'Open menu': 'Ouvrir le menu',
   'Close menu': 'Fermer le menu',
   'Performance over time': 'Évolution des performances',
+  'Shown after two full MPDS meets.': 'Affiché après deux compétitions MPDS complètes.',
   Event: 'Format',
   Best: 'Meilleur',
   Date: 'Date',

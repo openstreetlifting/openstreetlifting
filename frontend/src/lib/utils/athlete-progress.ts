@@ -12,43 +12,41 @@ export function competitionFocusQuery(metric: RankingMetric, athleteSlug?: strin
   return query.toString();
 }
 
-export interface ProgressPoint {
+export const MIN_CHARTED_MEETS = 2;
+
+export interface MeetTotal {
   competition: AthleteCompetitionSummary;
   timestamp: number;
-  value: number;
+  total: number;
+  lifts: { lift: Lift; value: number }[];
 }
 
-export interface LiftProgress {
-  lift: Lift;
-  points: ProgressPoint[];
+function meetTotal(competition: AthleteCompetitionSummary): MeetTotal | null {
+  if (competition.status !== 'competed' || competition.event !== 'MPDS') return null;
+  const timestamp = Date.parse(competition.competition_date);
+  const total = Number(competition.total ?? NaN);
+  if (!Number.isFinite(timestamp) || !Number.isFinite(total)) return null;
+  const lifts = LIFTS.map((lift) => {
+    const raw = competition.lifts.find(
+      (entry) => entry.movement_name === lift.movement
+    )?.best_weight;
+    return { lift, value: raw == null ? NaN : Number(raw) };
+  });
+  if (lifts.some(({ value }) => !Number.isFinite(value))) return null;
+  return { competition, timestamp, total, lifts };
 }
 
-function liftPoints(competitions: AthleteCompetitionSummary[], movement: Movement) {
-  const byCompetition = new Map<string, ProgressPoint>();
+export function meetTotals(competitions: AthleteCompetitionSummary[]): MeetTotal[] {
+  const best = new Map<string, MeetTotal>();
   for (const competition of competitions) {
-    if (competition.status !== 'competed') continue;
-    const timestamp = Date.parse(competition.competition_date);
-    const raw = competition.lifts.find((lift) => lift.movement_name === movement)?.best_weight;
-    const value = raw == null ? NaN : Number(raw);
-    if (!Number.isFinite(timestamp) || !Number.isFinite(value)) continue;
-    const existing = byCompetition.get(competition.competition_id);
-    if (!existing || value > existing.value) {
-      byCompetition.set(competition.competition_id, { competition, timestamp, value });
-    }
+    const meet = meetTotal(competition);
+    if (!meet) continue;
+    const existing = best.get(competition.competition_id);
+    if (!existing || meet.total > existing.total) best.set(competition.competition_id, meet);
   }
-  return [...byCompetition.values()].sort(
+  return [...best.values()].sort(
     (a, b) =>
       a.timestamp - b.timestamp ||
       a.competition.competition_id.localeCompare(b.competition.competition_id)
   );
-}
-
-export function liftProgress(competitions: AthleteCompetitionSummary[]): LiftProgress[] {
-  return LIFTS.map((lift) => ({ lift, points: liftPoints(competitions, lift.movement) })).filter(
-    ({ points }) => points.length > 0
-  );
-}
-
-export function showsProgress(progress: LiftProgress[]): boolean {
-  return progress.filter(({ points }) => points.length >= 2).length >= 2;
 }
