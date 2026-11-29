@@ -1,11 +1,11 @@
 Division,Sex,CategorySex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,ReportedRisEdition,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-FNSL Elite,M,MX,,Max,Amblard,,FR,86.5,100.37,525,,competed,,2025,22.5,27.5,32.5,32.5,72.5,77.5,81.25x,77.5,117.5,125x,125,125,272.5,280,290,290
-FNSL Elite,M,MX,,Thavisay,Chanthaboun,,FR,74.2,95.73,452.5,,competed,,2025,18.75,22.5,25,25,70,76.25,78.75x,76.25,125,131.25,135x,131.25,210,220,227.5x,220
-FNSL Elite,M,MX,,Donan Ibrahim,Claret,,DZ,74.9,89.19,425,,competed,,2025,27.5,35,37.5,37.5,72.5,80,82.5x,80,115,125,130x,125,167.5,177.5,182.5,182.5
+FNSL Elite,M,MX,,Max,Amblard,,FR,86.5,100.37,525,1,competed,,2025,22.5,27.5,32.5,32.5,72.5,77.5,81.25x,77.5,117.5,125x,125,125,272.5,280,290,290
+FNSL Elite,M,MX,,Thavisay,Chanthaboun,,FR,74.2,95.73,452.5,3,competed,,2025,18.75,22.5,25,25,70,76.25,78.75x,76.25,125,131.25,135x,131.25,210,220,227.5x,220
+FNSL Elite,M,MX,,Donan Ibrahim,Claret,,DZ,74.9,89.19,425,4,competed,,2025,27.5,35,37.5,37.5,72.5,80,82.5x,80,115,125,130x,125,167.5,177.5,182.5,182.5
 FNSL Elite,M,MX,,Alix,Davy,,FR,,,,,no_show,,,,,,,,,,,,,,,,,,
-FNSL Elite,F,MX,,Anne-Sophie,Gherardi,,FR,61.5,98.28,243.75,,competed,,,10,15,16.25x,15,27.5,33.75,37.5x,33.75,55,60x,60,60,125,135,137.5x,135
-FNSL Elite,F,MX,,Amélia,Jézéquel,,FR,61.8,97.53,245,,competed,,2025,7.5,10,15x,10,27.5,33.75,37.5x,33.75,40,46.25,51.25,51.25,137.5,145,150,150
-FNSL Elite,M,MX,,Georges,Louvel,,FR,79.9,70.15,491.25,,competed,,,20,26.25,28.75,28.75,70,75,80,80,130,135,140,140,232.5,242.5,252.5x,242.5
+FNSL Elite,F,MX,,Anne-Sophie,Gherardi,,FR,61.5,97.28,243.75,6,competed,,2025,10,15,16.25x,15,27.5,33.75,37.5x,33.75,55,60x,60,60,125,135,137.5x,135
+FNSL Elite,F,MX,,Amélia,Jézéquel,,FR,61.8,97.53,245,5,competed,,2025,7.5,10,15x,10,27.5,33.75,37.5x,33.75,40,46.25,51.25,51.25,137.5,145,150,150
+FNSL Elite,M,MX,,Georges,Louvel,,FR,79.9,98.11,491.25,2,competed,,2025,20,26.25,28.75,28.75,70,75,80,80,130,135,140,140,232.5,242.5,252.5x,242.5
 FNSL Elite,F,MX,,Juliette,Roux,,FR,,,,,no_show,,,,,,,,,,,,,,,,,,
 FNSL Masters,M,,,Yoann,Francius,,FR,72.3,,322.5,3,competed,,,12.5,15,17.5x,15,52.5,60,,60,82.5,87.5,,87.5,160,170x,,160
 FNSL Masters,M,,,Julian,Letestu,,FR,81.3,,397.5,2,competed,,,7.5,10x,,7.5,55,60,,60,90,95,,95,222.5,235,,235
@@ -50,8 +50,8 @@ Open,M,,87,Andry,Rakotojoelina,,FR,80.9,83.45,421.25,3,competed,,2025,17.5,21.25
 Open,M,,87,Arno,Tousch,,FR,,,,,no_show,,,,,,,,,,,,,,,,,,
 Open,M,,87+,Tom,Berthier,,FR,96.6,111.11,600,1,competed,,2025,25,30,35,35,85,95,100,100,160,175x,175,175,270,280,290,290
 Open,M,,87+,Jonathan,Jacomino,,FR,94.5,67.65,363.75,4,competed,,2025,10x,12.5,16.25,16.25,60,67.5,72.5,72.5,105,115x,125x,105,160,170x,170,170
-Open,M,,87+,Adrien,Pelfresne,,FR,92.9,75.15,400,3,competed,,,10,12.5,15x,12.5,58.75,65,70,70,100,110,120x,110,185x,195,207.5,207.5
-Open,M,,87+,Marlony,Pina Mendes,,FR,95.4,80.51,428.75,2,competed,,,16.25,21.25x,21.25x,16.25,67.5,75,82.5,82.5,107.5,120,130x,120,185,200,210,210
+Open,M,,87+,Adrien,Pelfresne,,FR,92.9,74.68,400,3,competed,,2025,10,12.5,15x,12.5,58.75,65,70,70,100,110,120x,110,185x,195,207.5,207.5
+Open,M,,87+,Marlony,Pina Mendes,,FR,95.4,79.58,428.75,2,competed,,2025,16.25,21.25x,21.25x,16.25,67.5,75,82.5,82.5,107.5,120,130x,120,185,200,210,210
 Open,M,,87+,Loïck,Pipolo,,CH,,,,,no_show,,,,,,,,,,,,,,,,,,
 Open,F,,57,Elise,Cusey,,FR,56.5,80.08,190,1,competed,,2025,0,2.5,3.75,3.75,17.5,22.5,26.25,26.25,46.25,51.25,55,55,95,105,115x,105
 Open,F,,57,Blanche,Girard,,FR,52.9,71.07,,,disqualified,,,0x,0x,0x,,20,25,27.5x,25,40,45,47.5,47.5,75,82.5,87.5,87.5
