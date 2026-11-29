@@ -488,7 +488,7 @@
                 {formatDate(competition.competition_date, i18n.locale)}
               </td>
               <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
-                {weights.category(competition.category_name, i18n.locale)}
+                {weights.weightClass(competition.category_name, i18n.locale) ?? NO_VALUE}
               </td>
               {#if showsDivision}
                 <td class="{TABLE_CELL} {CELL.data}">{competition.division || NO_VALUE}</td>
