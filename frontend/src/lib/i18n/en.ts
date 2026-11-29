@@ -66,6 +66,7 @@ export const messages = [
   'Year',
   'All Classes',
   'Sort by',
+  'Official places',
   'By {sort}',
   'By class',
   'By index',

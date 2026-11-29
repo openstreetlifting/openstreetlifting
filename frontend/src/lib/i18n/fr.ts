@@ -73,6 +73,7 @@ export default {
   Year: 'Année',
   'All Classes': 'Toutes les catégories',
   'Sort by': 'Trier par',
+  'Official places': 'Classement officiel',
   'By {sort}': 'Par {sort}',
   'By class': 'Par catégorie',
   'By index': 'Par indice',
