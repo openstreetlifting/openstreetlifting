@@ -185,7 +185,9 @@ importing.
 - Ties share a place and skip the next ones: `1, 2, 2, 4`.
 - Only `competed` athletes have a place. Leave it empty for `disqualified` and
   `no_show`.
-- A contest is placed for every competed athlete or for none.
+- A contest is placed for every athlete with a result or for none. A competed
+  athlete without a `TotalKg`, or without a score in a RIS contest, can stay
+  unplaced.
 - Leave it empty while the competition is `live`, and fill it when it moves to
   `completed`.
 

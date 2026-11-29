@@ -53,6 +53,20 @@ impl CanonicalFormat {
             }
         })
     }
+
+    #[must_use]
+    pub fn can_be_placed(&self, category: &CategoryData, athlete: &AthleteData) -> bool {
+        athlete.status == AthleteStatus::Competed
+            && match self.placing_rule(category) {
+                osl_domain::RankBy::Total => athlete.total.is_some(),
+                osl_domain::RankBy::Ris => {
+                    athlete.reported_ris.is_some()
+                        || (self.movements == Movement::ALL
+                            && athlete.total.is_some()
+                            && athlete.bodyweight.is_some())
+                }
+            }
+    }
 }
 
 #[derive(Debug, Clone)]
