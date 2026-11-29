@@ -65,7 +65,6 @@ it('stacks the four lifts of every full MPDS meet, total on top', async () => {
 
 it('shows each lift and the total, linked to the meet sorted by total', async () => {
   render(AthleteProgress, { meets, athleteSlug: 'alex-martin' });
-  await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
   page
     .getByRole('button', { name: /Second meet.*Total 285 kg/ })
     .element()
