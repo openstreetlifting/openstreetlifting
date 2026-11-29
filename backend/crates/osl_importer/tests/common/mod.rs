@@ -2,7 +2,8 @@
 
 use chrono::NaiveDate;
 use osl_domain::{
-    AthleteStatus, CompetitionStatus, CountryCode, Gender, Movement, WeightClassSlug,
+    AthleteStatus, CompetitionStatus, CountryCode, Edition, Gender, Movement, RankBy,
+    WeightClassSlug, ris,
 };
 use osl_importer::canonical::models::{
     AthleteData, AttemptData, CanonicalFormat, CategoryData, CompetitionData, FederationData,
@@ -199,7 +200,93 @@ pub async fn try_import(pool: &PgPool, mut canonical: CanonicalFormat) -> osl_im
             }
         }
     }
+    place(&mut canonical);
     CanonicalTransformer::new(pool)
         .import_to_database(canonical)
         .await
+}
+
+pub fn validate(
+    canonical: &CanonicalFormat,
+) -> osl_importer::Result<osl_importer::canonical::validator::ValidationReport> {
+    let mut canonical = canonical.clone();
+    place(&mut canonical);
+    osl_importer::canonical::validator::CanonicalValidator::validate(&canonical)
+}
+
+pub fn prepare(canonical: &mut CanonicalFormat) -> osl_importer::Result<()> {
+    place(canonical);
+    osl_importer::canonical::format::prepare(canonical)
+}
+
+pub fn place(canonical: &mut CanonicalFormat) {
+    if !matches!(
+        canonical.competition.status,
+        None | Some(CompetitionStatus::Completed)
+    ) {
+        return;
+    }
+    for index in 0..canonical.categories.len() {
+        let category = &canonical.categories[index];
+        if category
+            .athletes
+            .iter()
+            .any(|athlete| athlete.place.is_some())
+        {
+            continue;
+        }
+        let rule = canonical.placing_rule(category);
+        let mut ranked: Vec<(usize, Decimal, Decimal, Option<Decimal>)> = category
+            .athletes
+            .iter()
+            .enumerate()
+            .filter(|(_, athlete)| athlete.status == AthleteStatus::Competed)
+            .filter_map(|(position, athlete)| {
+                let total = athlete
+                    .total
+                    .or_else(|| athlete.total_from_lifts(&canonical.movements));
+                let value = match rule {
+                    RankBy::Total => total?,
+                    RankBy::Ris => athlete.reported_ris.or_else(|| {
+                        (canonical.movements == Movement::ALL && athlete.gender != Gender::Mx)
+                            .then_some(())?;
+                        Some(ris::compute(
+                            athlete.bodyweight?,
+                            total?,
+                            athlete.gender,
+                            Edition::CURRENT,
+                        ))
+                    })?,
+                };
+                Some((
+                    position,
+                    value,
+                    total.unwrap_or_default(),
+                    athlete.bodyweight,
+                ))
+            })
+            .collect();
+        ranked.sort_by(|a, b| {
+            b.1.cmp(&a.1).then(b.2.cmp(&a.2)).then(
+                a.3.unwrap_or(Decimal::MAX)
+                    .cmp(&b.3.unwrap_or(Decimal::MAX)),
+            )
+        });
+        let mut places = Vec::with_capacity(ranked.len());
+        for (rank, entry) in ranked.iter().enumerate() {
+            let shared = rank > 0 && {
+                let previous = &ranked[rank - 1];
+                (previous.1, previous.2, previous.3) == (entry.1, entry.2, entry.3)
+            };
+            let place = if shared {
+                places[rank - 1]
+            } else {
+                i16::try_from(rank + 1).unwrap()
+            };
+            places.push(place);
+        }
+        for ((position, ..), place) in ranked.iter().zip(places) {
+            canonical.categories[index].athletes[*position].place = Some(place);
+        }
+    }
 }

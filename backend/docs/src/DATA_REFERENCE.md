@@ -67,12 +67,10 @@ Each contest (one division, sex and weight class) is ordered by one metric:
 | `total`   | `TotalKg`                                                                |
 | `ris`     | RIS. MPDS uses each athlete's own formula when its inputs are available. |
 
-`Place` holds the place the organiser announced, and it always wins: a new RIS
-edition or a fix to OSL's scoring never moves it. See [Place](#place).
-
-A contest without `Place` is placed by OSL. A RIS contest then uses
-`ReportedRis` where the source published one and the current RIS otherwise.
-Results still show the current RIS wherever OSL can compute it.
+`rank_by` says how the organiser placed the contest. The places themselves come
+from `Place`, so a new RIS edition or a fix to OSL's scoring never moves them.
+See [Place](#place). Results still show the current RIS wherever OSL can
+compute it.
 
 Without a declaration, a contest with a weight class ranks by total and a
 contest without one ranks by RIS. Declare `rank_by` only where the organizer
@@ -185,14 +183,16 @@ importing.
 - Ties share a place and skip the next ones: `1, 2, 2, 4`.
 - Only `competed` athletes have a place. Leave it empty for `disqualified` and
   `no_show`.
-- A contest is placed for every athlete with a result or for none. A competed
-  athlete without a `TotalKg`, or without a score in a RIS contest, can stay
+- A `completed` competition places every competed athlete with a result. An
+  athlete without a `TotalKg`, or without a score in a RIS contest, stays
   unplaced.
+- When the source publishes no places, place by the contest's rule and say so.
 - Leave it empty while the competition is `live`, and fill it when it moves to
   `completed`.
 
 | Check                                                  | Result  |
 | ------------------------------------------------------ | ------- |
+| A result without a place, completed competition       | Error   |
 | A gap, or a tie that does not skip                     | Error   |
 | A better place with a lower `TotalKg`, total contest   | Error   |
 | A tie between different totals, total contest          | Error   |
@@ -301,14 +301,13 @@ A non-MPDS event ranks by RIS only with:
 - `rank_by = "ris"` under `[competition]`, supported by the organizer's rules.
 - No weight classes anywhere in the competition. Omit `WeightClassKg`; one
   weight-classed contest makes the whole meet ineligible.
-- The organizer's published score in `ReportedRis` for each athlete who receives
-  a RIS placing.
+- The organizer's published score in `ReportedRis` for each athlete with a RIS.
 
 For a mixed contest, retain each athlete's `Sex` and set `CategorySex=MX`.
 
-A missing score produces a warning and leaves that athlete without a RIS
-placing, even when total and bodyweight are known. OSL does not verify a
-non-MPDS score against the MPDS formula or recover bodyweight from it.
+A missing score produces a warning and leaves that athlete without a RIS, even
+when total and bodyweight are known. OSL does not verify a non-MPDS score
+against the MPDS formula or recover bodyweight from it.
 
 ## Validation
 

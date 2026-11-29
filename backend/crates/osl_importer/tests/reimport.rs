@@ -135,10 +135,7 @@ async fn ranks_divisions_separately(pool: PgPool) {
     open.athletes[0].first_name = "Jane".to_string();
     elite.categories.push(open);
 
-    CanonicalTransformer::new(&pool)
-        .import_to_database(elite)
-        .await
-        .unwrap();
+    common::import(&pool, elite).await;
 
     let divisions = sqlx::query_scalar!(
         r#"SELECT d.name FROM competition_participants cp

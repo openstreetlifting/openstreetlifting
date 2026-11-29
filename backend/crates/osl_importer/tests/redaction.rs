@@ -58,6 +58,7 @@ impl Workspace {
                 athlete.total = athlete.total_from_lifts(&canonical.movements);
             }
         }
+        common::place(&mut canonical);
         store::write(&directory, &canonical).unwrap();
         directory
     }
@@ -616,8 +617,7 @@ fn rejects_native_names_for_redacted_aliases() {
     let mut replacement = lifter("", "Redacted Athlete #1");
     replacement.native_name = Some("Фикстур Альфа".into());
     let canonical = competition("meet", vec![men_80(vec![replacement])]);
-    let error =
-        osl_importer::canonical::validator::CanonicalValidator::validate(&canonical).unwrap_err();
+    let error = common::validate(&canonical).unwrap_err();
     assert!(error.to_string().contains("NativeName"));
 }
 
