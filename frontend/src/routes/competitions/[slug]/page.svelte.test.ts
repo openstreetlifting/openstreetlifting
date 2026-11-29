@@ -434,6 +434,17 @@ it('opens on one table per contest, women light to heavy, ranked by the meet rul
   );
 });
 
+it('opens a RIS-ranked meet on the official places of each contest', async () => {
+  const results = meet();
+  results.competition.rank_by = 'ris';
+  for (const { category } of results.competition.categories) category.rank_by = 'ris';
+  render(CompetitionPage, { data: results });
+
+  await expect.element(page.getByRole('heading', { name: 'Women -57kg' })).toBeVisible();
+  expect(document.querySelectorAll('table').length).toBeGreaterThan(1);
+  await expect.element(page.getByRole('combobox', { name: 'Sort by' })).toHaveValue('place');
+});
+
 it('ranks every lifter on one board with their sex when sorted by RIS', async () => {
   visit('?movement=ris');
   render(CompetitionPage, { data: meet() });
