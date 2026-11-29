@@ -22,6 +22,7 @@
 
   const BAR_WIDTH = 40;
   const LABEL_ROOM = 18;
+  const MIN_LABEL_WIDTH = 72;
   const STACK_ORDER = [...LIFTS].reverse();
 
   let chartWidth = $state<number>();
@@ -41,8 +42,18 @@
   const month = $derived(
     new Intl.DateTimeFormat(i18n.locale, { month: 'short', year: 'numeric', timeZone: 'UTC' })
   );
+  const year = $derived(new Intl.DateTimeFormat(i18n.locale, { year: 'numeric', timeZone: 'UTC' }));
+  const crowded = $derived((chartWidth || 400) / Math.max(meets.length, 1) < MIN_LABEL_WIDTH);
   const labels = $derived(
-    new Map(meets.map((meet) => [meet.competition.competition_id, month.format(meet.timestamp)]))
+    new Map(
+      meets.map((meet, index) => {
+        const id = meet.competition.competition_id;
+        if (!crowded) return [id, month.format(meet.timestamp)];
+        const label = year.format(meet.timestamp);
+        const previous = index > 0 ? year.format(meets[index - 1].timestamp) : null;
+        return [id, label === previous ? '' : label];
+      })
+    )
   );
 
   function segments(meet: MeetTotal) {

@@ -59,7 +59,6 @@
     STATUS_FLAG,
     NO_VALUE,
     NO_RESULT,
-    TEXT_CELL,
   } from '#lib/constants/table.js';
   import { TEXT } from '#lib/constants/typography.js';
 
@@ -441,6 +440,11 @@
             <RankHeader />
           </th>
           <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Competition')}</th>
+          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Date')}</th>
+          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Class')}</th>
+          {#if showsDivision}
+            <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Division')}</th>
+          {/if}
           <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Total')} ({weights.unit})</th>
           <th class="{TABLE_HEAD_CELL} text-secondary"><RisHeader /></th>
           {#each contested as lift (lift.key)}
@@ -454,11 +458,6 @@
               </span>
             </th>
           {/each}
-          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Date')}</th>
-          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Class')}</th>
-          {#if showsDivision}
-            <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Division')}</th>
-          {/if}
         {/snippet}
 
         {#snippet body(rows)}
@@ -479,11 +478,21 @@
               <td class={TABLE_CELL}>
                 <a
                   href={i18n.href(resolve(`competitions/${competition.competition_slug}`))}
-                  class="{TEXT_CELL.competition} text-ink underline hover:text-secondary focus:ring-2 focus:ring-focus focus:outline-none"
+                  title={competition.competition_name}
+                  class="block max-w-[9rem] truncate text-ink underline hover:text-secondary focus:ring-2 focus:ring-focus focus:outline-none sm:max-w-[12rem]"
                 >
                   {competition.competition_name}
                 </a>
               </td>
+              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
+                {formatDate(competition.competition_date, i18n.locale)}
+              </td>
+              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
+                {weights.category(competition.category_name, i18n.locale)}
+              </td>
+              {#if showsDivision}
+                <td class="{TABLE_CELL} {CELL.data}">{competition.division || NO_VALUE}</td>
+              {/if}
 
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
                 {weights.format(competition.total, i18n.locale)}<RecordMark
@@ -548,15 +557,6 @@
                   </span>
                 </td>
               {/each}
-              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
-                {formatDate(competition.competition_date, i18n.locale)}
-              </td>
-              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
-                {weights.category(competition.category_name, i18n.locale)}
-              </td>
-              {#if showsDivision}
-                <td class="{TABLE_CELL} {CELL.data}">{competition.division || NO_VALUE}</td>
-              {/if}
             </tr>
           {/each}
         {/snippet}
