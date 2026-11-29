@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import AthleteProgress from './athlete-progress.svelte';
 import type { AthleteCompetitionSummary } from '#lib/types/athlete.js';
@@ -65,6 +65,8 @@ it('stacks the four lifts of every full MPDS meet, total on top', async () => {
 
 it('shows each lift and the total, linked to the meet sorted by total', async () => {
   render(AthleteProgress, { meets, athleteSlug: 'alex-martin' });
+  await userEvent.hover(page.getByRole('heading', { name: 'Performance over time' }));
+  await expect.element(page.getByRole('tooltip')).not.toBeInTheDocument();
   page
     .getByRole('button', { name: /Second meet.*Total 285 kg/ })
     .element()
