@@ -1,5 +1,5 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Igor,Gurban,,PL,,,322.5,competed,,,,,,,,,72.5,,,,105,,,,145
-M,Przemysław,Sarnacki,,PL,,,345,competed,,,,,,,,,70,,,,85,,,,190
-M,Cyprian,Sękowski,,PL,,,285,competed,,,,,,,,,55,,,,85,,,,145
-M,Mikołaj,Włoch,,PL,,,270,competed,,,,,,,,,60,,,,90,,,,120
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Igor,Gurban,,PL,,,322.5,2,competed,,,,,,,,,72.5,,,,105,,,,145
+M,Przemysław,Sarnacki,,PL,,,345,1,competed,,,,,,,,,70,,,,85,,,,190
+M,Cyprian,Sękowski,,PL,,,285,3,competed,,,,,,,,,55,,,,85,,,,145
+M,Mikołaj,Włoch,,PL,,,270,4,competed,,,,,,,,,60,,,,90,,,,120
