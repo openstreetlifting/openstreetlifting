@@ -432,7 +432,7 @@ impl CanonicalValidator {
                         athlete.display_name(),
                         status.as_str()
                     )),
-                    (None, AthleteStatus::Competed) => unplaced += 1,
+                    (None, _) if canonical.can_be_placed(category, athlete) => unplaced += 1,
                     (None, _) => {}
                 }
             }
@@ -442,8 +442,8 @@ impl CanonicalValidator {
             }
             if unplaced > 0 {
                 report.errors.push(format!(
-                    "Category '{label}': {unplaced} competed athlete(s) have no Place. \
-                     A contest is placed for everyone or for no one"
+                    "Category '{label}': {unplaced} athlete(s) with a result have no Place. \
+                     A contest is placed for everyone with a result or for no one"
                 ));
             }
 
@@ -921,6 +921,15 @@ mod tests {
     fn rejects_partly_placed_contests() {
         let canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, None)]);
         assert!(errors(&canonical).contains("have no Place"));
+    }
+
+    #[test]
+    fn leaves_lifters_without_a_result_unplaced() {
+        let mut canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, None)]);
+        let bea = &mut canonical.categories[0].athletes[1];
+        bea.total = None;
+        bea.lifts.clear();
+        assert!(CanonicalValidator::validate(&canonical).is_ok());
     }
 
     #[test]
