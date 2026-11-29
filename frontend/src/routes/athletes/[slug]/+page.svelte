@@ -35,9 +35,8 @@
   import { goto } from '$app/navigation';
   import {
     competitionFocusQuery,
-    liftProgress,
+    meetTotals,
     movementMetric,
-    showsProgress,
   } from '#lib/utils/athlete-progress.js';
   import { rankingsHref } from '#lib/state/rankings-return.svelte.js';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
@@ -60,7 +59,6 @@
     STATUS_FLAG,
     NO_VALUE,
     NO_RESULT,
-    TEXT_CELL,
   } from '#lib/constants/table.js';
   import { TEXT } from '#lib/constants/typography.js';
 
@@ -70,8 +68,7 @@
   let { data }: { data: PageData } = $props();
   const { athlete } = $derived(data);
   const showsDivision = $derived(athlete.competitions.some((c) => c.division));
-  const progress = $derived(liftProgress(athlete.competitions));
-  const charted = $derived(showsProgress(progress));
+  const meets = $derived(meetTotals(athlete.competitions));
   const balance = $derived(balanceComparable(athlete.lift_balance) ? athlete.lift_balance : null);
 
   // Without an event code, recorded lifts are the only evidence of contested movements.
@@ -421,17 +418,13 @@
     />
   {/key}
 
-  {#if charted || balance}
-    <div class="grid items-stretch gap-tile lg:auto-rows-fr lg:grid-cols-2">
-      {#if charted}
-        <AthleteProgress athleteSlug={athlete.slug} {progress} />
-      {/if}
+  <div class="grid items-stretch gap-tile lg:auto-rows-fr lg:grid-cols-2">
+    <AthleteProgress athleteSlug={athlete.slug} {meets} />
 
-      {#if balance}
-        <AthleteBalance {balance} />
-      {/if}
-    </div>
-  {/if}
+    {#if balance}
+      <AthleteBalance {balance} />
+    {/if}
+  </div>
 
   <div class={LAYOUT.section}>
     <Text as="h2" variant="heading" class="mb-3 text-ink">{i18n.t('Competition history')}</Text>
@@ -447,6 +440,11 @@
             <RankHeader />
           </th>
           <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Competition')}</th>
+          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Date')}</th>
+          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Class')}</th>
+          {#if showsDivision}
+            <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Division')}</th>
+          {/if}
           <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Total')} ({weights.unit})</th>
           <th class="{TABLE_HEAD_CELL} text-secondary"><RisHeader /></th>
           {#each contested as lift (lift.key)}
@@ -460,11 +458,6 @@
               </span>
             </th>
           {/each}
-          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Date')}</th>
-          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Class')}</th>
-          {#if showsDivision}
-            <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Division')}</th>
-          {/if}
         {/snippet}
 
         {#snippet body(rows)}
@@ -485,11 +478,21 @@
               <td class={TABLE_CELL}>
                 <a
                   href={i18n.href(resolve(`competitions/${competition.competition_slug}`))}
-                  class="{TEXT_CELL.competition} text-ink underline hover:text-secondary focus:ring-2 focus:ring-focus focus:outline-none"
+                  title={competition.competition_name}
+                  class="block max-w-[9rem] truncate text-ink underline hover:text-secondary focus:ring-2 focus:ring-focus focus:outline-none sm:max-w-[12rem]"
                 >
                   {competition.competition_name}
                 </a>
               </td>
+              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
+                {formatDate(competition.competition_date, i18n.locale)}
+              </td>
+              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
+                {weights.weightClass(competition.category_name, i18n.locale) ?? NO_VALUE}
+              </td>
+              {#if showsDivision}
+                <td class="{TABLE_CELL} {CELL.data}">{competition.division || NO_VALUE}</td>
+              {/if}
 
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
                 {weights.format(competition.total, i18n.locale)}<RecordMark
@@ -509,6 +512,7 @@
                       {#each [1, 2, 3] as slot (slot)}
                         {@const attempt = cell.attempts.find((a) => a.attempt_number === slot)}
                         <span
+                          style:color={attempt?.is_successful ? lift.tone : undefined}
                           class="text-right {attempt && !attempt.is_successful
                             ? CELL.discounted
                             : CELL.data}"
@@ -553,15 +557,6 @@
                   </span>
                 </td>
               {/each}
-              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
-                {formatDate(competition.competition_date, i18n.locale)}
-              </td>
-              <td class="{TABLE_CELL} {CELL.data} whitespace-nowrap">
-                {weights.category(competition.category_name, i18n.locale)}
-              </td>
-              {#if showsDivision}
-                <td class="{TABLE_CELL} {CELL.data}">{competition.division || NO_VALUE}</td>
-              {/if}
             </tr>
           {/each}
         {/snippet}
