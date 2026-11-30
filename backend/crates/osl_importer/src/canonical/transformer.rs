@@ -50,7 +50,7 @@ impl<'a> CanonicalTransformer<'a> {
             for category in &canonical.categories {
                 for athlete in &category.athletes {
                     athlete
-                        .validate_score_source(&canonical.movements)
+                        .validate_score_source(&canonical.movements, canonical.ris_edition())
                         .map_err(|reason| {
                             ImporterError::ValidationError(format!(
                                 "{}: {reason}",
@@ -103,10 +103,7 @@ impl<'a> CanonicalTransformer<'a> {
             .await?;
 
         let mut imported = ImportedFacts::default();
-        let uses_reported_ris = canonical.uses_reported_ris();
-        let is_full_event = Movement::ALL
-            .iter()
-            .all(|movement| canonical.movements.contains(movement));
+        let is_full_event = canonical.is_full_event();
 
         for category in &canonical.categories {
             let contest = self
@@ -119,12 +116,10 @@ impl<'a> CanonicalTransformer<'a> {
                 .await?;
 
             for athlete in &category.athletes {
-                // Shorter events keep published scores even when bodyweight and total are known.
                 let ranking_ris = athlete.reported_ris.filter(|_| {
                     athlete.status == osl_domain::AthleteStatus::Competed
-                        && (uses_reported_ris
-                            || (is_full_event
-                                && (athlete.bodyweight.is_none() || athlete.total.is_none())))
+                        && is_full_event
+                        && (athlete.bodyweight.is_none() || athlete.total.is_none())
                 });
                 self.import_athlete_performance(
                     athlete,
@@ -257,8 +252,8 @@ impl<'a> CanonicalTransformer<'a> {
 
         let competition_id = sqlx::query_scalar!(
             r#"
-            INSERT INTO competitions (name, slug, status, federation_id, start_date, end_date, city, region, country, rank_by, venue, event_code, series)
-            VALUES ($1, $2, COALESCE($3, 'completed'), $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+            INSERT INTO competitions (name, slug, status, federation_id, start_date, end_date, city, region, country, rank_by, venue, event_code, series, ris_edition)
+            VALUES ($1, $2, COALESCE($3, 'completed'), $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
             ON CONFLICT (slug)
             DO UPDATE SET
                 name = EXCLUDED.name,
@@ -272,7 +267,8 @@ impl<'a> CanonicalTransformer<'a> {
                 rank_by = EXCLUDED.rank_by,
                 venue = EXCLUDED.venue,
                 event_code = EXCLUDED.event_code,
-                series = EXCLUDED.series
+                series = EXCLUDED.series,
+                ris_edition = EXCLUDED.ris_edition
             RETURNING competition_id as "competition_id: Uuid"
             "#,
             competition.name,
@@ -290,7 +286,8 @@ impl<'a> CanonicalTransformer<'a> {
             competition.rank_by.map(osl_domain::RankBy::as_str),
             competition.venue,
             event_code,
-            competition.series
+            competition.series,
+            competition.ris_edition
         )
         .fetch_one(&mut **tx)
         .await?;
@@ -459,14 +456,13 @@ impl<'a> CanonicalTransformer<'a> {
     ) -> Result<()> {
         let athlete_id = self.upsert_athlete(athlete, tx).await?;
         let bodyweight_source = athlete.bodyweight_source().map(BodyweightSource::as_str);
-        let reported_ris_edition = athlete.reported_ris_edition.map(osl_domain::Edition::year);
 
         let participant_id = sqlx::query_scalar!(
             r#"
             INSERT INTO competition_participants
                 (competition_id, weight_class_id, division_id, athlete_id, bodyweight, status, status_reason, ris_score, ris_source,
-                 bodyweight_source, reported_ris_score, reported_ris_edition, total, country, category_gender, age, rank_by, place)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CASE WHEN $8::numeric IS NULL THEN NULL ELSE 'reported' END, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+                 bodyweight_source, reported_ris_score, total, country, category_gender, age, rank_by, place)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CASE WHEN $8::numeric IS NULL THEN NULL ELSE 'reported' END, $9, $10, $11, $12, $13, $14, $15, $16)
             ON CONFLICT (competition_id, weight_class_id, division_id, athlete_id, category_gender)
             DO UPDATE SET
                 bodyweight = EXCLUDED.bodyweight,
@@ -477,7 +473,6 @@ impl<'a> CanonicalTransformer<'a> {
                 ris_edition = NULL,
                 bodyweight_source = EXCLUDED.bodyweight_source,
                 reported_ris_score = EXCLUDED.reported_ris_score,
-                reported_ris_edition = EXCLUDED.reported_ris_edition,
                 total = EXCLUDED.total,
                 country = EXCLUDED.country,
                 age = EXCLUDED.age,
@@ -495,7 +490,6 @@ impl<'a> CanonicalTransformer<'a> {
             ranking_ris,
             bodyweight_source,
             athlete.reported_ris,
-            reported_ris_edition,
             athlete.total,
             athlete.country.map(|country| country.as_str().to_owned()),
             (contest.gender == osl_domain::Gender::Mx).then_some("MX"),

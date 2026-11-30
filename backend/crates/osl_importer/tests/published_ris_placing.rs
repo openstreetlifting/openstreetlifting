@@ -24,6 +24,8 @@ async fn places_by_the_announced_place_over_any_score(pool: PgPool) {
     heavy.place = Some(2);
     let mut light = lifter("Light", "60", "300", Some("800"));
     light.place = Some(1);
+    heavy.bodyweight = None;
+    light.bodyweight = None;
     let mut canonical = common::competition("announced", vec![common::men_80(vec![heavy, light])]);
     canonical.competition.rank_by = Some(RankBy::Ris);
     CanonicalTransformer::new(&pool)

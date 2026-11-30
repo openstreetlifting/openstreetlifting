@@ -16,7 +16,6 @@ pub const COUNTRY: &str = "Country";
 pub const BODYWEIGHT: &str = "BodyweightKg";
 pub const REPORTED_RIS: &str = "ReportedRis";
 pub const BODYWEIGHT_SOURCE: &str = "BodyweightSource";
-pub const REPORTED_RIS_EDITION: &str = "ReportedRisEdition";
 pub const TOTAL: &str = "TotalKg";
 pub const PLACE: &str = "Place";
 pub const STATUS: &str = "Status";
@@ -24,7 +23,7 @@ pub const STATUS_REASON: &str = "StatusReason";
 pub const NATIVE_NAME: &str = "NativeName";
 pub const AGE: &str = "Age";
 
-pub const OPTIONAL_COLUMNS: [&str; 11] = [
+pub const OPTIONAL_COLUMNS: [&str; 10] = [
     CATEGORY_SEX,
     FIRST_NAME,
     DISAMBIGUATION,
@@ -33,7 +32,6 @@ pub const OPTIONAL_COLUMNS: [&str; 11] = [
     WEIGHT_CLASS,
     NATIVE_NAME,
     BODYWEIGHT_SOURCE,
-    REPORTED_RIS_EDITION,
     AGE,
     PLACE,
 ];
@@ -71,7 +69,6 @@ pub struct Layout {
     pub classed: bool,
     pub native_names: bool,
     pub bodyweight_sources: bool,
-    pub reported_ris_editions: bool,
     pub ages: bool,
     pub places: bool,
 }
@@ -102,9 +99,6 @@ pub fn headers(layout: Layout) -> Vec<String> {
     }
     if layout.bodyweight_sources {
         headers.push(BODYWEIGHT_SOURCE.to_string());
-    }
-    if layout.reported_ris_editions {
-        headers.push(REPORTED_RIS_EDITION.to_string());
     }
     if layout.ages {
         headers.push(AGE.to_string());
@@ -218,7 +212,6 @@ impl Columns {
             classed: true,
             native_names: true,
             bodyweight_sources: true,
-            reported_ris_editions: true,
             ages: true,
             places: true,
         });

@@ -286,14 +286,6 @@ fn read_entry(
     let bodyweight_source = optional(columns, record, entries::BODYWEIGHT_SOURCE)
         .map(|source| source.parse())
         .transpose()?;
-    let reported_ris_edition = optional(columns, record, entries::REPORTED_RIS_EDITION)
-        .map(|raw| {
-            let year = raw
-                .parse::<i32>()
-                .map_err(|_| format!("ReportedRisEdition '{raw}' is not a year"))?;
-            Edition::from_year(year).ok_or_else(|| format!("unknown ReportedRisEdition '{year}'"))
-        })
-        .transpose()?;
 
     let status = match optional(columns, record, entries::STATUS) {
         Some(raw) => AthleteStatus::from_str(&raw)?,
@@ -311,7 +303,6 @@ fn read_entry(
         bodyweight_source,
         age,
         reported_ris,
-        reported_ris_edition,
         total: entries::parse_decimal(columns.get(record, entries::TOTAL))
             .map_err(|e| format!("{}: {e}", entries::TOTAL))?,
         place: optional(columns, record, entries::PLACE)
@@ -417,11 +408,6 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
             .iter()
             .flat_map(|c| &c.athletes)
             .any(|athlete| athlete.bodyweight_source.is_some()),
-        reported_ris_editions: canonical
-            .categories
-            .iter()
-            .flat_map(|c| &c.athletes)
-            .any(|athlete| athlete.reported_ris_edition.is_some()),
         ages: canonical
             .categories
             .iter()
@@ -487,13 +473,6 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
                     athlete
                         .bodyweight_source()
                         .map_or_default(|source| source.as_str().to_string()),
-                );
-            }
-            if layout.reported_ris_editions {
-                row.push(
-                    athlete
-                        .reported_ris_edition
-                        .map_or_default(|edition| edition.year().to_string()),
                 );
             }
             if layout.ages {

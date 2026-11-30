@@ -220,9 +220,59 @@ impl CanonicalValidator {
         }
     }
 
+    fn check_ris(canonical: &CanonicalFormat, report: &mut ValidationReport) {
+        let published = canonical
+            .categories
+            .iter()
+            .flat_map(|category| &category.athletes)
+            .any(|athlete| athlete.reported_ris.is_some());
+        let explicit_ris = canonical.competition.rank_by == Some(osl_domain::RankBy::Ris)
+            || canonical
+                .competition
+                .divisions
+                .values()
+                .any(|rank_by| *rank_by == osl_domain::RankBy::Ris);
+        if !canonical.is_full_event() {
+            if explicit_ris {
+                report.errors.push(
+                    "rank_by = \"ris\" requires an MPDS event; RIS is only defined for all four lifts".into(),
+                );
+            }
+            if published {
+                report.errors.push(
+                    "ReportedRis requires an MPDS event; RIS is only defined for all four lifts".into(),
+                );
+            }
+            if canonical.competition.ris_edition.is_some() {
+                report
+                    .errors
+                    .push("ris_edition requires an MPDS event".into());
+            }
+            return;
+        }
+        if let Some(year) = canonical.competition.ris_edition
+            && osl_domain::Edition::from_year(year).is_none()
+        {
+            report
+                .errors
+                .push(format!("ris_edition {year} is not a known RIS edition"));
+        }
+        let ris_placed = canonical.categories.iter().any(|category| {
+            canonical.placing_rule(category) == osl_domain::RankBy::Ris
+                && category
+                    .athletes
+                    .iter()
+                    .any(|athlete| athlete.place.is_some())
+        });
+        if (published || ris_placed) && canonical.competition.ris_edition.is_none() {
+            report.errors.push(
+                "competition.ris_edition is required: the year of the RIS formula the organiser used for published scores or RIS placings".into(),
+            );
+        }
+    }
+
     #[expect(clippy::too_many_lines)]
     fn check_athletes(canonical: &CanonicalFormat, report: &mut ValidationReport) {
-        let uses_reported_ris = canonical.uses_reported_ris();
         for division in canonical.competition.divisions.keys() {
             if !canonical
                 .categories
@@ -234,17 +284,7 @@ impl CanonicalValidator {
                 ));
             }
         }
-        if canonical
-            .categories
-            .iter()
-            .any(|category| canonical.rank_by_for(category) == Some(osl_domain::RankBy::Ris))
-            && canonical.movements != osl_domain::Movement::ALL
-            && !uses_reported_ris
-        {
-            report
-                .errors
-                .push("rank_by = \"ris\" requires MPDS, or a non-MPDS event with no weight classes anywhere in the competition".into());
-        }
+        Self::check_ris(canonical, report);
         for category in &canonical.categories {
             for athlete in &category.athletes {
                 let label = athlete.display_name();
@@ -263,20 +303,12 @@ impl CanonicalValidator {
                     ));
                 }
 
-                match athlete.validate_score_source(&canonical.movements) {
+                match athlete.validate_score_source(&canonical.movements, canonical.ris_edition()) {
                     Err(reason) => report.errors.push(format!("Athlete '{label}': {reason}")),
                     Ok(Some(reason)) => {
                         report.warnings.push(format!("Athlete '{label}': {reason}"));
                     }
                     Ok(None) => {}
-                }
-                if uses_reported_ris
-                    && athlete.status == AthleteStatus::Competed
-                    && athlete.reported_ris.is_none()
-                {
-                    report.warnings.push(format!(
-                        "Athlete '{label}' has no published RIS; a non-MPDS event shows a RIS only from ReportedRis"
-                    ));
                 }
                 if athlete.status == AthleteStatus::Competed
                     && athlete.total.is_none()
@@ -292,7 +324,10 @@ impl CanonicalValidator {
                         canonical.competition.slug
                     ));
                 }
-                if athlete.bodyweight.is_none() && athlete.reported_ris.is_none() {
+                if canonical.is_full_event()
+                    && athlete.bodyweight.is_none()
+                    && athlete.reported_ris.is_none()
+                {
                     report.warnings.push(format!(
                         "Competition '{}': athlete '{label}' has neither a bodyweight nor a published RIS score",
                         canonical.competition.slug
@@ -600,6 +635,7 @@ mod tests {
                 country: CountryCode::parse("FR").unwrap(),
                 status: Some(CompetitionStatus::Upcoming),
                 rank_by: None,
+                ris_edition: None,
                 divisions: std::collections::BTreeMap::new(),
             },
             movements: Vec::new(),
@@ -618,7 +654,6 @@ mod tests {
             bodyweight: Some(Decimal::from(80)),
             bodyweight_source: None,
             age: None,
-            reported_ris_edition: None,
             total: Some(Decimal::from(100)),
             reported_ris: None,
             status: AthleteStatus::Competed,
@@ -747,22 +782,29 @@ mod tests {
     }
 
     #[test]
-    fn warns_when_source_edition_is_absent() {
+    fn requires_the_meet_edition_for_published_scores() {
         let mut canonical = completed();
         canonical.movements = Movement::ALL.to_vec();
         canonical.categories[0].athletes[0].reported_ris = Some(Decimal::from(90));
-        let report = CanonicalValidator::validate(&canonical).unwrap();
-        assert!(
-            report
-                .warnings
-                .iter()
-                .any(|warning| warning.contains("formula edition is unknown"))
-        );
+        assert!(errors(&canonical).contains("ris_edition is required"));
+        canonical.competition.ris_edition = Some(2031);
+        assert!(errors(&canonical).contains("not a known RIS edition"));
+    }
+
+    #[test]
+    fn rejects_ris_on_events_without_all_four_lifts() {
+        let mut canonical = completed();
+        canonical.categories[0].athletes[0].reported_ris = Some(Decimal::from(90));
+        assert!(errors(&canonical).contains("ReportedRis requires an MPDS event"));
+        canonical.categories[0].athletes[0].reported_ris = None;
+        canonical.competition.rank_by = Some(osl_domain::RankBy::Ris);
+        assert!(errors(&canonical).contains("rank_by = \"ris\" requires an MPDS event"));
     }
 
     #[test]
     fn warns_when_bodyweight_and_ris_are_absent() {
         let mut canonical = completed();
+        canonical.movements = Movement::ALL.to_vec();
         canonical.categories[0].athletes[0].bodyweight = None;
 
         let report = CanonicalValidator::validate(&canonical).unwrap();
@@ -966,6 +1008,7 @@ mod tests {
     fn warns_when_places_contradict_published_ris() {
         let mut canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(2))]);
         canonical.competition.rank_by = Some(osl_domain::RankBy::Ris);
+        canonical.competition.ris_edition = Some(2026);
         canonical.movements = Movement::ALL.to_vec();
         canonical.categories[0].athletes[0].reported_ris = Some(Decimal::from(70));
         canonical.categories[0].athletes[1].reported_ris = Some(Decimal::from(98));

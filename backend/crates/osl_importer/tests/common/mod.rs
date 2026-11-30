@@ -38,6 +38,7 @@ pub fn competition(slug: &str, categories: Vec<CategoryData>) -> CanonicalFormat
             country: CountryCode::parse("FR").unwrap(),
             status: Some(CompetitionStatus::Completed),
             rank_by: None,
+            ris_edition: Some(Edition::CURRENT.year()),
             divisions: std::collections::BTreeMap::new(),
         },
         movements: Movement::ALL.to_vec(),
@@ -100,7 +101,6 @@ pub fn athlete(first: &str, last: &str) -> AthleteData {
         bodyweight: Some(Decimal::from(80)),
         bodyweight_source: None,
         age: None,
-        reported_ris_edition: None,
         total: None,
         reported_ris: None,
         status: AthleteStatus::Competed,
@@ -220,6 +220,9 @@ pub fn prepare(canonical: &mut CanonicalFormat) -> osl_importer::Result<()> {
 }
 
 pub fn place(canonical: &mut CanonicalFormat) {
+    if !canonical.is_full_event() {
+        canonical.competition.ris_edition = None;
+    }
     if !matches!(
         canonical.competition.status,
         None | Some(CompetitionStatus::Completed)

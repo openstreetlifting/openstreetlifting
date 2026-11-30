@@ -17,16 +17,16 @@ pub struct CanonicalFormat {
 }
 
 impl CanonicalFormat {
-    /// Shorter events may rank by published RIS when the whole meet has no weight classes.
     #[must_use]
-    pub fn uses_reported_ris(&self) -> bool {
-        !self.movements.is_empty()
-            && self.movements != Movement::ALL
-            && self.competition.rank_by == Some(osl_domain::RankBy::Ris)
-            && self
-                .categories
-                .iter()
-                .all(|category| category.bounds() == (None, None))
+    pub fn is_full_event(&self) -> bool {
+        Movement::ALL
+            .iter()
+            .all(|movement| self.movements.contains(movement))
+    }
+
+    #[must_use]
+    pub fn ris_edition(&self) -> Option<Edition> {
+        self.competition.ris_edition.and_then(Edition::from_year)
     }
 
     #[must_use]
@@ -45,6 +45,9 @@ impl CanonicalFormat {
 
     #[must_use]
     pub fn placing_rule(&self, category: &CategoryData) -> osl_domain::RankBy {
+        if !self.is_full_event() {
+            return osl_domain::RankBy::Total;
+        }
         self.rank_by_for(category).unwrap_or_else(|| {
             if category.bounds() == (None, None) {
                 osl_domain::RankBy::Ris
@@ -61,9 +64,7 @@ impl CanonicalFormat {
                 osl_domain::RankBy::Total => athlete.total.is_some(),
                 osl_domain::RankBy::Ris => {
                     athlete.reported_ris.is_some()
-                        || (self.movements == Movement::ALL
-                            && athlete.total.is_some()
-                            && athlete.bodyweight.is_some())
+                        || (athlete.total.is_some() && athlete.bodyweight.is_some())
                 }
             }
     }
@@ -83,6 +84,7 @@ pub struct CompetitionData {
     pub country: CountryCode,
     pub status: Option<CompetitionStatus>,
     pub rank_by: Option<osl_domain::RankBy>,
+    pub ris_edition: Option<i32>,
     pub divisions: BTreeMap<String, osl_domain::RankBy>,
 }
 
@@ -136,7 +138,6 @@ pub struct AthleteData {
     pub bodyweight_source: Option<BodyweightSource>,
     pub age: Option<Age>,
     pub reported_ris: Option<Decimal>,
-    pub reported_ris_edition: Option<Edition>,
     pub total: Option<Decimal>,
     pub place: Option<i16>,
     pub status: AthleteStatus,
@@ -232,63 +233,56 @@ impl AthleteData {
         Ok(total)
     }
 
-    /// Reject inconsistent evidence and explain when a published score cannot be checked.
-    pub fn validate_score_source(&self, movements: &[Movement]) -> Result<Option<String>, String> {
+    pub fn validate_score_source(
+        &self,
+        movements: &[Movement],
+        edition: Option<Edition>,
+    ) -> Result<Option<String>, String> {
         self.validate_total(movements)?;
         if self.bodyweight_source.is_some() && self.bodyweight.is_none() {
             return Err("BodyweightSource requires BodyweightKg".into());
         }
-        if self.reported_ris_edition.is_some() && self.reported_ris.is_none() {
-            return Err("ReportedRisEdition requires ReportedRis".into());
-        }
-        if self.bodyweight_source != Some(BodyweightSource::Recovered) {
-            let (Some(bodyweight), Some(reported_ris)) = (self.bodyweight, self.reported_ris)
-            else {
-                return Ok(None);
-            };
-            let Some(edition) = self.reported_ris_edition else {
-                return Ok(Some(
-                    "ReportedRis is unverified: its formula edition is unknown; supply ReportedRisEdition when established by the source".into(),
-                ));
-            };
-            let gender = self.gender;
-            let total = match self.complete_total() {
-                Ok(total) if movements == Movement::ALL && gender != Gender::Mx => total,
-                _ => return Ok(Some(
-                    "ReportedRis is unverified: comparison requires a complete, competed four-movement result and an M or F scoring formula".into(),
-                )),
-            };
-            let computed = osl_domain::ris::compute(bodyweight, total, gender, edition);
-            if computed != reported_ris.round_dp(2) {
-                return Err(format!(
-                    "ReportedRis {reported_ris} contradicts BodyweightKg and the complete total: edition {} gives {computed}",
-                    edition.year()
-                ));
+        let (Some(bodyweight), Some(reported_ris), Some(edition)) =
+            (self.bodyweight, self.reported_ris, edition)
+        else {
+            if self.bodyweight_source == Some(BodyweightSource::Recovered) {
+                return Err("recovered bodyweight requires ReportedRis and ris_edition".into());
             }
             return Ok(None);
-        }
-        let bodyweight = self.bodyweight.ok_or("recovered bodyweight is missing")?;
-        let ris = self
-            .reported_ris
-            .ok_or("recovered bodyweight requires ReportedRis")?;
-        let edition = self
-            .reported_ris_edition
-            .ok_or("recovered bodyweight requires ReportedRisEdition")?;
-        if bodyweight <= Decimal::ZERO || ris <= Decimal::ZERO {
+        };
+        let recovered = self.bodyweight_source == Some(BodyweightSource::Recovered);
+        if recovered && (bodyweight <= Decimal::ZERO || reported_ris <= Decimal::ZERO) {
             return Err("recovered bodyweight and ReportedRis must be positive".into());
         }
-        if self.status != AthleteStatus::Competed || movements != Movement::ALL {
-            return Err(
-                "recovered bodyweight requires a competed four-movement performance".into(),
-            );
-        }
-        let total = self.complete_total()?;
+        let total = match self.complete_total() {
+            Ok(total) => total,
+            Err(error) if recovered => return Err(error),
+            Err(_) => {
+                return Ok(Some(
+                    "ReportedRis is unverified: comparison requires a complete, competed four-movement result".into(),
+                ));
+            }
+        };
         let computed = osl_domain::ris::compute(bodyweight, total, self.gender, edition);
-        if computed != ris.round_dp(2) {
-            return Err(format!(
-                "recovered bodyweight reproduces RIS {computed} under edition {}, but the source reports {ris}",
-                edition.year()
-            ));
+        let matches = match reported_ris.scale() {
+            0 | 1 => {
+                let tolerance = Decimal::new(5, reported_ris.scale() + 1) + Decimal::new(1, 2);
+                (computed - reported_ris).abs() <= tolerance
+            }
+            _ => computed == reported_ris.round_dp(2),
+        };
+        if !matches {
+            return Err(if recovered {
+                format!(
+                    "recovered bodyweight reproduces RIS {computed} under edition {}, but the source reports {reported_ris}",
+                    edition.year()
+                )
+            } else {
+                format!(
+                    "ReportedRis {reported_ris} contradicts BodyweightKg and the complete total: edition {} gives {computed}",
+                    edition.year()
+                )
+            });
         }
         Ok(None)
     }

@@ -19,11 +19,12 @@ fn recovered() -> CanonicalFormat {
     athlete.bodyweight = Some(common::decimal("91.7"));
     athlete.bodyweight_source = Some(BodyweightSource::Recovered);
     athlete.reported_ris = Some(common::decimal("113.43"));
-    athlete.reported_ris_edition = Some(Edition::V2024);
-    common::competition(
+    let mut canonical = common::competition(
         "recovered-worlds",
         vec![common::category(WeightClassSlug::M94, vec![athlete])],
-    )
+    );
+    canonical.competition.ris_edition = Some(Edition::V2024.year());
+    canonical
 }
 
 #[test]
@@ -31,12 +32,12 @@ fn requires_valid_source_evidence() {
     let valid = recovered();
     common::validate(&valid).unwrap();
     let mut missing_edition = valid.clone();
-    missing_edition.categories[0].athletes[0].reported_ris_edition = None;
+    missing_edition.competition.ris_edition = None;
     assert!(
         common::validate(&missing_edition)
             .unwrap_err()
             .to_string()
-            .contains("ReportedRisEdition")
+            .contains("ris_edition")
     );
     let mut missing_score = valid.clone();
     missing_score.categories[0].athletes[0].reported_ris = None;
@@ -78,20 +79,6 @@ fn validates_scores_against_source_edition() {
 fn warns_when_recovery_evidence_is_incomplete() {
     let mut canonical = recovered();
     canonical.categories[0].athletes[0].bodyweight_source = None;
-    canonical.categories[0].athletes[0].reported_ris_edition = None;
-    let report = common::validate(&canonical).unwrap();
-    assert!(
-        report
-            .warnings
-            .iter()
-            .any(|warning| warning.contains("formula edition is unknown"))
-    );
-    assert_eq!(
-        canonical.categories[0].athletes[0].reported_ris,
-        Some(common::decimal("113.43"))
-    );
-
-    canonical.categories[0].athletes[0].reported_ris_edition = Some(Edition::V2024);
     canonical.categories[0].athletes[0].lifts.pop();
     canonical.categories[0].athletes[0].total = None;
     let report = common::validate(&canonical).unwrap();
@@ -155,7 +142,7 @@ fn validates_recovery_evidence_on_round_trip() {
     let read = store::read(&directory).unwrap();
     let athlete = &read.categories[0].athletes[0];
     assert_eq!(athlete.reported_ris, Some(common::decimal("113.43")));
-    assert_eq!(athlete.reported_ris_edition, Some(Edition::V2024));
+    assert_eq!(read.competition.ris_edition, Some(2024));
     assert_eq!(
         athlete.bodyweight_source(),
         Some(BodyweightSource::Recovered)
@@ -213,8 +200,8 @@ async fn recomputes_recovered_scores_with_current_edition(pool: PgPool) {
     assert_ne!(expected, common::decimal("113.43"));
     assert_eq!(recompute_all_ris(&pool).await.unwrap(), 1);
 
-    let row: (Decimal, String, i32, Decimal, i32, String) = sqlx::query_as(
-        "SELECT ris_score, ris_source, ris_edition, reported_ris_score, reported_ris_edition, bodyweight_source FROM competition_participants"
+    let row: (Decimal, String, i32, Decimal, String) = sqlx::query_as(
+        "SELECT ris_score, ris_source, ris_edition, reported_ris_score, bodyweight_source FROM competition_participants"
     ).fetch_one(&pool).await.unwrap();
     assert_eq!(
         row,
@@ -223,7 +210,6 @@ async fn recomputes_recovered_scores_with_current_edition(pool: PgPool) {
             "computed".into(),
             2026,
             common::decimal("113.43"),
-            2024,
             "recovered".into()
         )
     );
@@ -249,11 +235,9 @@ async fn recomputes_recovered_scores_with_current_edition(pool: PgPool) {
 #[sqlx::test(migrations = "../osl_db/migrations")]
 async fn preserves_source_evidence_when_recomputing(pool: PgPool) {
     let importer = CanonicalTransformer::new(&pool);
-    for edition in [Some(Edition::V2024), None] {
+    for _ in 0..2 {
         let mut canonical = recovered();
-        let athlete = &mut canonical.categories[0].athletes[0];
-        athlete.bodyweight_source = None;
-        athlete.reported_ris_edition = edition;
+        canonical.categories[0].athletes[0].bodyweight_source = None;
         common::validate(&canonical).unwrap();
         importer
             .import_to_database(canonical.clone())
@@ -268,8 +252,8 @@ async fn preserves_source_evidence_when_recomputing(pool: PgPool) {
             Gender::M,
             Edition::CURRENT,
         );
-        let row: (Decimal, String, i32, Decimal, Option<i32>, String) = sqlx::query_as(
-            "SELECT ris_score, ris_source, ris_edition, reported_ris_score, reported_ris_edition, bodyweight_source FROM competition_participants"
+        let row: (Decimal, String, i32, Decimal, String) = sqlx::query_as(
+            "SELECT ris_score, ris_source, ris_edition, reported_ris_score, bodyweight_source FROM competition_participants"
         ).fetch_one(&pool).await.unwrap();
         assert_eq!(
             row,
@@ -278,7 +262,6 @@ async fn preserves_source_evidence_when_recomputing(pool: PgPool) {
                 "computed".into(),
                 Edition::CURRENT.year(),
                 common::decimal("113.43"),
-                edition.map(Edition::year),
                 "reported".into()
             )
         );
@@ -298,8 +281,8 @@ async fn clears_provenance_when_recovery_is_removed(pool: PgPool) {
     athlete.bodyweight_source = None;
     importer.import_to_database(canonical).await.unwrap();
     assert_eq!(recompute_all_ris(&pool).await.unwrap(), 0);
-    let row: (Option<Decimal>, Option<String>, Decimal, String, Option<i32>, Decimal, i32) = sqlx::query_as(
-        "SELECT bodyweight, bodyweight_source, ris_score, ris_source, ris_edition, reported_ris_score, reported_ris_edition FROM competition_participants"
+    let row: (Option<Decimal>, Option<String>, Decimal, String, Option<i32>, Decimal) = sqlx::query_as(
+        "SELECT bodyweight, bodyweight_source, ris_score, ris_source, ris_edition, reported_ris_score FROM competition_participants"
     ).fetch_one(&pool).await.unwrap();
     assert_eq!(
         row,
@@ -309,8 +292,7 @@ async fn clears_provenance_when_recovery_is_removed(pool: PgPool) {
             common::decimal("113.43"),
             "reported".into(),
             None,
-            common::decimal("113.43"),
-            2024
+            common::decimal("113.43")
         )
     );
 }

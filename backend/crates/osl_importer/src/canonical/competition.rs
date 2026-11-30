@@ -48,6 +48,9 @@ pub struct CompetitionSection {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rank_by: Option<RankBy>,
 
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ris_edition: Option<i32>,
+
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub divisions: BTreeMap<String, DivisionSection>,
 }
@@ -74,6 +77,7 @@ impl CompetitionSection {
             country: self.country,
             status: self.status,
             rank_by: self.rank_by,
+            ris_edition: self.ris_edition,
             divisions: self
                 .divisions
                 .into_iter()
@@ -96,6 +100,7 @@ impl CompetitionSection {
             country: competition.country,
             status: competition.status,
             rank_by: competition.rank_by,
+            ris_edition: competition.ris_edition,
             divisions: competition
                 .divisions
                 .iter()
