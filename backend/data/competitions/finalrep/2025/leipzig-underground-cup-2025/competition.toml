@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Leipzig Underground Cup"
 start_date = "2025-11-22"
 city = "Leipzig"

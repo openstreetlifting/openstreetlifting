@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "London Regionals"
 series = "bodystrong-london-regionals"
 start_date = "2025-11-09"

@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Dutch Streetlifting Nationals"
 series = "nca-dutch-nationals"
 start_date = "2025-03-22"

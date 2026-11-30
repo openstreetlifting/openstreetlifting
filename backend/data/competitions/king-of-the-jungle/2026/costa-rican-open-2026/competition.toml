@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Costa Rican Open"
 series = "king-of-the-jungle-costa-rican-open"
 start_date = "2026-07-19"

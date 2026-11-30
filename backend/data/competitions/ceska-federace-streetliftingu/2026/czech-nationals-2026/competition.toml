@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Czech Nationals & Eastern European Championships"
 start_date = "2026-11-21"
 end_date = "2026-11-22"

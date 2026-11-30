@@ -2,6 +2,7 @@ event = "MPDS"
 sources = ["https://www.helloasso.com/associations/annecy-street-event/evenements/4lift-2026-plateau-open"]
 
 [competition]
+ris_edition = 2025
 name = "4Lift"
 series = "4lift"
 start_date = "2026-11-21"

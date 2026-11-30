@@ -2,6 +2,7 @@ event = "MPDS"
 sources = ["FNSL Élite 2026 results images used for the original import (https://github.com/openstreetlifting/openstreetlifting/pull/233)"]
 
 [competition]
+ris_edition = 2026
 name = "Élite"
 series = "fnsl-elite"
 start_date = "2026-05-15"

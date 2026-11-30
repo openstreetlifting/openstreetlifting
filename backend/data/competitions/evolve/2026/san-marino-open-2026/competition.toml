@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "San Marino Open"
 start_date = "2026-05-23"
 end_date = "2026-05-24"

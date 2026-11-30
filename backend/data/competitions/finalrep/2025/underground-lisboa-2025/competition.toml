@@ -6,6 +6,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Underground Lisboa"
 start_date = "2025-07-20"
 city = "Lisbon"

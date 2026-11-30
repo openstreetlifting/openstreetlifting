@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "German Open"
 series = "finalrep-german-open"
 start_date = "2024-06-08"

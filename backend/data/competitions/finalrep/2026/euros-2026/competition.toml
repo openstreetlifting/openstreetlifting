@@ -6,6 +6,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "EUROS"
 series = "finalrep-euros"
 start_date = "2026-10-02"

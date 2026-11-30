@@ -2,6 +2,7 @@ event = "MPDS"
 sources = ["https://app.final-rep.com/#/events/statistics/31sEPEU82kOuJiGOVyeWKGedamz"]
 
 [competition]
+ris_edition = 2026
 name = "Ace Cup Series Lyon"
 start_date = "2026-02-07"
 city = "Lyon"

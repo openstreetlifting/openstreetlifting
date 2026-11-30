@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Underground Hamburg"
 start_date = "2024-06-29"
 city = "Hamburg"

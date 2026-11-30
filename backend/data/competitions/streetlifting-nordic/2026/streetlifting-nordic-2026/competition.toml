@@ -7,6 +7,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2025
 name = "Streetlifting Nordic"
 series = "streetlifting-nordic"
 start_date = "2026-11-14"

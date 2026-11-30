@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Streetlifting National Championship"
 start_date = "2026-10-24"
 country = "LB"

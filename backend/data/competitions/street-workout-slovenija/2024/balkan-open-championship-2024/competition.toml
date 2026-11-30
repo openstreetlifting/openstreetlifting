@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Balkan Open Championship"
 series = "street-workout-slovenija-balkan-open"
 start_date = "2024-06-29"

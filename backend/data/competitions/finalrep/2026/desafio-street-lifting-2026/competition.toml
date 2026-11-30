@@ -2,6 +2,7 @@ event = "MPDS"
 sources = ["FinalRep app, /events-api/v1/events/3Lc76MwmXVRY9LCXzFsXmic4uS7/statistics"]
 
 [competition]
+ris_edition = 2026
 name = "Desafío Street Lifting"
 series = "desafio-street-lifting"
 start_date = "2026-11-14"

@@ -2,6 +2,7 @@ event = "MPDS"
 sources = ["https://www.streetliftings.fr/fnsl-sud-est-2025-resultats/"]
 
 [competition]
+ris_edition = 2024
 name = "Interrégionale Sud-Est"
 series = "fnsl-interregionale-sud-est"
 start_date = "2025-03-01"

@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Portugal Open"
 series = "finalrep-portugal-open"
 start_date = "2026-05-31"

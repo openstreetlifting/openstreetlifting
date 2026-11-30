@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Serbian Open"
 start_date = "2026-05-24"
 country = "RS"

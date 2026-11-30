@@ -1,4 +1,4 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-F,Angelika,Jarosz,,PL,60.4,,120,competed,,,,,,15,20,25x,20,15,20,25,25,65,70,75,75
-F,Małgorzata,Luckner,,PL,73,,187.5,competed,,,,,,40,45x,45x,40,42.5,47.5,57.5x,47.5,90,100,110x,100
-F,Agata,Zyśk,,PL,58.6,,125,competed,,,,,,15,20x,20,20,15,20,25,25,65,75,80,80
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+F,Angelika,Jarosz,,PL,60.4,,120,3,competed,,,,,,15,20,25x,20,15,20,25,25,65,70,75,75
+F,Małgorzata,Luckner,,PL,73,,187.5,1,competed,,,,,,40,45x,45x,40,42.5,47.5,57.5x,47.5,90,100,110x,100
+F,Agata,Zyśk,,PL,58.6,,125,2,competed,,,,,,15,20x,20,20,15,20,25,25,65,75,80,80

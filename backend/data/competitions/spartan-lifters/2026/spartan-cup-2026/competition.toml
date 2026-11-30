@@ -2,6 +2,7 @@ event = "MPDS"
 sources = ["Copie de SPARTAN CUP 2026.xlsx"]
 
 [competition]
+ris_edition = 2025
 name = "Spartan Cup"
 start_date = "2026-07-11"
 end_date = "2026-07-12"

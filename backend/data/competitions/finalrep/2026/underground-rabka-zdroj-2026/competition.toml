@@ -7,6 +7,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Underground Rabka-Zdrój"
 start_date = "2026-08-30"
 city = "Rabka-Zdrój"

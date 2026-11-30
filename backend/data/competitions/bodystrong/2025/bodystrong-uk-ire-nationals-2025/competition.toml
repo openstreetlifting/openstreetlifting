@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "UK & IRE Nationals"
 series = "bodystrong-nationals"
 start_date = "2025-06-14"

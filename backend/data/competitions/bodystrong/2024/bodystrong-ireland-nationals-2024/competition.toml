@@ -6,6 +6,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Ireland Nationals"
 start_date = "2024-06-23"
 city = "Ashbourne"

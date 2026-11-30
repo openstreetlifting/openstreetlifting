@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Finale Nazionale Street 4"
 start_date = "2025-12-19"
 country = "IT"

@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Ace Cup"
 series = "ace-squad-ace-cup"
 start_date = "2026-05-23"

@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Premiers Pas"
 series = "fnsl-premiers-pas"
 start_date = "2024-03-09"

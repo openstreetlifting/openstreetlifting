@@ -2,6 +2,7 @@ event = "MPDS"
 sources = ["https://www.instagram.com/p/DQ4_iIdDRfG/"]
 
 [competition]
+ris_edition = 2025
 name = "Espoirs"
 start_date = "2025-11-08"
 end_date = "2025-11-09"

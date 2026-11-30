@@ -7,6 +7,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Italian National"
 start_date = "2026-04-18"
 end_date = "2026-04-19"

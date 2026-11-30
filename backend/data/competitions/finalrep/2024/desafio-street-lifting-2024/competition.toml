@@ -6,6 +6,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Desafío Street Lifting"
 series = "desafio-street-lifting"
 start_date = "2024-07-13"

@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2025
 name = "Fundamentals"
 start_date = "2026-03-28"
 end_date = "2026-03-29"

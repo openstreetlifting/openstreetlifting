@@ -1,7 +1,7 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Daniel,Burchała,,PL,,,30,competed,,,,,30,,,,,,,,,,,,
-M,Damian,Kamrowski,,PL,,,27.5,competed,,,,,27.5,,,,,,,,,,,,
-M,Łukasz,Rozmysłowicz,,PL,,,20,competed,,,,,20,,,,,,,,,,,,
-M,Przemysław,Sarnacki,,PL,,,30,competed,,,,,30,,,,,,,,,,,,
-M,Mateusz,Stachowski,,PL,,,20,competed,,,,,20,,,,,,,,,,,,
-M,Krystian,Łakomy,,PL,,,22.5,competed,,,,,22.5,,,,,,,,,,,,
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Daniel,Burchała,,PL,,,30,1,competed,,,,,30,,,,,,,,,,,,
+M,Damian,Kamrowski,,PL,,,27.5,3,competed,,,,,27.5,,,,,,,,,,,,
+M,Łukasz,Rozmysłowicz,,PL,,,20,5,competed,,,,,20,,,,,,,,,,,,
+M,Przemysław,Sarnacki,,PL,,,30,1,competed,,,,,30,,,,,,,,,,,,
+M,Mateusz,Stachowski,,PL,,,20,5,competed,,,,,20,,,,,,,,,,,,
+M,Krystian,Łakomy,,PL,,,22.5,4,competed,,,,,22.5,,,,,,,,,,,,

@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2024
 name = "Régionale Hauts-de-France"
 series = "fnsl-regionale-hauts-de-france"
 start_date = "2025-03-01"

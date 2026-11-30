@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2025
 name = "Normandie"
 start_date = "2026-01-18"
 city = "Bretteville-sur-Odon"

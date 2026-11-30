@@ -5,6 +5,7 @@ sources = [
 ]
 
 [competition]
+ris_edition = 2026
 name = "Chennai Underground Evolution"
 start_date = "2026-01-25"
 city = "Chennai"
