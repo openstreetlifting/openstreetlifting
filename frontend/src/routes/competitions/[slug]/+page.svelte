@@ -51,6 +51,7 @@
     matchesAthlete,
     mixedResults,
     resultTables,
+    type ResultSort,
     type ContestGroup,
     type DivisionSummary,
   } from '#lib/utils/competition-results.js';
@@ -133,7 +134,6 @@
     { value: 'total' as const, label: 'Total' as const },
     ...contested.map((lift) => ({ value: lift.key, label: lift.label })),
   ]);
-  type ResultSort = RankingMetric | 'place';
   const defaultSort: ResultSort = 'place';
   const ruleMetric = $derived.by((): RankingMetric => {
     const rankBy =
@@ -190,7 +190,7 @@
   const tables = $derived(
     sort === 'ris'
       ? []
-      : resultTables(board, sorted, sort === 'place')
+      : resultTables(board, sort)
           .map((table) => ({
             ...table,
             rows: table.rows.filter((row) => matches(row.participant)),

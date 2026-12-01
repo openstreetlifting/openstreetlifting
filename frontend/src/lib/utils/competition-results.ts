@@ -52,54 +52,38 @@ const unrankedOrder = (a: ResultEntry, b: ResultEntry) =>
   STATUS_ORDER.indexOf(a.participant.status) - STATUS_ORDER.indexOf(b.participant.status) ||
   a.participant.athlete.last_name.localeCompare(b.participant.athlete.last_name);
 
-function officialResults(entries: ResultEntry[]): ResultRow[] {
-  const ranked = entries
-    .filter((entry) => entry.participant.rank != null)
-    .sort(
-      (a, b) =>
-        a.participant.rank! - b.participant.rank! ||
-        lighterFirst(a.participant, b.participant) ||
-        a.participant.athlete.athlete_id.localeCompare(b.participant.athlete.athlete_id)
-    )
-    .map((entry) => ({ ...entry, rank: entry.participant.rank! }));
-  const unranked = entries
-    .filter((entry) => entry.participant.rank == null)
-    .sort(unrankedOrder)
-    .map((entry) => ({ ...entry, rank: null }));
-  return [...ranked, ...unranked];
+export type ResultSort = RankingMetric | 'place';
+
+const placed = (entry: ResultEntry) => entry.participant.rank ?? Infinity;
+const byPlace = (a: ResultEntry, b: ResultEntry) =>
+  placed(a) - placed(b) ||
+  lighterFirst(a.participant, b.participant) ||
+  a.participant.athlete.athlete_id.localeCompare(b.participant.athlete.athlete_id);
+
+function ordered(entries: ResultEntry[], sort: ResultSort): ResultEntry[] {
+  const value = (entry: ResultEntry) =>
+    sort === 'place' ? entry.participant.rank : resultValue(entry.participant, sort);
+  const compare =
+    sort === 'place'
+      ? byPlace
+      : (a: ResultEntry, b: ResultEntry) => descending(value(a), value(b)) || byPlace(a, b);
+  return [
+    ...entries.filter((entry) => value(entry) != null).sort(compare),
+    ...entries.filter((entry) => value(entry) == null).sort(unrankedOrder),
+  ];
 }
 
-export function rankResults(
-  entries: ResultEntry[],
-  metric: RankingMetric,
-  official = false
-): ResultRow[] {
-  if (official) return officialResults(entries);
-  const value = (entry: ResultEntry) => resultValue(entry.participant, metric);
-  const ranked = entries
-    .filter((entry) => value(entry) != null)
-    .sort(
-      (a, b) =>
-        descending(value(a), value(b)) ||
-        (metric === 'total' ? lighterFirst(a.participant, b.participant) : 0) ||
-        a.participant.athlete.athlete_id.localeCompare(b.participant.athlete.athlete_id)
-    )
-    .map((entry, index) => ({ ...entry, rank: index + 1 }));
-  const unranked = entries
-    .filter((entry) => value(entry) == null)
-    .sort(unrankedOrder)
-    .map((entry) => ({ ...entry, rank: null }));
-  return [...ranked, ...unranked];
+export function rankResults(entries: ResultEntry[], sort: ResultSort): ResultRow[] {
+  return ordered(entries, sort).map((entry) => ({
+    ...entry,
+    rank: entry.participant.rank ?? null,
+  }));
 }
 
 const entriesOf = ({ category, participants }: CategoryDetail): ResultEntry[] =>
   participants.map((participant) => ({ participant, category }));
 
-export function resultTables(
-  categories: CategoryDetail[],
-  metric: RankingMetric,
-  official = false
-): ResultTable[] {
+export function resultTables(categories: CategoryDetail[], sort: ResultSort): ResultTable[] {
   const classes = new Map(FIELD_ORDER.map((gender) => [gender, weightClasses(categories, gender)]));
   const classIndex = ({ category }: CategoryDetail) =>
     classes.get(category.gender)!.indexOf(category.weight_class);
@@ -109,14 +93,15 @@ export function resultTables(
         FIELD_ORDER.indexOf(a.category.gender) - FIELD_ORDER.indexOf(b.category.gender) ||
         classIndex(a) - classIndex(b)
     )
-    .map((detail) => ({
-      category: detail.category,
-      rows: rankResults(entriesOf(detail), metric, official),
-    }));
+    .map((detail) => ({ category: detail.category, rows: rankResults(entriesOf(detail), sort) }));
 }
 
 export function mixedResults(categories: CategoryDetail[], metric: RankingMetric): ResultRow[] {
-  return rankResults(categories.flatMap(entriesOf), metric);
+  const entries = categories.flatMap(entriesOf);
+  return ordered(entries, metric).map((entry, index) => ({
+    ...entry,
+    rank: resultValue(entry.participant, metric) == null ? null : index + 1,
+  }));
 }
 
 export function matchesAthlete(participant: Participant, query: string): boolean {

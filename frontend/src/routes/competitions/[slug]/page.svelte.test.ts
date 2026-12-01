@@ -450,6 +450,7 @@ it('ranks every lifter on one board with their sex when sorted by RIS', async ()
   render(CompetitionPage, { data: meet() });
 
   await expect.element(page.getByRole('cell', { name: 'Sex', exact: true })).toBeVisible();
+  await expect.element(page.getByRole('cell', { name: 'Place', exact: true })).toBeVisible();
   expect(document.querySelectorAll('table')).toHaveLength(1);
   expect(tableRows()).toEqual([
     ['1', 'Heavy Lifter'],

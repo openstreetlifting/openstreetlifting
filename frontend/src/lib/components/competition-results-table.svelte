@@ -101,7 +101,11 @@
 >
   {#snippet head()}
     <th class="{TABLE_HEAD_CELL} {FROZEN_HEAD_CELL} {FROZEN_RANK} text-secondary">
-      <RankHeader />
+      {#if columns.field}
+        <RankHeader />
+      {:else}
+        {i18n.t('Place')}
+      {/if}
     </th>
     <th
       class="{TABLE_HEAD_CELL} {FROZEN_HEAD_CELL} {FROZEN_ATHLETE} {ATHLETE_COLUMN_FILL} text-secondary"
@@ -131,6 +135,7 @@
       </th>
     {/each}
     {#if columns.field}
+      <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Place')}</th>
       <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Sex')}</th>
       {#if columns.classed}
         <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Class')}</th>
@@ -262,6 +267,9 @@
           </td>
         {/each}
         {#if columns.field}
+          <td class="{TABLE_CELL} {participant.rank == null ? CELL.absent : CELL.data}">
+            {participant.rank ?? NO_VALUE}
+          </td>
           <td class="{TABLE_CELL} {CELL.data}">{participant.athlete.gender}</td>
           {#if columns.classed}
             <td class="{TABLE_CELL} {CELL.data}">

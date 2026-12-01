@@ -73,6 +73,7 @@ export default {
   Year: 'Rok',
   'All Classes': 'Wszystkie kategorie',
   'Sort by': 'Sortuj według',
+  Place: 'Lokata',
   'Official places': 'Oficjalne miejsca',
   'By {sort}': 'Według {sort}',
   'By class': 'Według kategorii',
