@@ -16,6 +16,7 @@ city = "Sevran"
 region = "Île-de-France"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"
@@ -23,7 +24,7 @@ abbreviation = "FNSL"
 country = "FR"
 ```
 
-- Required: competition name, start date, country, federation name, `sources`. Omit unknown optional fields and `end_date` for one-day events. Add `venue` when the source names it.
+- Required: competition name, start date, country, `rank_by`, federation name, `sources`. Omit unknown optional fields and `end_date` for one-day events. Add `venue` when the source names it.
 - Country codes are ISO 3166-1 alpha-2; regions are ISO 3166-2 subdivision names.
 - `name` drops the federation and year (`Dutch Streetlifting Nationals`, `EUROS` from `EUROS 24`) but keeps identifying edition numbers (`Australian Open Event 3`).
 - `event` lists contested movements in `MPDS` order: `MPDS`, `PD` (Classic), also `PDS`, `DS`, `M`. Uncontested movement cells stay empty.
@@ -58,14 +59,12 @@ Keep existing provenance columns; `prepare` sets column order.
 
 ### Place
 
-The place is the official result, so it comes from the source and nothing else.
-
-- A completed competition needs a `Place` for every competed athlete with a result: a `TotalKg`, or a score in a RIS contest. A bombed-out athlete stays unplaced.
-- Copy each place as published, ties included. Never reorder it.
-- Check every place against the source's totals and published RIS. When they disagree, keep the published place and report the disagreement, so the user can tell the organiser before importing.
-- The contest is the one the organiser placed. When the source places men and women apart, or by weight class, the entries must match those contests.
-- When the source publishes no places, place by the contest's rule (`TotalKg` or published RIS, higher first). Ties share a place unless the source breaks them. Before opening the PR, tell the user which contests you placed this way, so they can check with the organiser; the PR body does not mention it.
-- When the source places a lifter we record as `disqualified`, keep the source's order for the others and renumber from 1.
+- Copy each place from the source's results, ties included. Never compute or reorder one.
+- A completed competition needs a `Place` for every competed athlete with a result. A bombed-out athlete stays unplaced.
+- The contest is the one the organiser placed. When the source places men and women apart, or by weight class, the entries match those contests.
+- When the source places a lifter recorded as `disqualified`, keep the source's order for the others and renumber from 1.
+- When the source publishes no places, stop and ask the user.
+- When the import fails because a place contradicts the source's totals or scores, keep the published place and report the contradiction. The user contacts the organiser, then either fixes the source data or adds a `competition.place_exceptions` entry with the reason. Rules: [Place](../../../backend/docs/src/DATA_REFERENCE.md#place).
 
 ### Country
 
@@ -82,7 +81,7 @@ Conflicting countries for one athlete block import; when the archive itself is s
 - No classes anywhere: omit `WeightClassKg`. Classes in some contests only: keep the column, leave unclassed rows empty.
 - `Division` (first column) only for separate contests sharing sex and class, such as Elite and Open; fill it on every row. A meet that is one division needs none. Placings are per division.
 - Mixed contests: real `Sex` on every row and `CategorySex=MX`.
-- Ranking: contests with a weight class rank by total and contests without rank by RIS. Where the source ranked otherwise, set `rank_by = "total"` or `"ris"` under `[competition]` or `[competition.divisions."<Division>"]`, established from the source. Report contests using unsupported ranking before importing. Rules: [DATA_REFERENCE.md](../../../backend/docs/src/DATA_REFERENCE.md#ranking).
+- Ranking: set `rank_by = "total"` or `"ris"` under `[competition]` as the source ranked the meet, and under `[competition.divisions."<Division>"]` for a division ranked otherwise. Report contests using unsupported ranking before importing. Rules: [DATA_REFERENCE.md](../../../backend/docs/src/DATA_REFERENCE.md#ranking).
 
 ## Attempts and status
 

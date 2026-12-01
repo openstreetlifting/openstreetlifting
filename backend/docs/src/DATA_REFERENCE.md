@@ -34,6 +34,7 @@ end_date = "2023-10-01"
 city = "Cologne"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"
@@ -51,7 +52,7 @@ name = "FinalRep"
 | `competition.city`        | The city, if known.                                                       |
 | `competition.region`      | The region or state, if known.                                            |
 | `competition.country`     | An ISO 3166-1 alpha-2 country code, such as `FR` or `DE`.                 |
-| `competition.rank_by`     | Optional `total` or `ris`; see [Ranking](#ranking).                       |
+| `competition.rank_by`     | Required. `total` or `ris`; see [Ranking](#ranking).                      |
 | `competition.divisions`   | Optional `rank_by` per division; see [Ranking](#ranking).                 |
 | `competition.status`      | See [Status](#status) below.                                              |
 | `federation.name`         | The federation's name, written consistently across competitions.          |
@@ -62,30 +63,28 @@ name = "FinalRep"
 
 Each contest (one division, sex and weight class) is ordered by one metric:
 
-| `rank_by` | Ranking                                                                  |
+| `rank_by` | Metric                                                                   |
 | --------- | ------------------------------------------------------------------------ |
 | `total`   | `TotalKg`                                                                |
 | `ris`     | RIS. MPDS uses each athlete's own formula when its inputs are available. |
 
-`rank_by` says how the organiser placed the contest. The places themselves come
-from `Place`, so a new RIS edition or a fix to OSL's scoring never moves them.
-See [Place](#place). Results still show the current RIS wherever OSL can
-compute it.
-
-Without a declaration, a contest with a weight class ranks by total and a
-contest without one ranks by RIS. Declare `rank_by` only where the organizer
-ranked otherwise, under `[competition]` for the whole meet or per division. The
-key is the `Division` value from `entries.csv`:
+`rank_by` records how the organiser ranked the contest. Every competition
+declares it under `[competition]`. A division ranked another way overrides it;
+the key is the `Division` value from `entries.csv`:
 
 ```toml
+[competition]
+rank_by = "ris"
+
 [competition.divisions.Open]
 rank_by = "total"
 ```
 
-A division's `rank_by` overrides `competition.rank_by`, which overrides the
-default. Each division key must match a `Division` in the entries. Ties go to
-the higher total, then the lower bodyweight. The competition page shows one
-results board per division.
+Each division key must match a `Division` in the entries. The competition page
+shows one results board per division.
+
+OSL never places athletes. The places come from `Place`, so a new RIS edition
+or a fix to OSL's scoring never moves them. See [Place](#place).
 
 ### Editions
 
@@ -135,7 +134,7 @@ Each row records one athlete's results in one contest. Use kilograms for weights
 and a decimal point for fractions, such as `72.5`.
 
 ```csv
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
 ```
 
 | Header                                                                | Presence                                                  |
@@ -144,8 +143,7 @@ Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,S
 | `WeightClassKg`                                                       | Optional; after `Sex`, for competitions with weight classes. |
 | `FirstName`, `Disambiguation`, `StatusReason`                         | Optional; `prepare` restores them, keeping existing values. |
 | `NativeName`, `CategorySex`, `BodyweightSource`, `ReportedRisEdition` | Optional.                                                 |
-| `Place`                                                               | Optional; after `TotalKg`. See [Place](#place).           |
-| All other base headers, including `TotalKg`                           | Required, even when their cells are empty.                |
+| All other base headers, including `TotalKg` and `Place`               | Required, even when their cells are empty.                |
 
 Keep the columns for every MPDS movement, leaving cells empty for movements
 outside the event. Unknown or misspelled headers are rejected.
@@ -175,29 +173,44 @@ outside the event. Unknown or misspelled headers are rejected.
 
 ### Place
 
-Copy the place from the source's results, even when it looks wrong. If it
-contradicts the source's own totals or scores, tell the organiser before
-importing.
+The place the organiser announced, copied from the source's results.
 
-- A whole number from `1`, within the contest (division, sex and weight class).
+- A whole number from `1` to `255`, within the contest (division, sex and
+  weight class).
 - Ties share a place and skip the next ones: `1, 2, 2, 4`.
 - Only `competed` athletes have a place. Leave it empty for `disqualified` and
   `no_show`.
-- A `completed` competition places every competed athlete with a result. An
-  athlete without a `TotalKg`, or without a score in a RIS contest, stays
-  unplaced.
-- When the source publishes no places, place by the contest's rule, and tell the
-  reviewer before the import.
-- Leave it empty while the competition is `live`, and fill it when it moves to
-  `completed`.
+- In a `completed` competition, every competed athlete with a result has a
+  place. A result is a `TotalKg` in a total contest, and a `ReportedRis`, or an
+  MPDS total and bodyweight, in a RIS contest.
+- Places may stay empty while the competition is `live`.
 
-| Check                                                  | Result  |
-| ------------------------------------------------------ | ------- |
-| A result without a place, completed competition       | Error   |
-| A gap, or a tie that does not skip                     | Error   |
-| A better place with a lower `TotalKg`, total contest   | Error   |
-| A tie between different totals, total contest          | Error   |
-| A better place with a lower `ReportedRis`, RIS contest | Warning |
+Every check fails the import:
+
+| Check                                                              |
+| ------------------------------------------------------------------ |
+| A result without a place in a `completed` competition              |
+| A place on a `disqualified` or `no_show` athlete                   |
+| A sequence that does not start at `1`, or a tie that does not skip |
+| A better place with a strictly lower metric                        |
+| A shared place between different metric values                     |
+
+The metric is `TotalKg` in a total contest and `ReportedRis` in a RIS contest.
+Equal values with different places pass, since organisers break ties by
+bodyweight, lot number or who reached the total first.
+
+When the source's places contradict its own totals or scores, ask the organiser
+before importing. If the organiser confirms the places, or never answers, list
+the athlete with the reason:
+
+```toml
+[[competition.place_exceptions]]
+athlete = "Jane Doe"
+reason = "Organiser confirmed a 2.5 kg squat penalty on 2026-12-03"
+```
+
+The name is the athlete's display name. An exception without a reason, or one
+that matches no contradiction, fails the import.
 
 ### Names
 

@@ -53,8 +53,8 @@ Before submitting files, check that:
   weight classes.
 - Separate divisions remain separate if a weight class was contested more than once.
 - Mixed contests use `CategorySex=MX` and each athlete has `Sex=M` or `Sex=F`.
-- Each contest ranks the way the source did: `rank_by` is declared wherever the
-  default (total with a weight class, RIS without) does not match.
+- `rank_by` records how the source ranked each contest, and every `Place` is
+  copied from the source's results.
 - RIS contests in non-MPDS events declare their actual event, have no
   weight classes anywhere in the competition, and use the source's `ReportedRis`.
   Follow [the non-MPDS RIS rules](./DATA_REFERENCE.md#ris-for-non-mpds-events).
