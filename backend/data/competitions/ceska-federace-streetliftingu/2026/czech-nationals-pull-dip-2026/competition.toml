@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "FinalRep app, /events-api/v1/events/3IHhzfCYXI7lrdd6xGrTUOCmayh/statistics",
+    "https://app.final-rep.com/#/events/statistics/3IHhzfCYXI7lrdd6xGrTUOCmayh",
     "https://www.instagram.com/p/Df2u2zuFVcE/",
 ]
 

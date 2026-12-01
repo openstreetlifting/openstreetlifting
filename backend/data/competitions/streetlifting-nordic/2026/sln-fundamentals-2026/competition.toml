@@ -1,7 +1,7 @@
 event = "MPDS"
 sources = [
     "https://docs.google.com/spreadsheets/d/1rZtk7S_iV6vBnZOoieHqRYo1j53J8XeHKMz1icmIJBI/edit",
-    "https://sthlmsthenics.se/next-gen-comp/",
+    "Sthlmsthenics Next Gen competition page",
 ]
 
 [competition]

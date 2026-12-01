@@ -1,6 +1,6 @@
 event = "PDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/3EIIaGfFyiCIqkGa4SbF7sCri8y/statistics",
+    "https://app.final-rep.com/#/events/statistics/3EIIaGfFyiCIqkGa4SbF7sCri8y",
     "https://final-rep.com/event-calendar/",
 ]
 

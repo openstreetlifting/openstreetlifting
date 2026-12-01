@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/3IHhmpayVR7udJVUxqbF5eZ1F4E/statistics",
+    "https://app.final-rep.com/#/events/statistics/3IHhmpayVR7udJVUxqbF5eZ1F4E",
     "https://www.instagram.com/p/Df2u2zuFVcE/",
 ]
 

@@ -1,5 +1,5 @@
 event = "MPDS"
-sources = ["FinalRep app, /events-api/v1/events/{id}/statistics"]
+sources = ["FinalRep app"]
 
 [competition]
 name = "Ace Cup"

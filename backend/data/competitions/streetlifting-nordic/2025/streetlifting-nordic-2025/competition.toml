@@ -1,7 +1,7 @@
 event = "MPDS"
 sources = [
-    "https://sthlmsthenics.se/results/",
-    "https://sthlmsthenics.se/wp-content/uploads/2025/09/Official-Streetlifting-Nordic-Rulebook-2025-1.pdf",
+    "Sthlmsthenics results page",
+    "Official Streetlifting Nordic Rulebook 2025",
 ]
 
 [competition]

@@ -128,6 +128,11 @@ Include at least one source link, archived file path, or description in `sources
 above `[competition]`, for both announcements and results. Include every source
 used to compile the results. Empty lists and blank references are rejected.
 
+A link must open for anyone without an account or a token. Link the public page,
+not an API endpoint, a signed or expiring file URL, or a page behind a login.
+When no public page exists, or a link has gone dead, write a short description
+instead, such as `FinalRep app`.
+
 ## entries.csv
 
 Each row records one athlete's results in one contest. Use kilograms for weights
