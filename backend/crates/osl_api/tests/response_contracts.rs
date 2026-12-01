@@ -42,6 +42,7 @@ fn competition() -> CompetitionResponse {
         slug: "test-competition".into(),
         status: CompetitionStatus::Upcoming,
         rank_by: None,
+        score_name: None,
         federation_id: Uuid::nil(),
         city: None,
         venue: None,

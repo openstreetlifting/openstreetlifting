@@ -59,6 +59,7 @@ pub struct CompetitionData {
     pub country: CountryCode,
     pub status: Option<CompetitionStatus>,
     pub rank_by: osl_domain::RankBy,
+    pub score_name: Option<String>,
     pub place_exceptions: Vec<PlaceException>,
     pub divisions: BTreeMap<String, osl_domain::RankBy>,
 }
@@ -122,6 +123,7 @@ pub struct AthleteData {
     pub reported_ris: Option<Decimal>,
     pub reported_ris_edition: Option<Edition>,
     pub total: Option<Decimal>,
+    pub reported_score: Option<Decimal>,
     pub place: Option<Place>,
     pub status: AthleteStatus,
     pub status_reason: Option<String>,

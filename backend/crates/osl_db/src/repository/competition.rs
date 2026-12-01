@@ -64,7 +64,7 @@ impl<'a> CompetitionRepository<'a> {
     ) -> Result<(Vec<CompetitionSummaryRow>, i64)> {
         let mut query = QueryBuilder::new(
             r"
-            SELECT c.competition_id, c.name, c.created_at, c.slug, c.status, c.rank_by,
+            SELECT c.competition_id, c.name, c.created_at, c.slug, c.status, c.rank_by, c.score_name,
                    c.federation_id, c.venue, c.city, c.region, c.country,
                    c.start_date, c.end_date,
                    COUNT(p.participant_id) AS lifter_count
@@ -169,7 +169,7 @@ impl<'a> CompetitionRepository<'a> {
             CompetitionRow,
             r#"
             SELECT competition_id, name, created_at, slug,
-                   status as "status: CompetitionStatus", rank_by as "rank_by: osl_domain::RankBy", federation_id,
+                   status as "status: CompetitionStatus", rank_by as "rank_by: osl_domain::RankBy", score_name, federation_id,
                    city, venue, region, country, start_date, end_date
             FROM competitions
             WHERE competition_id = $1
@@ -189,7 +189,7 @@ impl<'a> CompetitionRepository<'a> {
             CompetitionRow,
             r#"
             SELECT competition_id, name, created_at, slug,
-                   status as "status: CompetitionStatus", rank_by as "rank_by: osl_domain::RankBy", federation_id,
+                   status as "status: CompetitionStatus", rank_by as "rank_by: osl_domain::RankBy", score_name, federation_id,
                    city, venue, region, country, start_date, end_date
             FROM competitions
             WHERE slug = $1
@@ -322,7 +322,7 @@ impl<'a> CompetitionRepository<'a> {
                     cp.bodyweight, cp.age, cp.total,
                     total_mark.mark as "total_record?: RecordMark",
                     cp.status as "status: AthleteStatus", cp.status_reason, cp.place::int as "rank?",
-                    cp.ris_score, cp.ris_source as "ris_source: RisSource",
+                    cp.ris_score, cp.ris_source as "ris_source: RisSource", cp.reported_score,
                     a.athlete_id, a.first_name, a.last_name, a.native_name,
                     a.gender as "gender: Gender", a.created_at, a.country, a.profile_picture_url,
                     a.slug,
@@ -425,6 +425,7 @@ impl<'a> CompetitionRepository<'a> {
                     rank: participant.rank,
                     ris_score: participant.ris_score,
                     ris_source: participant.ris_source,
+                    reported_score: participant.reported_score,
                     status: participant.status,
                     status_reason: participant.status_reason,
                     total: participant.total,

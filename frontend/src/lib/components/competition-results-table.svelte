@@ -6,6 +6,7 @@
     event: string | null;
     ris: boolean;
     risPublished: boolean;
+    score: string | null;
     lifts: readonly Lift[];
     withAttempts: Set<Movement>;
     field: boolean;
@@ -121,6 +122,11 @@
         <RisHeader published={columns.risPublished} />
       </th>
     {/if}
+    {#if columns.score}
+      <th class="{TABLE_HEAD_CELL} whitespace-normal text-secondary {highlight('score')}">
+        {columns.score}
+      </th>
+    {/if}
     {#each columns.lifts as lift (lift.key)}
       <th class="{TABLE_HEAD_CELL} text-secondary {highlight(lift.key)}">
         {i18n.t(lift.label)}
@@ -211,6 +217,15 @@
           <td class="{TABLE_CELL} {CELL.counted}">
             {#if competed}
               <RisScore value={participant.ris_score} source={participant.ris_source} />
+            {:else}
+              {NO_RESULT}
+            {/if}
+          </td>
+        {/if}
+        {#if columns.score}
+          <td class="{TABLE_CELL} {CELL.counted}">
+            {#if competed && participant.reported_score != null}
+              {participant.reported_score}
             {:else}
               {NO_RESULT}
             {/if}

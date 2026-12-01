@@ -72,6 +72,7 @@ const result = (overrides: Partial<Participant> = {}): Participant => ({
   total_record: null,
   ris_score: null,
   ris_source: null,
+  reported_score: null,
   status: 'competed',
   status_reason: null,
   lifts: [],

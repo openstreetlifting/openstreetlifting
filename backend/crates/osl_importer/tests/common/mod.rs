@@ -38,6 +38,7 @@ pub fn competition(slug: &str, categories: Vec<CategoryData>) -> CanonicalFormat
             country: CountryCode::parse("FR").unwrap(),
             status: Some(CompetitionStatus::Completed),
             rank_by: RankBy::Total,
+            score_name: None,
             place_exceptions: Vec::new(),
             divisions: std::collections::BTreeMap::new(),
         },
@@ -102,6 +103,7 @@ pub fn athlete(first: &str, last: &str) -> AthleteData {
         bodyweight_source: None,
         age: None,
         reported_ris_edition: None,
+        reported_score: None,
         total: None,
         reported_ris: None,
         status: AthleteStatus::Competed,
@@ -248,6 +250,7 @@ pub fn place(canonical: &mut CanonicalFormat) {
                     .or_else(|| athlete.total_from_lifts(&canonical.movements));
                 let value = match rule {
                     RankBy::Total => total?,
+                    RankBy::Score => athlete.reported_score?,
                     RankBy::Ris => athlete.reported_ris.or_else(|| {
                         (canonical.movements == Movement::ALL && athlete.gender != Gender::Mx)
                             .then_some(())?;

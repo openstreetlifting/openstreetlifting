@@ -43,7 +43,7 @@
   import { GitHubIcon } from '#lib/components/icons/index.js';
   import { risProvenance } from '#lib/constants/ranking.js';
   import { ListingSearch } from '#lib/state/listing-search.svelte.js';
-  import type { RankBy, RankingMetric } from '#lib/types/enums.js';
+  import type { RankBy } from '#lib/types/enums.js';
   import {
     attemptSuccess,
     competitionDivisions,
@@ -51,6 +51,7 @@
     matchesAthlete,
     mixedResults,
     resultTables,
+    type ResultMetric,
     type ResultSort,
     type ContestGroup,
     type DivisionSummary,
@@ -135,11 +136,12 @@
     ...contested.map((lift) => ({ value: lift.key, label: lift.label })),
   ]);
   const defaultSort: ResultSort = 'place';
-  const ruleMetric = $derived.by((): RankingMetric => {
+  const ruleMetric = $derived.by((): ResultMetric => {
     const rankBy =
       divisions.find((division) => division.name === activeDivision)?.rankBy ??
       competition.rank_by ??
       board[0]?.category.rank_by;
+    if (rankBy === 'score') return 'score';
     return rankBy === 'ris' && risSortable ? 'ris' : 'total';
   });
   const sort = $derived.by((): ResultSort => {
@@ -212,6 +214,7 @@
   const columns = $derived<ResultColumns>({
     event,
     ris: ris !== 'not-contested',
+    score: competition.score_name,
     risPublished: ris === 'reported',
     lifts: contested,
     withAttempts: new Set(

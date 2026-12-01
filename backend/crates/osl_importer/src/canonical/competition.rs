@@ -47,6 +47,9 @@ pub struct CompetitionSection {
 
     pub rank_by: RankBy,
 
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub score_name: Option<String>,
+
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub place_exceptions: Vec<PlaceException>,
 
@@ -76,6 +79,7 @@ impl CompetitionSection {
             country: self.country,
             status: self.status,
             rank_by: self.rank_by,
+            score_name: self.score_name,
             place_exceptions: self.place_exceptions,
             divisions: self
                 .divisions
@@ -99,6 +103,7 @@ impl CompetitionSection {
             country: competition.country,
             status: competition.status,
             rank_by: competition.rank_by,
+            score_name: competition.score_name.clone(),
             place_exceptions: competition.place_exceptions.clone(),
             divisions: competition
                 .divisions

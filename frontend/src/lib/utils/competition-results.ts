@@ -26,14 +26,18 @@ const movements: Record<Exclude<RankingMetric, 'total' | 'ris'>, Movement> = {
   squat: 'Squat',
 };
 
-export function resultValue(participant: Participant, metric: RankingMetric): number | null {
+export type ResultMetric = RankingMetric | 'score';
+
+export function resultValue(participant: Participant, metric: ResultMetric): number | null {
   if (participant.status !== 'competed') return null;
   const value =
     metric === 'ris'
       ? participant.ris_score
-      : metric === 'total'
-        ? participant.total
-        : participant.lifts.find((lift) => lift.movement_name === movements[metric])?.best_weight;
+      : metric === 'score'
+        ? participant.reported_score
+        : metric === 'total'
+          ? participant.total
+          : participant.lifts.find((lift) => lift.movement_name === movements[metric])?.best_weight;
   return value == null ? null : Number(value);
 }
 
@@ -52,7 +56,7 @@ const unrankedOrder = (a: ResultEntry, b: ResultEntry) =>
   STATUS_ORDER.indexOf(a.participant.status) - STATUS_ORDER.indexOf(b.participant.status) ||
   a.participant.athlete.last_name.localeCompare(b.participant.athlete.last_name);
 
-export type ResultSort = RankingMetric | 'place';
+export type ResultSort = ResultMetric | 'place';
 
 const placed = (entry: ResultEntry) => entry.participant.rank ?? Infinity;
 const byPlace = (a: ResultEntry, b: ResultEntry) =>

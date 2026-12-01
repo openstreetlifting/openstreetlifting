@@ -38,6 +38,12 @@ pub enum PlaceError {
         below_place: Place,
         below_value: Decimal,
     },
+    #[error("rank_by = \"score\" needs competition.score_name naming the organiser's score")]
+    ScoreNameMissing,
+    #[error("competition.score_name is set but no contest ranks by score")]
+    ScoreNameUnused,
+    #[error("Athlete '{athlete}' has a ReportedScore in a contest that does not rank by score")]
+    ScoreOutsideScoreContest { athlete: String },
     #[error("Place exception for '{athlete}' needs a reason")]
     ExceptionWithoutReason { athlete: String },
     #[error("Place exception for '{athlete}' matches no contradiction; remove it")]
@@ -66,6 +72,31 @@ pub fn check_contest(
         .into_iter()
         .find(|contradiction| !excused.iter().any(|name| contradiction.involves(name)))
         .map_or(Ok(()), Err)
+}
+
+pub fn check_score(canonical: &CanonicalFormat) -> Result<(), PlaceError> {
+    let scored = |category: &&CategoryData| canonical.rank_by_for(category) == RankBy::Score;
+    let named = canonical
+        .competition
+        .score_name
+        .as_deref()
+        .is_some_and(|name| !name.trim().is_empty());
+    match (canonical.categories.iter().any(|c| scored(&c)), named) {
+        (true, false) => return Err(PlaceError::ScoreNameMissing),
+        (false, true) => return Err(PlaceError::ScoreNameUnused),
+        _ => {}
+    }
+    canonical
+        .categories
+        .iter()
+        .filter(|category| !scored(category))
+        .flat_map(|category| &category.athletes)
+        .find(|athlete| athlete.reported_score.is_some())
+        .map_or(Ok(()), |athlete| {
+            Err(PlaceError::ScoreOutsideScoreContest {
+                athlete: athlete.display_name(),
+            })
+        })
 }
 
 pub fn check_exceptions(canonical: &CanonicalFormat) -> Result<(), PlaceError> {
@@ -107,6 +138,7 @@ pub fn has_result(athlete: &AthleteData, rank_by: RankBy, movements: &[Movement]
                         && athlete.total.is_some()
                         && athlete.bodyweight.is_some())
             }
+            RankBy::Score => athlete.reported_score.is_some(),
         }
 }
 
@@ -195,6 +227,7 @@ fn contradictions(
     let (metric, value): (&'static str, fn(&AthleteData) -> Option<Decimal>) = match rank_by {
         RankBy::Total => ("TotalKg", |athlete| athlete.total),
         RankBy::Ris => ("ReportedRis", |athlete| athlete.reported_ris),
+        RankBy::Score => ("ReportedScore", |athlete| athlete.reported_score),
     };
     let scored: Vec<_> = placed
         .iter()

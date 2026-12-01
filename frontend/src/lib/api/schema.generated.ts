@@ -419,6 +419,7 @@ export interface components {
       name: string;
       rank_by: components['schemas']['RankBy'] | null;
       region: string | null;
+      score_name: string | null;
       slug: string;
       start_date: string | null;
       status: components['schemas']['CompetitionStatus'];
@@ -549,6 +550,7 @@ export interface components {
         name: string;
         rank_by: components['schemas']['RankBy'] | null;
         region: string | null;
+        score_name: string | null;
         slug: string;
         start_date: string | null;
         status: components['schemas']['CompetitionStatus'];
@@ -595,6 +597,7 @@ export interface components {
       lifts: components['schemas']['LiftDetail'][];
       participant_id: string;
       rank: number | null;
+      reported_score: string | null;
       ris_score: string | null;
       ris_source: components['schemas']['RisSource'] | null;
       status: components['schemas']['AthleteStatus'];
@@ -610,7 +613,7 @@ export interface components {
       movement_name: components['schemas']['Movement'];
       record: components['schemas']['RecordMark'] | null;
     };
-    RankBy: 'total' | 'ris';
+    RankBy: 'total' | 'ris' | 'score';
     RankedGender: 'M' | 'F';
     RankingAthlete: {
       athlete_id: string;
@@ -1229,6 +1232,7 @@ export const movementValues: ReadonlyArray<
 export const rankByValues: ReadonlyArray<FlattenedDeepRequired<components>['schemas']['RankBy']> = [
   'total',
   'ris',
+  'score',
 ];
 export const rankedGenderValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['RankedGender']

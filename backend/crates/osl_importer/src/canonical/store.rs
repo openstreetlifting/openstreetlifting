@@ -283,6 +283,8 @@ fn read_entry(
 
     let reported_ris = entries::parse_decimal(columns.get(record, entries::REPORTED_RIS))
         .map_err(|e| format!("{}: {e}", entries::REPORTED_RIS))?;
+    let reported_score = entries::parse_decimal(columns.get(record, entries::REPORTED_SCORE))
+        .map_err(|e| format!("{}: {e}", entries::REPORTED_SCORE))?;
     let bodyweight_source = optional(columns, record, entries::BODYWEIGHT_SOURCE)
         .map(|source| source.parse())
         .transpose()?;
@@ -314,6 +316,7 @@ fn read_entry(
         reported_ris_edition,
         total: entries::parse_decimal(columns.get(record, entries::TOTAL))
             .map_err(|e| format!("{}: {e}", entries::TOTAL))?,
+        reported_score,
         place: optional(columns, record, entries::PLACE)
             .map(|raw| Place::parse(&raw))
             .transpose()?,
@@ -417,6 +420,11 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
             .iter()
             .flat_map(|c| &c.athletes)
             .any(|athlete| athlete.age.is_some()),
+        reported_scores: canonical
+            .categories
+            .iter()
+            .flat_map(|c| &c.athletes)
+            .any(|athlete| athlete.reported_score.is_some()),
     };
 
     writer
@@ -479,6 +487,9 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
             }
             if layout.ages {
                 row.push(athlete.age.map_or_default(|age| age.to_string()));
+            }
+            if layout.reported_scores {
+                row.push(entries::render_decimal(athlete.reported_score));
             }
 
             for movement in Movement::ALL {

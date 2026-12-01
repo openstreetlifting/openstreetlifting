@@ -415,7 +415,10 @@ impl CanonicalValidator {
             .categories
             .iter()
             .map(|category| place::check_contest(canonical, category))
-            .chain([place::check_exceptions(canonical)])
+            .chain([
+                place::check_score(canonical),
+                place::check_exceptions(canonical),
+            ])
             .filter_map(std::result::Result::err);
         report.errors.extend(errors.map(|error| error.to_string()));
     }
@@ -519,6 +522,7 @@ mod tests {
                 country: CountryCode::parse("FR").unwrap(),
                 status: Some(CompetitionStatus::Upcoming),
                 rank_by: osl_domain::RankBy::Total,
+                score_name: None,
                 place_exceptions: Vec::new(),
                 divisions: std::collections::BTreeMap::new(),
             },
@@ -540,6 +544,7 @@ mod tests {
             age: None,
             reported_ris_edition: None,
             total: Some(Decimal::from(100)),
+            reported_score: None,
             reported_ris: None,
             status: AthleteStatus::Competed,
             place: None,
@@ -918,6 +923,33 @@ mod tests {
         bea.status = AthleteStatus::Disqualified;
         bea.total = None;
         assert!(errors(&canonical).contains("is disqualified and cannot have a Place"));
+    }
+
+    #[test]
+    fn checks_places_against_the_organiser_score() {
+        let mut canonical = placed(&[("Ann", 100, Some(1)), ("Bea", 120, Some(2))]);
+        canonical.competition.rank_by = osl_domain::RankBy::Score;
+        canonical.competition.score_name = Some("AESL All4 points".into());
+        canonical.categories[0].athletes[0].reported_score = Some(Decimal::from(91));
+        canonical.categories[0].athletes[1].reported_score = Some(Decimal::from(89));
+        assert!(CanonicalValidator::validate(&canonical).is_ok());
+        canonical.categories[0].athletes[1].reported_score = Some(Decimal::from(95));
+        assert!(errors(&canonical).contains("with ReportedScore 91"));
+    }
+
+    #[test]
+    fn requires_a_score_name_for_score_contests() {
+        let mut canonical = placed(&[("Ann", 100, Some(1))]);
+        canonical.competition.rank_by = osl_domain::RankBy::Score;
+        canonical.categories[0].athletes[0].reported_score = Some(Decimal::from(91));
+        assert!(errors(&canonical).contains("needs competition.score_name"));
+    }
+
+    #[test]
+    fn rejects_scores_outside_score_contests() {
+        let mut canonical = placed(&[("Ann", 100, Some(1))]);
+        canonical.categories[0].athletes[0].reported_score = Some(Decimal::from(91));
+        assert!(errors(&canonical).contains("does not rank by score"));
     }
 
     #[test]
