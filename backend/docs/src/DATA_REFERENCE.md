@@ -52,7 +52,8 @@ name = "FinalRep"
 | `competition.city`        | The city, if known.                                                       |
 | `competition.region`      | The region or state, if known.                                            |
 | `competition.country`     | An ISO 3166-1 alpha-2 country code, such as `FR` or `DE`.                 |
-| `competition.rank_by`     | Required. `total` or `ris`; see [Ranking](#ranking).                      |
+| `competition.rank_by`     | Required. `total`, `ris` or `score`; see [Ranking](#ranking).             |
+| `competition.score_name`  | The organiser's score name, when a contest ranks by `score`.              |
 | `competition.divisions`   | Optional `rank_by` per division; see [Ranking](#ranking).                 |
 | `competition.status`      | See [Status](#status) below.                                              |
 | `federation.name`         | The federation's name, written consistently across competitions.          |
@@ -67,6 +68,7 @@ Each contest (one division, sex and weight class) is ordered by one metric:
 | --------- | ------------------------------------------------------------------------ |
 | `total`   | `TotalKg`                                                                |
 | `ris`     | RIS. MPDS uses each athlete's own formula when its inputs are available. |
+| `score`   | `ReportedScore`, the organiser's own published score.                    |
 
 `rank_by` records how the organiser ranked the contest. Every competition
 declares it under `[competition]`. A division ranked another way overrides it;
@@ -79,6 +81,12 @@ rank_by = "ris"
 [competition.divisions.Open]
 rank_by = "total"
 ```
+
+Use `score` when the organiser ranks by a formula of its own, such as AESL's
+All4 points. Copy each athlete's published score into `ReportedScore` and name
+it in `competition.score_name`, for example `score_name = "AESL All4 points"`.
+The results page shows the score under that name. `ReportedScore` is only
+allowed in contests ranked by `score`.
 
 Each division key must match a `Division` in the entries. The competition page
 shows one results board per division.
@@ -147,7 +155,7 @@ Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,P
 | `Division`                                                            | Optional; first column, when separate divisions are needed. |
 | `WeightClassKg`                                                       | Optional; after `Sex`, for competitions with weight classes. |
 | `FirstName`, `Disambiguation`, `StatusReason`                         | Optional; `prepare` restores them, keeping existing values. |
-| `NativeName`, `CategorySex`, `BodyweightSource`, `ReportedRisEdition` | Optional.                                                 |
+| `NativeName`, `CategorySex`, `BodyweightSource`, `ReportedRisEdition`, `ReportedScore` | Optional.                                |
 | All other base headers, including `TotalKg` and `Place`               | Required, even when their cells are empty.                |
 
 Keep the columns for every MPDS movement, leaving cells empty for movements
@@ -172,6 +180,7 @@ outside the event. Unknown or misspelled headers are rejected.
 | `ReportedRisEdition` | The source's formula year, when established.                                     |
 | `Age`                | Optional. The athlete's age at the competition, if known.                        |
 | `TotalKg`            | Overall total from the source, or filled by `prepare` from a complete breakdown. |
+| `ReportedScore`      | The organiser's own score, in contests ranked by `score`.                        |
 | `Place`              | The place the organiser announced in the contest. See [Place](#place).           |
 | `Status`             | `competed`, `disqualified` or `no_show`. Empty means `competed`.                 |
 | `StatusReason`       | A short explanation for `disqualified` or `no_show`. Leave empty for `competed`. |
@@ -186,8 +195,9 @@ The place the organiser announced, copied from the source's results.
 - Only `competed` athletes have a place. Leave it empty for `disqualified` and
   `no_show`.
 - In a `completed` competition, every competed athlete with a result has a
-  place. A result is a `TotalKg` in a total contest, and a `ReportedRis`, or an
-  MPDS total and bodyweight, in a RIS contest.
+  place. A result is a `TotalKg` in a total contest, a `ReportedRis` or an MPDS
+  total and bodyweight in a RIS contest, and a `ReportedScore` in a score
+  contest.
 - Places may stay empty while the competition is `live`.
 
 Every check fails the import:
@@ -200,7 +210,8 @@ Every check fails the import:
 | A better place with a strictly lower metric                        |
 | A shared place between different metric values                     |
 
-The metric is `TotalKg` in a total contest and `ReportedRis` in a RIS contest.
+The metric is `TotalKg` in a total contest, `ReportedRis` in a RIS contest and
+`ReportedScore` in a score contest.
 Equal values with different places pass, since organisers break ties by
 bodyweight, lot number or who reached the total first.
 

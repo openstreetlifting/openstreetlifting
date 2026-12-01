@@ -81,7 +81,7 @@ Conflicting countries for one athlete block import; when the archive itself is s
 - No classes anywhere: omit `WeightClassKg`. Classes in some contests only: keep the column, leave unclassed rows empty.
 - `Division` (first column) only for separate contests sharing sex and class, such as Elite and Open; fill it on every row. A meet that is one division needs none. Placings are per division.
 - Mixed contests: real `Sex` on every row and `CategorySex=MX`.
-- Ranking: set `rank_by = "total"` or `"ris"` under `[competition]` as the source ranked the meet, and under `[competition.divisions."<Division>"]` for a division ranked otherwise. Report contests using unsupported ranking before importing. Rules: [DATA_REFERENCE.md](../../../backend/docs/src/DATA_REFERENCE.md#ranking).
+- Ranking: set `rank_by = "total"`, `"ris"` or `"score"` under `[competition]` as the source ranked the meet, and under `[competition.divisions."<Division>"]` for a division ranked otherwise. Use `"score"` with `score_name` and a `ReportedScore` column when the organiser ranks by its own formula. Report contests using unsupported ranking before importing. Rules: [DATA_REFERENCE.md](../../../backend/docs/src/DATA_REFERENCE.md#ranking).
 
 ## Attempts and status
 
