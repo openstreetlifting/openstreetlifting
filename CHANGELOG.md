@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.87.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.86.0...v0.87.0) (2026-12-01)
+
+
+### Features
+
+* **data:** add mmc 2026 attempts ([#1149](https://github.com/openstreetlifting/openstreetlifting/issues/1149)) ([80cbaa0](https://github.com/openstreetlifting/openstreetlifting/commit/80cbaa0232f1b37ef43465aeaadbaf80bab12476))
+
 ## [0.86.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.85.0...v0.86.0) (2026-12-01)
 
 
