@@ -2,6 +2,7 @@ event = "MPDS"
 sources = [
     "https://machbar-maxout.de/",
     "https://app.weighted-calisthenics.de/#events",
+    "https://docs.google.com/spreadsheets/d/1LMYjdWteOURxOQ_-gJjMcq2SGrxiiD-D (Ergebnisse-MMC26.xlsx)",
 ]
 
 [competition]
@@ -12,7 +13,7 @@ city = "Enger"
 venue = "MACHBAR Enger"
 region = "Nordrhein-Westfalen"
 country = "DE"
-status = "upcoming"
+status = "completed"
 
 [federation]
 name = "MACHBAR"

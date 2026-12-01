@@ -1,0 +1,49 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,66,Lucas,Ketsili,,DE,64.75,,327.5,competed,,,,,12.5,,,,57.5,,,,97.5,,,,160
+M,66,Jonas,Masur,,,64.95,,,disqualified,,,,,0,,,,27.5,,,,42.5,,,,95
+M,66,Mahmoud,Mjawaz,,,64.7,,331.25,competed,,,,,20,,,,62.5,,,,103.75,,,,145
+M,66,Bennet,Stolz,,DE,59.9,,220,competed,,,,,7.5,,,,40,,,,67.5,,,,105
+M,66,Steffen,Ulfig,,,64,,230,competed,,,,,5,,,,42.5,,,,52.5,,,,130
+M,73,Len,Bork,,,66.15,,190,competed,,,,,0,,,,40,,,,60,,,,90
+M,73,Timo,Grassl,,,70.6,,276.25,competed,,,,,11.25,,,,43.75,,,,81.25,,,,140
+M,73,Jan,Hübner,,DE,71.65,,323.75,competed,,,,,6.25,,,,52.5,,,,85,,,,180
+M,73,Tobias,Küster,,DE,72.2,,280,competed,,,,,15,,,,57.5,,,,67.5,,,,140
+M,73,Raul,Lupascu,,DE,70.9,,358.75,competed,,,,,17.5,,,,70,,,,116.25,,,,155
+M,73,Benedikt,Strittmatter,,,69.25,,200,competed,,,,,0,,,,37.5,,,,50,,,,112.5
+M,73,Maximilian,Wolter,,DE,72.5,,371.5,competed,,,,,20,,,,62.5,,,,100,,,,189
+M,80,Kaan,Akan,,DE,78.25,,408.75,competed,,,,,21.25,,,,65,,,,110,,,,212.5
+M,80,Richard,Arends,,NL,78.3,,295,competed,,,,,5,,,,60,,,,80,,,,150
+M,80,Colin,Florschütz,,DE,77.8,,380,competed,,,,,22.5,,,,63.75,,,,93.75,,,,200
+M,80,Jan Vincent,Kanschat,,DE,78.65,,287.5,competed,,,,,12.5,,,,60,,,,70,,,,145
+M,80,Damian,Lupascu,,DE,77.65,,350,competed,,,,,20,,,,70,,,,105,,,,155
+M,80,Matthias,Osing,,,78.85,,336.25,competed,,,,,20,,,,56.25,,,,105,,,,155
+M,80,Robin,Sefers,,DE,76.95,,407.5,competed,,,,,10,,,,60,,,,110,,,,227.5
+M,80,Maurice,Vandenhirtz,,DE,77.75,,275,competed,,,,,20,,,,60,,,,65,,,,130
+M,80,Mathias,in Wolde-Lübke,,DE,77.75,,380,competed,,,,,12.5,,,,72.5,,,,115,,,,180
+M,87,Gerrit,Büscher,,DE,83.25,,362.5,competed,,,,,12.5,,,,60,,,,100,,,,190
+M,87,Michael,Hagemeister,,DE,85.6,,402.75,competed,,,,,12.5,,,,62.5,,,,127.75,,,,200
+M,87,Zivan,Kovac,,DE,81.6,,395,competed,,,,,15,,,,65,,,,125,,,,190
+M,87,Robert,Oster,,DE,83.4,,375,competed,,,,,20,,,,77.5,,,,92.5,,,,185
+M,87,Alessandro,Petz,,DE,81,,392.5,competed,,,,,12.5,,,,80,,,,100,,,,200
+M,87,Giulio,Rappa Perez,,,82.75,,417.5,competed,,,,,25,,,,82.5,,,,120,,,,190
+M,87,Mark,Schneider,,DE,83.85,,250,competed,,,,,0,,,,42.5,,,,75,,,,132.5
+M,87,Artur,Sommer,,DE,84.15,,407.5,competed,,,,,15,,,,82.5,,,,115,,,,195
+M,94,Victor,Prasol,,,92,,260,competed,,,,,2.5,,,,25,,,,72.5,,,,160
+M,94,Jannik,Ribbers,,DE,89.2,,265,competed,,,,,30,,,,90,,,,120,,,,25
+M,94,Christian,Rose,,DE,88.4,,340,competed,,,,,5,,,,55,,,,92.5,,,,187.5
+M,94,Gerd,Schwabauer,,DE,91.9,,310,competed,,,,,5,,,,45,,,,90,,,,170
+M,94,Hadi,Yahya,,DE,88.1,,364,competed,,,,,34,,,,80,,,,100,,,,150
+M,94+,Lennert,Burghardt,,DE,98.85,,395,competed,,,,,27.5,,,,75,,,,100,,,,192.5
+M,94+,Stephan,Hafer,,DE,97,,387.5,competed,,,,,5,,,,58.75,,,,121.25,,,,202.5
+M,94+,Alexej,Kerbs,,DE,99.6,,537.5,competed,,,,,12.5,,,,82.5,,,,180,,,,262.5
+M,94+,Arvid,Schüler,,DE,94.45,,303.75,competed,,,,,15,,,,71.25,,,,87.5,,,,130
+F,57,Nicole,Fischer,,NL,55.75,,211.25,competed,,,,,10,,,,43.75,,,,52.5,,,,105
+F,57,Laura,Stern,,DE,56.1,,211.75,competed,,,,,10.5,,,,35,,,,43.75,,,,122.5
+F,63,Rike,Louise Brammer,,DE,61.4,,136.25,competed,,,,,0,,,,13.75,,,,32.5,,,,90
+F,63,Lea,Watzlawek,,DE,61.75,,186.25,competed,,,,,1.25,,,,15,,,,47.5,,,,122.5
+F,70,Ina,Becker,,DE,65.75,,241.75,competed,,,,,20,,,,36.25,,,,55,,,,130.5
+F,70,Martina,Cataldo,,DE,65.25,,230,competed,,,,,10,,,,40,,,,60,,,,120
+F,70,Annemarie,Fleischer,,,67.8,,182.5,competed,,,,,8.75,,,,30,,,,33.75,,,,110
+F,70,Elisabeth,Grupp,,,66.95,,,disqualified,,,,,0,,,,15,,,,31.25,,,,107.5
+F,70+,Jacqueline,Beschorner,,DE,74.15,,150,competed,,,,,0,,,,20,,,,30,,,,100
+F,70+,Ruth,Firsching,,,80.9,,250,competed,,,,,0,,,,35,,,,55,,,,160
