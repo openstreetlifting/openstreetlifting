@@ -10,6 +10,7 @@ start_date = "2025-05-31"
 city = "Rimini"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

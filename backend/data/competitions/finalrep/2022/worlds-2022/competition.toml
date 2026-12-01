@@ -11,6 +11,7 @@ venue = "Gold's Gym Performance Center"
 region = "Berlin"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

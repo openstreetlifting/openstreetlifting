@@ -11,6 +11,7 @@ city = "Bretteville-sur-Odon"
 region = "Normandie"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

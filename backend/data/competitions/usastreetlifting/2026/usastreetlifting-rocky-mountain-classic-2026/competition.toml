@@ -6,6 +6,7 @@ name = "Rocky Mountain Classic"
 start_date = "2026-10-03"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

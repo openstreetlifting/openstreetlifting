@@ -13,6 +13,7 @@ city = "Caracas"
 venue = "Plaza Las Américas"
 country = "VE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

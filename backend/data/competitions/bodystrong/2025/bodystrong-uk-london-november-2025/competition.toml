@@ -12,6 +12,7 @@ city = "London"
 region = "England"
 country = "GB"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Bodystrong"

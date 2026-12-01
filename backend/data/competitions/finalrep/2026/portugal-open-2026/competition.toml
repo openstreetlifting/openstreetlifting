@@ -10,6 +10,7 @@ series = "finalrep-portugal-open"
 start_date = "2026-05-31"
 country = "PT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

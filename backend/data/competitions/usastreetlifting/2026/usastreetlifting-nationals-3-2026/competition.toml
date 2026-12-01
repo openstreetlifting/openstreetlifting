@@ -9,6 +9,7 @@ end_date = "2026-05-17"
 region = "Colorado"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

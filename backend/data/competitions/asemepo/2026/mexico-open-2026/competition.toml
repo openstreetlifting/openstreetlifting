@@ -9,6 +9,7 @@ name = "Mexico Open"
 start_date = "2026-05-30"
 country = "MX"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "ASEMEPO"

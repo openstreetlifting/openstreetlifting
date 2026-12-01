@@ -16,6 +16,7 @@ venue = "Gorilla Box"
 region = "Comunitat Valenciana"
 country = "ES"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Asociación Española de Streetlifting"

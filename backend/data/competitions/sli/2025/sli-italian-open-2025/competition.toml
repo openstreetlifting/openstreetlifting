@@ -15,6 +15,7 @@ city = "Monza"
 region = "Lombardia"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

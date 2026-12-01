@@ -7,6 +7,7 @@ series = "fnsl-interregionale-sud-ouest"
 start_date = "2026-04-26"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

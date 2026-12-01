@@ -9,6 +9,7 @@ city = "Lyon"
 region = "Auvergne-Rhône-Alpes"
 country = "FR"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

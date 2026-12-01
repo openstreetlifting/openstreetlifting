@@ -12,6 +12,7 @@ city = "Hamburg"
 region = "Hamburg"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

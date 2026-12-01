@@ -11,6 +11,7 @@ start_date = "2023-11-15"
 end_date = "2023-11-17"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "ISF"

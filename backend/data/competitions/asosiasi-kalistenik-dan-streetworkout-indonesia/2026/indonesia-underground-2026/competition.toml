@@ -6,6 +6,7 @@ name = "Indonesia Underground"
 start_date = "2026-01-24"
 country = "ID"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Asosiasi Kalistenik dan Streetworkout Indonesia"

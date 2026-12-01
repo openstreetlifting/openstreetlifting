@@ -8,6 +8,7 @@ city = "Auderghem"
 venue = "Club Akuma 2.0"
 country = "BE"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "Belgian Streetlifting Championship"

@@ -8,6 +8,7 @@ start_date = "2026-04-04"
 end_date = "2026-04-05"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

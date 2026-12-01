@@ -14,6 +14,7 @@ venue = "MACHBAR Spenge"
 region = "Nordrhein-Westfalen"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "MACHBAR"

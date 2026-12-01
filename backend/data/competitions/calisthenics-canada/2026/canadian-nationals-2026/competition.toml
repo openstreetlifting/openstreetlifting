@@ -12,6 +12,7 @@ city = "Mississauga"
 region = "Ontario"
 country = "CA"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Calisthenics Canada"

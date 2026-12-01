@@ -13,6 +13,7 @@ city = "Wetzlar"
 region = "Hessen"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "DCSV"

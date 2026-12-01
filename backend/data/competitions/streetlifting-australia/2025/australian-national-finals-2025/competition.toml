@@ -13,6 +13,7 @@ city = "Sydney"
 region = "New South Wales"
 country = "AU"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Streetlifting Australia"

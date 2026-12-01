@@ -12,6 +12,7 @@ city = "Cartago"
 region = "Cartago"
 country = "CR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "King of the Jungle"

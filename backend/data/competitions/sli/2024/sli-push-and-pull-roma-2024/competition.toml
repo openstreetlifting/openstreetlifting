@@ -12,6 +12,7 @@ end_date = "2024-02-18"
 city = "Roma"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

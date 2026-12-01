@@ -12,6 +12,7 @@ end_date = "2025-06-08"
 city = "Kranj"
 country = "SI"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Street Workout Slovenija"

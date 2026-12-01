@@ -12,6 +12,7 @@ city = "Eksjö"
 venue = "Forma Framtid Gym"
 country = "SE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Streetlifting Nordic"

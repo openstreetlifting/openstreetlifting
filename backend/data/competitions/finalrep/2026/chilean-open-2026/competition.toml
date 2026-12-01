@@ -12,6 +12,7 @@ city = "Valparaíso"
 region = "Valparaíso"
 country = "CL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

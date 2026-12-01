@@ -6,6 +6,7 @@ name = "Buckeye Classic"
 start_date = "2026-09-19"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

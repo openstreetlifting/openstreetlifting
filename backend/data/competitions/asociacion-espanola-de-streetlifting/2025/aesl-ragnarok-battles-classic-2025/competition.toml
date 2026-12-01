@@ -10,6 +10,7 @@ series = "aesl-ragnarok-battles-classic"
 start_date = "2025-03-22"
 country = "ES"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Asociación Española de Streetlifting"

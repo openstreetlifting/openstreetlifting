@@ -13,6 +13,7 @@ city = "Prague"
 venue = "VTGYM"
 country = "CZ"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Raw Workout"

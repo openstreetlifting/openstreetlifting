@@ -12,6 +12,7 @@ city = "Ostrava"
 venue = "Performance Power Center"
 country = "CZ"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Raw Workout"

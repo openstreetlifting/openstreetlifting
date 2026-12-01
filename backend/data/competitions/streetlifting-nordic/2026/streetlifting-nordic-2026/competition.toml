@@ -15,6 +15,7 @@ city = "Nacka"
 region = "Stockholm County"
 country = "SE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Streetlifting Nordic"

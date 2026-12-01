@@ -6,6 +6,7 @@ name = "Singapore Streetlifting Nationals"
 start_date = "2025-01-24"
 country = "SG"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Singapore Streetlifting Federation"

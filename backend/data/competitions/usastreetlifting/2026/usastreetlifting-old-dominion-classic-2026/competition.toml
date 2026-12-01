@@ -10,6 +10,7 @@ start_date = "2026-04-25"
 region = "Virginia"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

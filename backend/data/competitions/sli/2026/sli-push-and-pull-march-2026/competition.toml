@@ -16,6 +16,7 @@ city = "Monza"
 venue = "Ironfit"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

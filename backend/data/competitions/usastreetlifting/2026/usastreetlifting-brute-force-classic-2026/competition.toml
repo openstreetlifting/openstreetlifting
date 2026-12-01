@@ -7,6 +7,7 @@ start_date = "2026-07-18"
 region = "Texas"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

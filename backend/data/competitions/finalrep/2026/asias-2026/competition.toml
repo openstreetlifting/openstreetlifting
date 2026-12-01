@@ -12,6 +12,7 @@ start_date = "2026-11-07"
 city = "Singapore"
 country = "SG"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

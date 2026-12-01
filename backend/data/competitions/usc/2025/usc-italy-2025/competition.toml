@@ -14,6 +14,7 @@ venue = "The Strongbox"
 region = "Campania"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USC"

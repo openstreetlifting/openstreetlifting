@@ -13,6 +13,7 @@ venue = "CrossFit Meath"
 region = "Meath"
 country = "IE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Bodystrong"

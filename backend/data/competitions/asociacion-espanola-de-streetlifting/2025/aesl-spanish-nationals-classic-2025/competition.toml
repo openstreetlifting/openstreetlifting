@@ -10,6 +10,7 @@ series = "aesl-spanish-nationals-classic"
 start_date = "2025-06-21"
 country = "ES"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Asociación Española de Streetlifting"

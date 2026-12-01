@@ -8,6 +8,7 @@ city = "Austin"
 region = "Texas"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

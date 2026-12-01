@@ -9,6 +9,7 @@ name = "Finale Nazionale Push & Pull"
 start_date = "2025-11-30"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

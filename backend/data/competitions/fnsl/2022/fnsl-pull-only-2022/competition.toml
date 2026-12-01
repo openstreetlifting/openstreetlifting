@@ -13,6 +13,7 @@ venue = "On Air La Courneuve"
 region = "Île-de-France"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

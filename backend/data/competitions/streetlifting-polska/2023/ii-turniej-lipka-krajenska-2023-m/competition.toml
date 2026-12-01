@@ -8,6 +8,7 @@ start_date = "2023-07-15"
 city = "Lipka Krajeńska"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

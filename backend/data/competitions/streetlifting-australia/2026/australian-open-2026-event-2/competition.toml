@@ -15,6 +15,7 @@ city = "Melbourne"
 region = "Victoria"
 country = "AU"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Streetlifting Australia"

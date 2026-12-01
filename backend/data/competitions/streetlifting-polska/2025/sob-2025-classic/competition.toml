@@ -10,6 +10,7 @@ start_date = "2025-07-06"
 city = "Cekcyn"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

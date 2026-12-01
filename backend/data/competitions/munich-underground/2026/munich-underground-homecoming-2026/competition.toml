@@ -9,6 +9,7 @@ city = "Munich"
 region = "Bayern"
 country = "DE"
 status = "completed"
+rank_by = "ris"
 
 [federation]
 name = "Munich Underground"
