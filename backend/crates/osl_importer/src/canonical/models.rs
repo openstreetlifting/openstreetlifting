@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 
 use chrono::NaiveDate;
 use osl_domain::{
-    Age, AthleteStatus, CompetitionStatus, CountryCode, Edition, Gender, Movement, WeightClassSlug,
-    category_label, display_name,
+    Age, AthleteStatus, CompetitionStatus, CountryCode, Edition, Gender, Movement, Place,
+    WeightClassSlug, category_label, display_name,
 };
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
@@ -22,7 +22,7 @@ impl CanonicalFormat {
     pub fn uses_reported_ris(&self) -> bool {
         !self.movements.is_empty()
             && self.movements != Movement::ALL
-            && self.competition.rank_by == Some(osl_domain::RankBy::Ris)
+            && self.competition.rank_by == osl_domain::RankBy::Ris
             && self
                 .categories
                 .iter()
@@ -39,33 +39,9 @@ impl CanonicalFormat {
     }
 
     #[must_use]
-    pub fn rank_by_for(&self, category: &CategoryData) -> Option<osl_domain::RankBy> {
-        self.division_rank_by(category).or(self.competition.rank_by)
-    }
-
-    #[must_use]
-    pub fn placing_rule(&self, category: &CategoryData) -> osl_domain::RankBy {
-        self.rank_by_for(category).unwrap_or_else(|| {
-            if category.bounds() == (None, None) {
-                osl_domain::RankBy::Ris
-            } else {
-                osl_domain::RankBy::Total
-            }
-        })
-    }
-
-    #[must_use]
-    pub fn can_be_placed(&self, category: &CategoryData, athlete: &AthleteData) -> bool {
-        athlete.status == AthleteStatus::Competed
-            && match self.placing_rule(category) {
-                osl_domain::RankBy::Total => athlete.total.is_some(),
-                osl_domain::RankBy::Ris => {
-                    athlete.reported_ris.is_some()
-                        || (self.movements == Movement::ALL
-                            && athlete.total.is_some()
-                            && athlete.bodyweight.is_some())
-                }
-            }
+    pub fn rank_by_for(&self, category: &CategoryData) -> osl_domain::RankBy {
+        self.division_rank_by(category)
+            .unwrap_or(self.competition.rank_by)
     }
 }
 
@@ -82,8 +58,16 @@ pub struct CompetitionData {
     pub region: Option<String>,
     pub country: CountryCode,
     pub status: Option<CompetitionStatus>,
-    pub rank_by: Option<osl_domain::RankBy>,
+    pub rank_by: osl_domain::RankBy,
+    pub place_exceptions: Vec<PlaceException>,
     pub divisions: BTreeMap<String, osl_domain::RankBy>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PlaceException {
+    pub athlete: String,
+    pub reason: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -138,7 +122,7 @@ pub struct AthleteData {
     pub reported_ris: Option<Decimal>,
     pub reported_ris_edition: Option<Edition>,
     pub total: Option<Decimal>,
-    pub place: Option<i16>,
+    pub place: Option<Place>,
     pub status: AthleteStatus,
     pub status_reason: Option<String>,
     pub lifts: Vec<LiftData>,

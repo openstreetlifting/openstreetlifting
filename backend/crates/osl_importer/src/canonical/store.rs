@@ -3,8 +3,8 @@ use std::path::{Path, PathBuf};
 use std::str::FromStr;
 
 use osl_domain::{
-    Age, AthleteStatus, CountryCode, Edition, Gender, Movement, WeightClass, WeightClassSlug,
-    event, slugify,
+    Age, AthleteStatus, CountryCode, Edition, Gender, Movement, Place, WeightClass,
+    WeightClassSlug, event, slugify,
 };
 use rust_decimal::Decimal;
 
@@ -315,17 +315,7 @@ fn read_entry(
         total: entries::parse_decimal(columns.get(record, entries::TOTAL))
             .map_err(|e| format!("{}: {e}", entries::TOTAL))?,
         place: optional(columns, record, entries::PLACE)
-            .map(|raw| {
-                raw.parse::<i16>()
-                    .ok()
-                    .filter(|place| *place > 0)
-                    .ok_or_else(|| {
-                        format!(
-                            "{} '{raw}' is not a place, expected 1, 2, 3...",
-                            entries::PLACE
-                        )
-                    })
-            })
+            .map(|raw| Place::parse(&raw))
             .transpose()?,
         status,
         status_reason: optional(columns, record, entries::STATUS_REASON),
@@ -427,11 +417,6 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
             .iter()
             .flat_map(|c| &c.athletes)
             .any(|athlete| athlete.age.is_some()),
-        places: canonical
-            .categories
-            .iter()
-            .flat_map(|c| &c.athletes)
-            .any(|athlete| athlete.place.is_some()),
     };
 
     writer
@@ -470,11 +455,7 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
                 entries::render_decimal(athlete.bodyweight),
                 entries::render_decimal(athlete.reported_ris),
                 entries::render_decimal(athlete.total),
-            ]);
-            if layout.places {
-                row.push(athlete.place.map_or_default(|place| place.to_string()));
-            }
-            row.extend([
+                athlete.place.map_or_default(|place| place.to_string()),
                 athlete.status.as_str().to_string(),
                 athlete.status_reason.clone().unwrap_or_default(),
             ]);
@@ -680,14 +661,11 @@ mod tests {
 
     #[test]
     fn reads_places() {
-        let layout = entries::Layout {
-            places: true,
-            ..entries::Layout::default()
-        };
+        let layout = entries::Layout::default();
         let mut cells = NAMED.to_vec();
         cells.push((entries::PLACE, "2"));
         let (_, _, _, athlete) = entry(layout, &cells).unwrap();
-        assert_eq!(athlete.place, Some(2));
+        assert_eq!(athlete.place.map(Place::get), Some(2));
 
         for invalid in ["0", "-1", "first", "1.5"] {
             let mut cells = NAMED.to_vec();

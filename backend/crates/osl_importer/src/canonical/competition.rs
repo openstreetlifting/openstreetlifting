@@ -4,7 +4,7 @@ use chrono::NaiveDate;
 use osl_domain::{CompetitionStatus, CountryCode, RankBy};
 use serde::{Deserialize, Serialize};
 
-use super::models::{CompetitionData, FederationData};
+use super::models::{CompetitionData, FederationData, PlaceException};
 
 pub const FILE_NAME: &str = "competition.toml";
 
@@ -45,8 +45,10 @@ pub struct CompetitionSection {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<CompetitionStatus>,
 
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rank_by: Option<RankBy>,
+    pub rank_by: RankBy,
+
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub place_exceptions: Vec<PlaceException>,
 
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub divisions: BTreeMap<String, DivisionSection>,
@@ -74,6 +76,7 @@ impl CompetitionSection {
             country: self.country,
             status: self.status,
             rank_by: self.rank_by,
+            place_exceptions: self.place_exceptions,
             divisions: self
                 .divisions
                 .into_iter()
@@ -96,6 +99,7 @@ impl CompetitionSection {
             country: competition.country,
             status: competition.status,
             rank_by: competition.rank_by,
+            place_exceptions: competition.place_exceptions.clone(),
             divisions: competition
                 .divisions
                 .iter()
@@ -118,6 +122,7 @@ start_date = "2026-05-15"
 end_date = "2026-05-17"
 city = "Sevran"
 country = "FR"
+rank_by = "total"
 status = "completed"
 
 [federation]
@@ -160,6 +165,28 @@ country = "FR"
             reparsed.divisions.get("FNSL Elite").map(|d| d.rank_by),
             Some(RankBy::Ris)
         );
+    }
+
+    #[test]
+    fn requires_rank_by() {
+        let text = COMPETITION.replace("rank_by = \"total\"\n", "");
+        let error = toml::from_str::<CompetitionFile>(&text)
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("rank_by"), "{error}");
+    }
+
+    #[test]
+    fn preserves_place_exceptions_when_formatting_metadata() {
+        let text = format!(
+            "{COMPETITION}\n[[competition.place_exceptions]]\nathlete = \"Ann Lifter\"\nreason = \"Squat penalty confirmed by the organiser\"\n"
+        );
+        let file: CompetitionFile = toml::from_str(&text).unwrap();
+        let data = file.competition.into_data("elite".into(), file.federation);
+        assert_eq!(data.place_exceptions[0].athlete, "Ann Lifter");
+        let output = toml::to_string(&CompetitionSection::from_data(&data)).unwrap();
+        let reparsed: CompetitionSection = toml::from_str(&output).unwrap();
+        assert_eq!(reparsed.place_exceptions, data.place_exceptions);
     }
 
     #[test]

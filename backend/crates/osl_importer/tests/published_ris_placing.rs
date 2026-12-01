@@ -1,5 +1,5 @@
 use osl_db::repository::competition::CompetitionRepository;
-use osl_domain::RankBy;
+use osl_domain::{Place, RankBy};
 use osl_importer::canonical::transformer::CanonicalTransformer;
 use sqlx::PgPool;
 
@@ -21,11 +21,11 @@ fn lifter(
 #[sqlx::test(migrations = "../osl_db/migrations")]
 async fn places_by_the_announced_place_over_any_score(pool: PgPool) {
     let mut heavy = lifter("Heavy", "100", "320", Some("900"));
-    heavy.place = Some(2);
+    heavy.place = Place::new(2);
     let mut light = lifter("Light", "60", "300", Some("800"));
-    light.place = Some(1);
+    light.place = Place::new(1);
     let mut canonical = common::competition("announced", vec![common::men_80(vec![heavy, light])]);
-    canonical.competition.rank_by = Some(RankBy::Ris);
+    canonical.competition.rank_by = RankBy::Ris;
     CanonicalTransformer::new(&pool)
         .import_to_database(canonical)
         .await

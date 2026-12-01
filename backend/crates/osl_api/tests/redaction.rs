@@ -38,7 +38,7 @@ fn entry(first: &str, last: &str, native: Option<&str>) -> AthleteData {
         reported_ris_edition: None,
         total: None,
         status: AthleteStatus::Competed,
-        place: Some(1),
+        place: osl_domain::Place::new(1),
         status_reason: None,
         lifts: Movement::ALL
             .into_iter()
@@ -75,7 +75,8 @@ fn meet(slug: &str, athletes: Vec<AthleteData>) -> CanonicalFormat {
             region: None,
             country: CountryCode::parse("FR").unwrap(),
             status: Some(CompetitionStatus::Completed),
-            rank_by: None,
+            rank_by: osl_domain::RankBy::Total,
+            place_exceptions: Vec::new(),
             divisions: std::collections::BTreeMap::new(),
         },
         movements: Movement::ALL.to_vec(),

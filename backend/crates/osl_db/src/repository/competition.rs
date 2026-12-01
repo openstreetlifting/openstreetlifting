@@ -294,9 +294,7 @@ impl<'a> CompetitionRepository<'a> {
             r#"SELECT DISTINCT cp.weight_class_id, cp.division_id, d.name AS "division?",
                     COALESCE(cp.category_gender, wc.gender, a.gender) as "gender!: Gender",
                     wc.min_kg AS weight_class_min, wc.max_kg AS weight_class_max,
-                    COALESCE(cp.rank_by, c.rank_by,
-                             CASE WHEN cp.weight_class_id IS NULL THEN 'ris' ELSE 'total' END)
-                        AS "rank_by!: osl_domain::RankBy"
+                    COALESCE(cp.rank_by, c.rank_by) AS "rank_by!: osl_domain::RankBy"
              FROM competition_participants cp
              INNER JOIN competitions c ON c.competition_id = cp.competition_id
              INNER JOIN athletes a ON a.athlete_id = cp.athlete_id
@@ -323,7 +321,7 @@ impl<'a> CompetitionRepository<'a> {
                     COALESCE(cp.category_gender, wc.gender, a.gender) as "category_gender!: Gender",
                     cp.bodyweight, cp.age, cp.total,
                     total_mark.mark as "total_record?: RecordMark",
-                    cp.status as "status: AthleteStatus", cp.status_reason, placed.rank as "rank?",
+                    cp.status as "status: AthleteStatus", cp.status_reason, cp.place::int as "rank?",
                     cp.ris_score, cp.ris_source as "ris_source: RisSource",
                     a.athlete_id, a.first_name, a.last_name, a.native_name,
                     a.gender as "gender: Gender", a.created_at, a.country, a.profile_picture_url,
@@ -332,12 +330,10 @@ impl<'a> CompetitionRepository<'a> {
              FROM competition_participants cp
              INNER JOIN athletes a ON a.athlete_id = cp.athlete_id
              LEFT JOIN weight_classes wc ON wc.weight_class_id = cp.weight_class_id
-             LEFT JOIN participant_standings placed ON placed.participant_id = cp.participant_id
-                                                   AND placed.competition_id = cp.competition_id
              LEFT JOIN record_marks total_mark ON total_mark.participant_id = cp.participant_id
                                               AND total_mark.movement_name = 'Total'
              WHERE cp.competition_id = $1
-             ORDER BY placed.rank NULLS LAST, cp.participant_id"#,
+             ORDER BY cp.place NULLS LAST, cp.participant_id"#,
             competition_id
         )
         .fetch_all(self.pool)

@@ -24,7 +24,7 @@ pub const STATUS_REASON: &str = "StatusReason";
 pub const NATIVE_NAME: &str = "NativeName";
 pub const AGE: &str = "Age";
 
-pub const OPTIONAL_COLUMNS: [&str; 11] = [
+pub const OPTIONAL_COLUMNS: [&str; 10] = [
     CATEGORY_SEX,
     FIRST_NAME,
     DISAMBIGUATION,
@@ -35,10 +35,9 @@ pub const OPTIONAL_COLUMNS: [&str; 11] = [
     BODYWEIGHT_SOURCE,
     REPORTED_RIS_EDITION,
     AGE,
-    PLACE,
 ];
 
-pub const IDENTITY_COLUMNS: [&str; 10] = [
+pub const IDENTITY_COLUMNS: [&str; 11] = [
     SEX,
     FIRST_NAME,
     LAST_NAME,
@@ -47,6 +46,7 @@ pub const IDENTITY_COLUMNS: [&str; 10] = [
     BODYWEIGHT,
     REPORTED_RIS,
     TOTAL,
+    PLACE,
     STATUS,
     STATUS_REASON,
 ];
@@ -73,7 +73,6 @@ pub struct Layout {
     pub bodyweight_sources: bool,
     pub reported_ris_editions: bool,
     pub ages: bool,
-    pub places: bool,
 }
 
 #[must_use]
@@ -91,9 +90,6 @@ pub fn headers(layout: Layout) -> Vec<String> {
         }
         if column == SEX && layout.classed {
             headers.push(WEIGHT_CLASS.to_string());
-        }
-        if column == TOTAL && layout.places {
-            headers.push(PLACE.to_string());
         }
     }
 
@@ -220,7 +216,6 @@ impl Columns {
             bodyweight_sources: true,
             reported_ris_editions: true,
             ages: true,
-            places: true,
         });
 
         let missing: Vec<&String> = expected
@@ -325,7 +320,7 @@ mod tests {
     #[test]
     fn includes_headers_for_all_movements() {
         let headers = headers(Layout::default());
-        assert_eq!(headers.len(), 10 + 4 * 4);
+        assert_eq!(headers.len(), 11 + 4 * 4);
         assert!(headers.contains(&"MuscleUp1Kg".to_string()));
         assert!(headers.contains(&"BestSquatKg".to_string()));
     }
@@ -337,7 +332,7 @@ mod tests {
             native_names: false,
             ..Layout::default()
         });
-        assert_eq!(headers.len(), 11 + 4 * 4);
+        assert_eq!(headers.len(), 12 + 4 * 4);
         assert_eq!(headers[0], DIVISION);
     }
 
@@ -347,17 +342,14 @@ mod tests {
             classed: true,
             ..Layout::default()
         });
-        assert_eq!(headers.len(), 11 + 4 * 4);
+        assert_eq!(headers.len(), 12 + 4 * 4);
         assert_eq!(headers[0], SEX);
         assert_eq!(headers[1], WEIGHT_CLASS);
     }
 
     #[test]
     fn places_place_after_total() {
-        let headers = headers(Layout {
-            places: true,
-            ..Layout::default()
-        });
+        let headers = headers(Layout::default());
         let total = headers.iter().position(|h| h == TOTAL).unwrap();
         assert_eq!(headers[total + 1], PLACE);
     }

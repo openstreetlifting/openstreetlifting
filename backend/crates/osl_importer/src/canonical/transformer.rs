@@ -287,7 +287,7 @@ impl<'a> CanonicalTransformer<'a> {
             competition.city,
             competition.region,
             competition.country.as_str(),
-            competition.rank_by.map(osl_domain::RankBy::as_str),
+            competition.rank_by.as_str(),
             competition.venue,
             event_code,
             competition.series
@@ -501,7 +501,7 @@ impl<'a> CanonicalTransformer<'a> {
             (contest.gender == osl_domain::Gender::Mx).then_some("MX"),
             athlete.age.map(|age| i16::from(age.get())),
             contest.rank_by.map(osl_domain::RankBy::as_str),
-            athlete.place
+            athlete.place.map(|place| i16::from(place.get()))
         )
         .fetch_one(&mut **tx)
         .await?;

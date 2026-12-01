@@ -34,10 +34,11 @@ fn split() -> CanonicalFormat {
 }
 
 #[test]
-fn accepts_mixed_contests_ranked_by_division_or_default() {
+fn accepts_mixed_contests_ranked_by_division_or_competition() {
     common::validate(&split()).unwrap();
     let mut canonical = split();
     canonical.competition.divisions.remove("Elite");
+    canonical.competition.rank_by = RankBy::Ris;
     common::validate(&canonical).unwrap();
 }
 
@@ -60,6 +61,7 @@ fn rejects_unused_division_rank_by() {
 async fn ranks_each_division_by_its_own_rule(pool: PgPool) {
     let mut canonical = split();
     canonical.competition.divisions.remove("Elite");
+    canonical.competition.rank_by = RankBy::Ris;
     common::import(&pool, canonical).await;
     let detail = CompetitionRepository::new(&pool)
         .find_by_slug_detailed("split")

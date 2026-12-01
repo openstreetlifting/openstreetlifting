@@ -2,7 +2,7 @@
 
 use chrono::NaiveDate;
 use osl_domain::{
-    AthleteStatus, CompetitionStatus, CountryCode, Edition, Gender, Movement, RankBy,
+    AthleteStatus, CompetitionStatus, CountryCode, Edition, Gender, Movement, Place, RankBy,
     WeightClassSlug, ris,
 };
 use osl_importer::canonical::models::{
@@ -37,7 +37,8 @@ pub fn competition(slug: &str, categories: Vec<CategoryData>) -> CanonicalFormat
             region: None,
             country: CountryCode::parse("FR").unwrap(),
             status: Some(CompetitionStatus::Completed),
-            rank_by: None,
+            rank_by: RankBy::Total,
+            place_exceptions: Vec::new(),
             divisions: std::collections::BTreeMap::new(),
         },
         movements: Movement::ALL.to_vec(),
@@ -235,7 +236,7 @@ pub fn place(canonical: &mut CanonicalFormat) {
         {
             continue;
         }
-        let rule = canonical.placing_rule(category);
+        let rule = canonical.rank_by_for(category);
         let mut ranked: Vec<(usize, Decimal, Decimal, Option<Decimal>)> = category
             .athletes
             .iter()
@@ -281,7 +282,7 @@ pub fn place(canonical: &mut CanonicalFormat) {
             let place = if shared {
                 places[rank - 1]
             } else {
-                i16::try_from(rank + 1).unwrap()
+                Place::new(u8::try_from(rank + 1).unwrap()).unwrap()
             };
             places.push(place);
         }

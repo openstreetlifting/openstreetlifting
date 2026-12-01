@@ -1,4 +1,5 @@
 use super::models::CanonicalFormat;
+use super::place;
 use crate::{ImporterError, Result};
 use osl_domain::{
     AthleteStatus, CompetitionStatus, NormalizedAthleteName, check_name, check_native_name, slugify,
@@ -237,7 +238,7 @@ impl CanonicalValidator {
         if canonical
             .categories
             .iter()
-            .any(|category| canonical.rank_by_for(category) == Some(osl_domain::RankBy::Ris))
+            .any(|category| canonical.rank_by_for(category) == osl_domain::RankBy::Ris)
             && canonical.movements != osl_domain::Movement::ALL
             && !uses_reported_ris
         {
@@ -410,96 +411,13 @@ impl CanonicalValidator {
     }
 
     fn check_places(canonical: &CanonicalFormat, report: &mut ValidationReport) {
-        let live = canonical.competition.status == Some(CompetitionStatus::Live);
-        let completed = matches!(
-            canonical.competition.status,
-            None | Some(CompetitionStatus::Completed)
-        );
-
-        for category in &canonical.categories {
-            let label = category.label();
-            let mut placed = Vec::new();
-            let mut unplaced = 0;
-
-            for athlete in &category.athletes {
-                match (athlete.place, athlete.status) {
-                    (Some(_), AthleteStatus::Competed) if live => {
-                        report.errors.push(format!(
-                            "Athlete '{}' has a Place while the competition is live. \
-                             Fill places when the status moves to completed",
-                            athlete.display_name()
-                        ));
-                    }
-                    (Some(place), AthleteStatus::Competed) => placed.push((place, athlete)),
-                    (Some(_), status) => report.errors.push(format!(
-                        "Athlete '{}' is {} and cannot have a Place",
-                        athlete.display_name(),
-                        status.as_str()
-                    )),
-                    (None, _) if canonical.can_be_placed(category, athlete) => unplaced += 1,
-                    (None, _) => {}
-                }
-            }
-
-            if unplaced > 0 && completed {
-                report.errors.push(format!(
-                    "Category '{label}': {unplaced} athlete(s) with a result have no Place. \
-                     A completed competition places everyone with a result"
-                ));
-            }
-            if placed.is_empty() {
-                continue;
-            }
-
-            placed.sort_by_key(|(place, _)| *place);
-            for (index, (place, _)) in placed.iter().enumerate() {
-                let previous = index.checked_sub(1).map(|i| placed[i].0);
-                if usize::try_from(*place).ok() != Some(index + 1) && previous != Some(*place) {
-                    report.errors.push(format!(
-                        "Category '{label}': places must run 1, 2, 3 and skip after a tie \
-                         (1, 2, 2, 4), but place {place} comes after {}",
-                        previous.map_or_else(|| "nothing".into(), |p| p.to_string())
-                    ));
-                    break;
-                }
-            }
-
-            let rule = canonical.placing_rule(category);
-            for pair in placed.windows(2) {
-                let [(above_place, above), (below_place, below)] = pair else {
-                    continue;
-                };
-                let (above_value, below_value, metric) = match rule {
-                    osl_domain::RankBy::Total => (above.total, below.total, "TotalKg"),
-                    osl_domain::RankBy::Ris => {
-                        (above.reported_ris, below.reported_ris, "ReportedRis")
-                    }
-                };
-                let (Some(above_value), Some(below_value)) = (above_value, below_value) else {
-                    continue;
-                };
-                let broken = if above_place == below_place {
-                    above_value != below_value
-                } else {
-                    above_value < below_value
-                };
-                if !broken {
-                    continue;
-                }
-                let problem = format!(
-                    "Category '{label}': Place contradicts {metric}. '{}' is placed {above_place} \
-                     with {above_value}, '{}' is placed {below_place} with {below_value}",
-                    above.display_name(),
-                    below.display_name()
-                );
-                match rule {
-                    osl_domain::RankBy::Total => report.errors.push(problem),
-                    osl_domain::RankBy::Ris => report.warnings.push(format!(
-                        "{problem}. Keep it if the organiser announced it, and tell them"
-                    )),
-                }
-            }
-        }
+        let errors = canonical
+            .categories
+            .iter()
+            .map(|category| place::check_contest(canonical, category))
+            .chain([place::check_exceptions(canonical)])
+            .filter_map(std::result::Result::err);
+        report.errors.extend(errors.map(|error| error.to_string()));
     }
 
     /// Two entries that fold to one identity are either the same person, which
@@ -575,9 +493,10 @@ mod tests {
     use super::*;
     use crate::canonical::models::{
         AthleteData, AttemptData, CategoryData, CompetitionData, FederationData, LiftData,
+        PlaceException,
     };
     use chrono::NaiveDate;
-    use osl_domain::{AthleteStatus, CountryCode, Gender, Movement, WeightClassSlug};
+    use osl_domain::{AthleteStatus, CountryCode, Gender, Movement, Place, WeightClassSlug};
     use rust_decimal::Decimal;
 
     fn announced() -> CanonicalFormat {
@@ -599,7 +518,8 @@ mod tests {
                 region: None,
                 country: CountryCode::parse("FR").unwrap(),
                 status: Some(CompetitionStatus::Upcoming),
-                rank_by: None,
+                rank_by: osl_domain::RankBy::Total,
+                place_exceptions: Vec::new(),
                 divisions: std::collections::BTreeMap::new(),
             },
             movements: Vec::new(),
@@ -636,6 +556,10 @@ mod tests {
         }
     }
 
+    fn place(n: u8) -> Place {
+        Place::new(n).unwrap()
+    }
+
     fn completed() -> CanonicalFormat {
         let mut canonical = announced();
         canonical.competition.status = Some(CompetitionStatus::Completed);
@@ -647,7 +571,7 @@ mod tests {
             weight_class_min: None,
             weight_class_max: None,
             athletes: vec![AthleteData {
-                place: Some(1),
+                place: Some(place(1)),
                 ..athlete("Alice", "Alpha")
             }],
         }];
@@ -859,15 +783,15 @@ mod tests {
         assert!(CanonicalValidator::validate(&canonical).is_ok());
     }
 
-    fn placed(entries: &[(&str, i64, Option<i16>)]) -> CanonicalFormat {
+    fn placed(entries: &[(&str, i64, Option<u8>)]) -> CanonicalFormat {
         let mut canonical = completed();
         canonical.categories[0].athletes = entries
             .iter()
-            .map(|(name, total, place)| {
+            .map(|(name, total, rank)| {
                 let mut entry = athlete(name, "Lifter");
                 entry.total = Some(Decimal::from(*total));
                 entry.lifts[0].attempts.as_mut().unwrap()[0].weight = Decimal::from(*total);
-                entry.place = *place;
+                entry.place = rank.map(place);
                 entry
             })
             .collect();
@@ -878,6 +802,13 @@ mod tests {
         CanonicalValidator::validate(canonical)
             .unwrap_err()
             .to_string()
+    }
+
+    fn exception(athlete: &str, reason: &str) -> PlaceException {
+        PlaceException {
+            athlete: athlete.into(),
+            reason: reason.into(),
+        }
     }
 
     #[test]
@@ -898,43 +829,77 @@ mod tests {
     }
 
     #[test]
+    fn accepts_equal_totals_split_by_a_tiebreak() {
+        let canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 120, Some(2))]);
+        assert!(CanonicalValidator::validate(&canonical).is_ok());
+    }
+
+    #[test]
     fn rejects_places_with_gaps() {
         let canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(3))]);
-        assert!(errors(&canonical).contains("places must run 1, 2, 3"));
+        assert!(errors(&canonical).contains("places must start at 1"));
     }
 
     #[test]
     fn rejects_dense_ties() {
         let canonical = placed(&[
             ("Ann", 120, Some(1)),
-            ("Bea", 110, Some(1)),
+            ("Bea", 120, Some(1)),
             ("Cid", 100, Some(2)),
         ]);
-        assert!(errors(&canonical).contains("places must run 1, 2, 3"));
+        assert!(errors(&canonical).contains("places must start at 1"));
     }
 
     #[test]
     fn rejects_places_against_totals() {
         let canonical = placed(&[("Ann", 110, Some(1)), ("Bea", 120, Some(2))]);
-        assert!(errors(&canonical).contains("Place contradicts TotalKg"));
+        assert!(errors(&canonical).contains("Contact the organiser"));
     }
 
     #[test]
     fn rejects_ties_between_different_totals() {
         let canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(1))]);
-        assert!(errors(&canonical).contains("Place contradicts TotalKg"));
+        assert!(errors(&canonical).contains("Contact the organiser"));
     }
 
     #[test]
-    fn rejects_partly_placed_contests() {
-        let canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, None)]);
-        assert!(errors(&canonical).contains("have no Place"));
+    fn rejects_places_against_published_ris() {
+        let mut canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(2))]);
+        canonical.competition.rank_by = osl_domain::RankBy::Ris;
+        canonical.movements = Movement::ALL.to_vec();
+        canonical.categories[0].athletes[0].reported_ris = Some(Decimal::from(70));
+        canonical.categories[0].athletes[1].reported_ris = Some(Decimal::from(98));
+        assert!(errors(&canonical).contains("with ReportedRis 70"));
+    }
+
+    #[test]
+    fn accepts_a_listed_exception() {
+        let mut canonical = placed(&[("Ann", 110, Some(1)), ("Bea", 120, Some(2))]);
+        canonical.competition.place_exceptions = vec![exception(
+            "Bea Lifter",
+            "Squat penalty confirmed by the organiser",
+        )];
+        assert!(CanonicalValidator::validate(&canonical).is_ok());
+    }
+
+    #[test]
+    fn rejects_an_exception_without_reason() {
+        let mut canonical = placed(&[("Ann", 110, Some(1)), ("Bea", 120, Some(2))]);
+        canonical.competition.place_exceptions = vec![exception("Bea Lifter", " ")];
+        assert!(errors(&canonical).contains("needs a reason"));
+    }
+
+    #[test]
+    fn rejects_an_unused_exception() {
+        let mut canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(2))]);
+        canonical.competition.place_exceptions = vec![exception("Bea Lifter", "Penalty")];
+        assert!(errors(&canonical).contains("matches no contradiction"));
     }
 
     #[test]
     fn rejects_completed_competitions_without_places() {
-        let canonical = placed(&[("Ann", 120, None), ("Bea", 110, None)]);
-        assert!(errors(&canonical).contains("2 athlete(s) with a result have no Place"));
+        let canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, None)]);
+        assert!(errors(&canonical).contains("'Bea Lifter' has a result but no Place"));
     }
 
     #[test]
@@ -956,31 +921,10 @@ mod tests {
     }
 
     #[test]
-    fn rejects_places_while_live() {
-        let mut canonical = placed(&[("Ann", 120, Some(1))]);
+    fn lets_live_competitions_leave_places_empty() {
+        let mut canonical = placed(&[("Ann", 120, None), ("Bea", 110, None)]);
         canonical.competition.status = Some(CompetitionStatus::Live);
-        assert!(errors(&canonical).contains("while the competition is live"));
-    }
-
-    #[test]
-    fn warns_when_places_contradict_published_ris() {
-        let mut canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(2))]);
-        canonical.competition.rank_by = Some(osl_domain::RankBy::Ris);
-        canonical.movements = Movement::ALL.to_vec();
-        canonical.categories[0].athletes[0].reported_ris = Some(Decimal::from(70));
-        canonical.categories[0].athletes[1].reported_ris = Some(Decimal::from(98));
-        for athlete in &mut canonical.categories[0].athletes {
-            athlete.total = None;
-        }
-        let report = CanonicalValidator::validate(&canonical).unwrap();
-        assert!(
-            report
-                .warnings
-                .iter()
-                .any(|warning| warning.contains("Place contradicts ReportedRis")),
-            "{:?}",
-            report.warnings
-        );
+        assert!(CanonicalValidator::validate(&canonical).is_ok());
     }
 
     #[test]

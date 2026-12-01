@@ -5,7 +5,7 @@ use osl_db::repository::{
     ris::RisRepository,
 };
 use osl_db::services::ris_computation::recompute_all_ris;
-use osl_domain::{AthleteStatus, Edition, Gender, Movement};
+use osl_domain::{AthleteStatus, Edition, Gender, Movement, RankBy};
 use osl_importer::canonical::{models::CanonicalFormat, store};
 use rust_decimal::Decimal;
 use sqlx::PgPool;
@@ -424,7 +424,9 @@ async fn ranks_classless_reported_scores_without_totals(pool: PgPool) {
     let unknown = common::scored(common::athlete("Unknown", "Total"), "100");
     let mut category = common::men_80(vec![known, unknown]);
     category.weight_class_slug = None;
-    common::import(&pool, common::competition("classless", vec![category])).await;
+    let mut canonical = common::competition("classless", vec![category]);
+    canonical.competition.rank_by = RankBy::Ris;
+    common::import(&pool, canonical).await;
     let detail = CompetitionRepository::new(&pool)
         .find_by_slug_detailed("classless")
         .await

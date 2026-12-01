@@ -51,14 +51,7 @@ async fn run(cli: Cli) -> Result<()> {
         } => {
             let database_url = optional_database_url(cli.database_url.as_deref(), dry_run)?;
             let privacy = import_privacy(&cli.privacy_file, skip_privacy_check)?;
-            handle_competitions(
-                &paths,
-                dry_run,
-                prune,
-                database_url,
-                privacy.as_ref(),
-            )
-            .await?;
+            handle_competitions(&paths, dry_run, prune, database_url, privacy.as_ref()).await?;
         }
         Commands::Redact {
             name,

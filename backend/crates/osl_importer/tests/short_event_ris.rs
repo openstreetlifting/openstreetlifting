@@ -31,7 +31,7 @@ fn underground() -> CanonicalFormat {
     category.weight_class_slug = None;
     let mut canonical = common::competition("underground", vec![category]);
     canonical.movements = vec![Movement::PullUp, Movement::Dips, Movement::Squat];
-    canonical.competition.rank_by = Some(RankBy::Ris);
+    canonical.competition.rank_by = RankBy::Ris;
     for athlete in &mut canonical.categories[0].athletes {
         if athlete.total.is_none() {
             athlete.total = athlete.total_from_lifts(&canonical.movements);
@@ -172,7 +172,7 @@ async fn excludes_short_events_from_full_event_standings(pool: PgPool) {
 async fn clears_short_scores_when_rank_by_changes(pool: PgPool) {
     common::import(&pool, underground()).await;
     let mut canonical = underground();
-    canonical.competition.rank_by = Some(RankBy::Total);
+    canonical.competition.rank_by = RankBy::Total;
     common::import(&pool, canonical).await;
     let rows: Vec<(Option<Decimal>, Option<Decimal>)> =
         sqlx::query_as("SELECT reported_ris_score, ris_score FROM competition_participants")

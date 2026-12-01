@@ -13,8 +13,8 @@ async fn competition(pool: &PgPool) -> Uuid {
     .unwrap();
 
     sqlx::query_scalar(
-        "INSERT INTO competitions (name, slug, status, federation_id, start_date, end_date, country)
-         VALUES ('Underground', 'underground', 'completed', $1, '2026-01-01', '2026-01-01', 'DE')
+        "INSERT INTO competitions (name, slug, status, federation_id, start_date, end_date, country, rank_by)
+         VALUES ('Underground', 'underground', 'completed', $1, '2026-01-01', '2026-01-01', 'DE', 'ris')
          RETURNING competition_id",
     )
     .bind(federation_id)
@@ -41,17 +41,19 @@ async fn enter(
     competition_id: Uuid,
     athlete_id: Uuid,
     ris: Option<i32>,
+    place: Option<i16>,
 ) -> sqlx::Result<Uuid> {
     sqlx::query_scalar(
         "INSERT INTO competition_participants
-             (competition_id, weight_class_id, athlete_id, status, ris_score, ris_source)
+             (competition_id, weight_class_id, athlete_id, status, ris_score, ris_source, place)
          VALUES ($1, NULL, $2, 'competed', $3,
-                 CASE WHEN $3::numeric IS NULL THEN NULL ELSE 'reported' END)
+                 CASE WHEN $3::numeric IS NULL THEN NULL ELSE 'reported' END, $4)
          RETURNING participant_id",
     )
     .bind(competition_id)
     .bind(athlete_id)
     .bind(ris.map(Decimal::from))
+    .bind(place)
     .fetch_one(pool)
     .await
 }
@@ -61,7 +63,7 @@ async fn accepts_participants_without_weight_classes(pool: PgPool) {
     let competition_id = competition(&pool).await;
     let athlete_id = athlete(&pool, "Memmer", "M").await;
 
-    enter(&pool, competition_id, athlete_id, Some(84))
+    enter(&pool, competition_id, athlete_id, Some(84), Some(1))
         .await
         .unwrap();
 
@@ -81,8 +83,10 @@ async fn accepts_multiple_classless_participants(pool: PgPool) {
     let first = athlete(&pool, "Memmer", "M").await;
     let second = athlete(&pool, "Topic", "M").await;
 
-    enter(&pool, competition_id, first, Some(84)).await.unwrap();
-    enter(&pool, competition_id, second, Some(55))
+    enter(&pool, competition_id, first, Some(84), Some(1))
+        .await
+        .unwrap();
+    enter(&pool, competition_id, second, Some(55), Some(2))
         .await
         .unwrap();
 }
@@ -92,12 +96,12 @@ async fn rejects_duplicate_classless_entries(pool: PgPool) {
     let competition_id = competition(&pool).await;
     let athlete_id = athlete(&pool, "Memmer", "M").await;
 
-    enter(&pool, competition_id, athlete_id, Some(84))
+    enter(&pool, competition_id, athlete_id, Some(84), Some(1))
         .await
         .unwrap();
 
     assert!(
-        enter(&pool, competition_id, athlete_id, Some(84))
+        enter(&pool, competition_id, athlete_id, Some(84), Some(1))
             .await
             .is_err()
     );
@@ -109,8 +113,12 @@ async fn separates_classless_contests_by_gender(pool: PgPool) {
     let man = athlete(&pool, "Memmer", "M").await;
     let woman = athlete(&pool, "Weber", "F").await;
 
-    enter(&pool, competition_id, man, Some(84)).await.unwrap();
-    enter(&pool, competition_id, woman, Some(83)).await.unwrap();
+    enter(&pool, competition_id, man, Some(84), Some(1))
+        .await
+        .unwrap();
+    enter(&pool, competition_id, woman, Some(83), Some(1))
+        .await
+        .unwrap();
 
     let detail = CompetitionRepository::new(&pool)
         .find_by_id_detailed(competition_id)
@@ -134,15 +142,15 @@ async fn separates_classless_contests_by_gender(pool: PgPool) {
 }
 
 #[sqlx::test(migrations = "./migrations")]
-async fn ranks_classless_contests_by_ris(pool: PgPool) {
+async fn shows_the_imported_place_over_any_score(pool: PgPool) {
     let competition_id = competition(&pool).await;
-    let lighter = athlete(&pool, "Topic", "M").await;
-    let heavier = athlete(&pool, "Memmer", "M").await;
+    let higher_score = athlete(&pool, "Topic", "M").await;
+    let winner = athlete(&pool, "Memmer", "M").await;
 
-    enter(&pool, competition_id, lighter, Some(90))
+    enter(&pool, competition_id, higher_score, Some(90), Some(2))
         .await
         .unwrap();
-    enter(&pool, competition_id, heavier, Some(70))
+    enter(&pool, competition_id, winner, Some(70), Some(1))
         .await
         .unwrap();
 
@@ -151,13 +159,16 @@ async fn ranks_classless_contests_by_ris(pool: PgPool) {
         .await
         .unwrap();
 
-    let contest = &detail.categories[0];
-    let winner = contest
+    let ranks: Vec<_> = detail.categories[0]
         .participants
         .iter()
-        .find(|participant| participant.rank == Some(1))
-        .unwrap();
-
-    assert_eq!(winner.ris_score, Some(Decimal::from(90)));
-    assert_eq!(contest.participants.len(), 2);
+        .map(|participant| (participant.ris_score, participant.rank))
+        .collect();
+    assert_eq!(
+        ranks,
+        [
+            (Some(Decimal::from(70)), Some(1)),
+            (Some(Decimal::from(90)), Some(2))
+        ]
+    );
 }
