@@ -65,15 +65,16 @@ const byPlace = (a: ResultEntry, b: ResultEntry) =>
   a.participant.athlete.athlete_id.localeCompare(b.participant.athlete.athlete_id);
 
 function ordered(entries: ResultEntry[], sort: ResultSort): ResultEntry[] {
-  const value = (entry: ResultEntry) =>
-    sort === 'place' ? entry.participant.rank : resultValue(entry.participant, sort);
-  const compare =
-    sort === 'place'
-      ? byPlace
-      : (a: ResultEntry, b: ResultEntry) => descending(value(a), value(b)) || byPlace(a, b);
+  const value = ({ participant, category }: ResultEntry) =>
+    resultValue(participant, sort === 'place' ? category.rank_by : sort);
+  const compare = (a: ResultEntry, b: ResultEntry) =>
+    descending(value(a), value(b)) || byPlace(a, b);
+  const isPlaced = ({ participant }: ResultEntry) => sort === 'place' && participant.rank != null;
+  const unplaced = entries.filter((entry) => !isPlaced(entry));
   return [
-    ...entries.filter((entry) => value(entry) != null).sort(compare),
-    ...entries.filter((entry) => value(entry) == null).sort(unrankedOrder),
+    ...entries.filter(isPlaced).sort(byPlace),
+    ...unplaced.filter((entry) => value(entry) != null).sort(compare),
+    ...unplaced.filter((entry) => value(entry) == null).sort(unrankedOrder),
   ];
 }
 

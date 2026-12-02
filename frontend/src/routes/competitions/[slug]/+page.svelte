@@ -131,18 +131,15 @@
       : competition.categories
   );
 
+  const boardRule = $derived<RankBy>(board[0]?.category.rank_by ?? competition.rank_by ?? 'total');
   const classSorts = $derived([
-    { value: 'total' as const, label: 'Total' as const },
+    ...(boardRule === 'total' ? [] : [{ value: 'total' as const, label: 'Total' as const }]),
     ...contested.map((lift) => ({ value: lift.key, label: lift.label })),
   ]);
   const defaultSort: ResultSort = 'place';
   const ruleMetric = $derived.by((): ResultMetric => {
-    const rankBy =
-      divisions.find((division) => division.name === activeDivision)?.rankBy ??
-      competition.rank_by ??
-      board[0]?.category.rank_by;
-    if (rankBy === 'score') return 'score';
-    return rankBy === 'ris' && risSortable ? 'ris' : 'total';
+    if (boardRule === 'score') return 'score';
+    return boardRule === 'ris' && risSortable ? 'ris' : 'total';
   });
   const sort = $derived.by((): ResultSort => {
     const requested = params.get('movement');
@@ -588,8 +585,10 @@
           value={sort}
           onchange={(event) => go({ sort: event.currentTarget.value as ResultSort })}
         >
-          <option value="place">{i18n.t('Official places')}</option>
-          <optgroup label={i18n.t('By class')}>
+          <optgroup label={i18n.t('Within each category')}>
+            <option value="place">
+              {i18n.t('By {sort}', { sort: rule(boardRule) })}
+            </option>
             {#each classSorts as option (option.value)}
               <option value={option.value}>
                 {i18n.t('By {sort}', { sort: i18n.t(option.label) })}
@@ -597,7 +596,7 @@
             {/each}
           </optgroup>
           {#if risSortable}
-            <optgroup label={i18n.t('By index')}>
+            <optgroup label={i18n.t('All athletes together')}>
               <option value="ris">{i18n.t('By {sort}', { sort: risLabel })}</option>
             </optgroup>
           {/if}
