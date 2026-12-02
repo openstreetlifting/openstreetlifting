@@ -5,9 +5,10 @@ ALTER TABLE competition_participants
 
 DROP VIEW participant_standings;
 
-UPDATE competitions c
-SET rank_by = 'total'
-WHERE c.rank_by IS NULL;
+UPDATE competition_participants cp
+SET rank_by = CASE WHEN cp.weight_class_id IS NULL THEN 'ris' ELSE 'total' END
+FROM competitions c
+WHERE c.competition_id = cp.competition_id AND cp.rank_by IS NULL AND c.rank_by IS NULL;
 
 ALTER TABLE competitions
     ADD COLUMN score_name TEXT,

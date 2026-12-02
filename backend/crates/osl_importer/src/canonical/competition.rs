@@ -184,7 +184,7 @@ country = "FR"
     #[test]
     fn preserves_place_exceptions_when_formatting_metadata() {
         let text = format!(
-            "{COMPETITION}\n[[competition.place_exceptions]]\nathlete = \"Ann Lifter\"\nreason = \"Squat penalty confirmed by the organiser\"\n"
+            "{COMPETITION}\n[[competition.place_exceptions]]\ncontest = \"Men -80kg\"\nathlete = \"Ann Lifter\"\nreason = \"Squat penalty confirmed by the organiser\"\n"
         );
         let file: CompetitionFile = toml::from_str(&text).unwrap();
         let data = file.competition.into_data("elite".into(), file.federation);

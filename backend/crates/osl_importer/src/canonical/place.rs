@@ -51,6 +51,10 @@ pub enum PlaceError {
 }
 
 impl PlaceError {
+    fn is_in(&self, name: &str) -> bool {
+        matches!(self, Self::Contradiction { contest, .. } if contest == name)
+    }
+
     fn involves(&self, name: &str) -> bool {
         matches!(self, Self::Contradiction { above, below, .. } if above == name || below == name)
     }
@@ -67,7 +71,7 @@ pub fn check_contest(
     }
     let placed = placed(category);
     check_sequence(category, &placed)?;
-    let excused = excused(canonical);
+    let excused = excused(canonical, &category.label());
     contradictions(category, rank_by, &placed)
         .into_iter()
         .find(|contradiction| !excused.iter().any(|name| contradiction.involves(name)))
@@ -118,7 +122,7 @@ pub fn check_exceptions(canonical: &CanonicalFormat) -> Result<(), PlaceError> {
         .find(|exception| {
             !contradictions
                 .iter()
-                .any(|c| c.involves(&exception.athlete))
+                .any(|c| c.is_in(&exception.contest) && c.involves(&exception.athlete))
         })
         .map_or(Ok(()), |exception| {
             Err(PlaceError::UnusedException {
@@ -149,11 +153,12 @@ const fn is_completed(canonical: &CanonicalFormat) -> bool {
     )
 }
 
-fn excused(canonical: &CanonicalFormat) -> HashSet<&str> {
+fn excused<'a>(canonical: &'a CanonicalFormat, contest: &str) -> HashSet<&'a str> {
     canonical
         .competition
         .place_exceptions
         .iter()
+        .filter(|exception| exception.contest == contest)
         .map(|exception| exception.athlete.as_str())
         .collect()
 }
@@ -234,30 +239,27 @@ fn contradictions(
         .filter_map(|(place, athlete)| value(athlete).map(|value| (*place, value, *athlete)))
         .collect();
     scored
-        .windows(2)
-        .filter_map(|pair| {
-            let [
-                (above_place, above_value, above),
-                (below_place, below_value, below),
-            ] = pair
-            else {
-                return None;
-            };
-            let broken = if above_place == below_place {
-                above_value != below_value
-            } else {
-                above_value < below_value
-            };
-            broken.then(|| PlaceError::Contradiction {
-                contest: category.label(),
-                metric,
-                above: above.display_name(),
-                above_place: *above_place,
-                above_value: *above_value,
-                below: below.display_name(),
-                below_place: *below_place,
-                below_value: *below_value,
-            })
-        })
+        .iter()
+        .enumerate()
+        .flat_map(|(index, above)| scored[index + 1..].iter().map(move |below| (above, below)))
+        .filter_map(
+            |((above_place, above_value, above), (below_place, below_value, below))| {
+                let broken = if above_place == below_place {
+                    above_value != below_value
+                } else {
+                    above_value < below_value
+                };
+                broken.then(|| PlaceError::Contradiction {
+                    contest: category.label(),
+                    metric,
+                    above: above.display_name(),
+                    above_place: *above_place,
+                    above_value: *above_value,
+                    below: below.display_name(),
+                    below_place: *below_place,
+                    below_value: *below_value,
+                })
+            },
+        )
         .collect()
 }

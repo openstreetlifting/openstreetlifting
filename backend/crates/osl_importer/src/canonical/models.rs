@@ -67,6 +67,7 @@ pub struct CompetitionData {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PlaceException {
+    pub contest: String,
     pub athlete: String,
     pub reason: String,
 }

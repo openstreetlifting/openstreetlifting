@@ -811,6 +811,7 @@ mod tests {
 
     fn exception(athlete: &str, reason: &str) -> PlaceException {
         PlaceException {
+            contest: completed().categories[0].label(),
             athlete: athlete.into(),
             reason: reason.into(),
         }
@@ -885,6 +886,27 @@ mod tests {
             "Squat penalty confirmed by the organiser",
         )];
         assert!(CanonicalValidator::validate(&canonical).is_ok());
+    }
+
+    #[test]
+    fn limits_an_exception_to_its_contest() {
+        let mut canonical = placed(&[("Ann", 110, Some(1)), ("Bea", 120, Some(2))]);
+        canonical.competition.place_exceptions = vec![PlaceException {
+            contest: "Another contest".into(),
+            ..exception("Bea Lifter", "Penalty")
+        }];
+        assert!(errors(&canonical).contains("Contact the organiser"));
+    }
+
+    #[test]
+    fn checks_the_lifters_around_an_excused_one() {
+        let mut canonical = placed(&[
+            ("Ann", 100, Some(1)),
+            ("Bea", 120, Some(2)),
+            ("Cid", 110, Some(3)),
+        ]);
+        canonical.competition.place_exceptions = vec![exception("Bea Lifter", "Penalty")];
+        assert!(errors(&canonical).contains("'Cid Lifter' is placed 3"));
     }
 
     #[test]

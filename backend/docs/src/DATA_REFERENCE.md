@@ -222,11 +222,12 @@ the athlete with the reason:
 
 ```toml
 [[competition.place_exceptions]]
+contest = "Women -57kg"
 athlete = "Jane Doe"
 reason = "Organiser confirmed a 2.5 kg squat penalty on 2026-12-03"
 ```
 
-The name is the athlete's display name. An exception without a reason, or one
+`contest` is the category named in the error, and `athlete` the display name. An exception without a reason, or one
 that matches no contradiction, fails the import.
 
 ### Names
