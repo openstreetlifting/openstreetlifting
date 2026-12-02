@@ -64,7 +64,7 @@ Keep existing provenance columns; `prepare` sets column order.
 - The contest is the one the organiser placed. When the source places men and women apart, or by weight class, the entries match those contests.
 - When the source places a lifter recorded as `disqualified`, keep the source's order for the others and renumber from 1.
 - When the source publishes no places, stop and ask the user.
-- When the import fails because a place contradicts the source's totals or scores, keep the published place and report the contradiction. The user contacts the organiser, then either fixes the source data or adds a `competition.place_exceptions` entry with the reason. Rules: [Place](../../../backend/docs/src/DATA_REFERENCE.md#place).
+- When the import fails because a place contradicts the source's totals or scores, keep the published place and report the contradiction. The user contacts the organiser and decides the correction. Rules: [Place](../../../backend/docs/src/DATA_REFERENCE.md#place).
 
 ### Country
 

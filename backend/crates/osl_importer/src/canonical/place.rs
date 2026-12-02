@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use osl_domain::{AthleteStatus, CompetitionStatus, Movement, Place, RankBy};
 use rust_decimal::Decimal;
 
@@ -25,8 +23,7 @@ pub enum PlaceError {
     },
     #[error(
         "Category '{contest}': '{above}' is placed {above_place} with {metric} {above_value}, \
-         '{below}' is placed {below_place} with {below_value}. Contact the organiser, \
-         or add a competition.place_exceptions entry with the reason"
+         '{below}' is placed {below_place} with {below_value}. Contact the organiser"
     )]
     Contradiction {
         contest: String,
@@ -44,20 +41,6 @@ pub enum PlaceError {
     ScoreNameUnused,
     #[error("Athlete '{athlete}' has a ReportedScore in a contest that does not rank by score")]
     ScoreOutsideScoreContest { athlete: String },
-    #[error("Place exception for '{athlete}' needs a reason")]
-    ExceptionWithoutReason { athlete: String },
-    #[error("Place exception for '{athlete}' matches no contradiction; remove it")]
-    UnusedException { athlete: String },
-}
-
-impl PlaceError {
-    fn is_in(&self, name: &str) -> bool {
-        matches!(self, Self::Contradiction { contest, .. } if contest == name)
-    }
-
-    fn involves(&self, name: &str) -> bool {
-        matches!(self, Self::Contradiction { above, below, .. } if above == name || below == name)
-    }
 }
 
 pub fn check_contest(
@@ -71,11 +54,7 @@ pub fn check_contest(
     }
     let placed = placed(category);
     check_sequence(category, &placed)?;
-    let excused = excused(canonical, &category.label());
-    contradictions(category, rank_by, &placed)
-        .into_iter()
-        .find(|contradiction| !excused.iter().any(|name| contradiction.involves(name)))
-        .map_or(Ok(()), Err)
+    check_order(category, rank_by, &placed)
 }
 
 pub fn check_score(canonical: &CanonicalFormat) -> Result<(), PlaceError> {
@@ -103,34 +82,6 @@ pub fn check_score(canonical: &CanonicalFormat) -> Result<(), PlaceError> {
         })
 }
 
-pub fn check_exceptions(canonical: &CanonicalFormat) -> Result<(), PlaceError> {
-    let exceptions = &canonical.competition.place_exceptions;
-    if let Some(exception) = exceptions.iter().find(|e| e.reason.trim().is_empty()) {
-        return Err(PlaceError::ExceptionWithoutReason {
-            athlete: exception.athlete.clone(),
-        });
-    }
-    let contradictions: Vec<PlaceError> = canonical
-        .categories
-        .iter()
-        .flat_map(|category| {
-            contradictions(category, canonical.rank_by_for(category), &placed(category))
-        })
-        .collect();
-    exceptions
-        .iter()
-        .find(|exception| {
-            !contradictions
-                .iter()
-                .any(|c| c.is_in(&exception.contest) && c.involves(&exception.athlete))
-        })
-        .map_or(Ok(()), |exception| {
-            Err(PlaceError::UnusedException {
-                athlete: exception.athlete.clone(),
-            })
-        })
-}
-
 #[must_use]
 pub fn has_result(athlete: &AthleteData, rank_by: RankBy, movements: &[Movement]) -> bool {
     athlete.status == AthleteStatus::Competed
@@ -151,16 +102,6 @@ const fn is_completed(canonical: &CanonicalFormat) -> bool {
         canonical.competition.status,
         None | Some(CompetitionStatus::Completed)
     )
-}
-
-fn excused<'a>(canonical: &'a CanonicalFormat, contest: &str) -> HashSet<&'a str> {
-    canonical
-        .competition
-        .place_exceptions
-        .iter()
-        .filter(|exception| exception.contest == contest)
-        .map(|exception| exception.athlete.as_str())
-        .collect()
 }
 
 fn check_status(category: &CategoryData) -> Result<(), PlaceError> {
@@ -224,42 +165,39 @@ fn check_sequence(
     Ok(())
 }
 
-fn contradictions(
+fn check_order(
     category: &CategoryData,
     rank_by: RankBy,
     placed: &[(Place, &AthleteData)],
-) -> Vec<PlaceError> {
+) -> Result<(), PlaceError> {
     let (metric, value): (&'static str, fn(&AthleteData) -> Option<Decimal>) = match rank_by {
         RankBy::Total => ("TotalKg", |athlete| athlete.total),
         RankBy::Ris => ("ReportedRis", |athlete| athlete.reported_ris),
         RankBy::Score => ("ReportedScore", |athlete| athlete.reported_score),
     };
-    let scored: Vec<_> = placed
+    let scored = placed
         .iter()
-        .filter_map(|(place, athlete)| value(athlete).map(|value| (*place, value, *athlete)))
-        .collect();
-    scored
-        .iter()
-        .enumerate()
-        .flat_map(|(index, above)| scored[index + 1..].iter().map(move |below| (above, below)))
-        .filter_map(
-            |((above_place, above_value, above), (below_place, below_value, below))| {
-                let broken = if above_place == below_place {
-                    above_value != below_value
-                } else {
-                    above_value < below_value
-                };
-                broken.then(|| PlaceError::Contradiction {
-                    contest: category.label(),
-                    metric,
-                    above: above.display_name(),
-                    above_place: *above_place,
-                    above_value: *above_value,
-                    below: below.display_name(),
-                    below_place: *below_place,
-                    below_value: *below_value,
-                })
-            },
-        )
-        .collect()
+        .filter_map(|(place, athlete)| value(athlete).map(|value| (*place, value, *athlete)));
+    for ((above_place, above_value, above), (below_place, below_value, below)) in
+        scored.clone().zip(scored.skip(1))
+    {
+        let broken = if above_place == below_place {
+            above_value != below_value
+        } else {
+            above_value < below_value
+        };
+        if broken {
+            return Err(PlaceError::Contradiction {
+                contest: category.label(),
+                metric,
+                above: above.display_name(),
+                above_place,
+                above_value,
+                below: below.display_name(),
+                below_place,
+                below_value,
+            });
+        }
+    }
+    Ok(())
 }

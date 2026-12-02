@@ -216,19 +216,8 @@ The metric is `TotalKg` in a total contest, `ReportedRis` in a RIS contest and
 Equal values with different places pass, since organisers break ties by
 bodyweight, lot number or who reached the total first.
 
-When the source's places contradict its own totals or scores, ask the organiser
-before importing. If the organiser confirms the places, or never answers, list
-the athlete with the reason:
-
-```toml
-[[competition.place_exceptions]]
-contest = "Women -57kg"
-athlete = "Jane Doe"
-reason = "Organiser confirmed a 2.5 kg squat penalty on 2026-12-03"
-```
-
-`contest` is the category named in the error, and `athlete` the display name. An exception without a reason, or one
-that matches no contradiction, fails the import.
+When the source's places contradict its own totals or scores, the import fails.
+Ask the organiser, then correct the data from their answer.
 
 ### Names
 

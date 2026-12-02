@@ -4,7 +4,7 @@ use chrono::NaiveDate;
 use osl_domain::{CompetitionStatus, CountryCode, RankBy};
 use serde::{Deserialize, Serialize};
 
-use super::models::{CompetitionData, FederationData, PlaceException};
+use super::models::{CompetitionData, FederationData};
 
 pub const FILE_NAME: &str = "competition.toml";
 
@@ -50,9 +50,6 @@ pub struct CompetitionSection {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub score_name: Option<String>,
 
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub place_exceptions: Vec<PlaceException>,
-
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub divisions: BTreeMap<String, DivisionSection>,
 }
@@ -80,7 +77,6 @@ impl CompetitionSection {
             status: self.status,
             rank_by: self.rank_by,
             score_name: self.score_name,
-            place_exceptions: self.place_exceptions,
             divisions: self
                 .divisions
                 .into_iter()
@@ -104,7 +100,6 @@ impl CompetitionSection {
             status: competition.status,
             rank_by: competition.rank_by,
             score_name: competition.score_name.clone(),
-            place_exceptions: competition.place_exceptions.clone(),
             divisions: competition
                 .divisions
                 .iter()
@@ -179,19 +174,6 @@ country = "FR"
             .unwrap_err()
             .to_string();
         assert!(error.contains("rank_by"), "{error}");
-    }
-
-    #[test]
-    fn preserves_place_exceptions_when_formatting_metadata() {
-        let text = format!(
-            "{COMPETITION}\n[[competition.place_exceptions]]\ncontest = \"Men -80kg\"\nathlete = \"Ann Lifter\"\nreason = \"Squat penalty confirmed by the organiser\"\n"
-        );
-        let file: CompetitionFile = toml::from_str(&text).unwrap();
-        let data = file.competition.into_data("elite".into(), file.federation);
-        assert_eq!(data.place_exceptions[0].athlete, "Ann Lifter");
-        let output = toml::to_string(&CompetitionSection::from_data(&data)).unwrap();
-        let reparsed: CompetitionSection = toml::from_str(&output).unwrap();
-        assert_eq!(reparsed.place_exceptions, data.place_exceptions);
     }
 
     #[test]

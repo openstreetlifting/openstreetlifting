@@ -415,10 +415,7 @@ impl CanonicalValidator {
             .categories
             .iter()
             .map(|category| place::check_contest(canonical, category))
-            .chain([
-                place::check_score(canonical),
-                place::check_exceptions(canonical),
-            ])
+            .chain([place::check_score(canonical)])
             .filter_map(std::result::Result::err);
         report.errors.extend(errors.map(|error| error.to_string()));
     }
@@ -496,7 +493,6 @@ mod tests {
     use super::*;
     use crate::canonical::models::{
         AthleteData, AttemptData, CategoryData, CompetitionData, FederationData, LiftData,
-        PlaceException,
     };
     use chrono::NaiveDate;
     use osl_domain::{AthleteStatus, CountryCode, Gender, Movement, Place, WeightClassSlug};
@@ -523,7 +519,6 @@ mod tests {
                 status: Some(CompetitionStatus::Upcoming),
                 rank_by: osl_domain::RankBy::Total,
                 score_name: None,
-                place_exceptions: Vec::new(),
                 divisions: std::collections::BTreeMap::new(),
             },
             movements: Vec::new(),
@@ -809,14 +804,6 @@ mod tests {
             .to_string()
     }
 
-    fn exception(athlete: &str, reason: &str) -> PlaceException {
-        PlaceException {
-            contest: completed().categories[0].label(),
-            athlete: athlete.into(),
-            reason: reason.into(),
-        }
-    }
-
     #[test]
     fn accepts_places_that_follow_totals() {
         let canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(2))]);
@@ -876,51 +863,6 @@ mod tests {
         canonical.categories[0].athletes[0].reported_ris = Some(Decimal::from(70));
         canonical.categories[0].athletes[1].reported_ris = Some(Decimal::from(98));
         assert!(errors(&canonical).contains("with ReportedRis 70"));
-    }
-
-    #[test]
-    fn accepts_a_listed_exception() {
-        let mut canonical = placed(&[("Ann", 110, Some(1)), ("Bea", 120, Some(2))]);
-        canonical.competition.place_exceptions = vec![exception(
-            "Bea Lifter",
-            "Squat penalty confirmed by the organiser",
-        )];
-        assert!(CanonicalValidator::validate(&canonical).is_ok());
-    }
-
-    #[test]
-    fn limits_an_exception_to_its_contest() {
-        let mut canonical = placed(&[("Ann", 110, Some(1)), ("Bea", 120, Some(2))]);
-        canonical.competition.place_exceptions = vec![PlaceException {
-            contest: "Another contest".into(),
-            ..exception("Bea Lifter", "Penalty")
-        }];
-        assert!(errors(&canonical).contains("Contact the organiser"));
-    }
-
-    #[test]
-    fn checks_the_lifters_around_an_excused_one() {
-        let mut canonical = placed(&[
-            ("Ann", 100, Some(1)),
-            ("Bea", 120, Some(2)),
-            ("Cid", 110, Some(3)),
-        ]);
-        canonical.competition.place_exceptions = vec![exception("Bea Lifter", "Penalty")];
-        assert!(errors(&canonical).contains("'Cid Lifter' is placed 3"));
-    }
-
-    #[test]
-    fn rejects_an_exception_without_reason() {
-        let mut canonical = placed(&[("Ann", 110, Some(1)), ("Bea", 120, Some(2))]);
-        canonical.competition.place_exceptions = vec![exception("Bea Lifter", " ")];
-        assert!(errors(&canonical).contains("needs a reason"));
-    }
-
-    #[test]
-    fn rejects_an_unused_exception() {
-        let mut canonical = placed(&[("Ann", 120, Some(1)), ("Bea", 110, Some(2))]);
-        canonical.competition.place_exceptions = vec![exception("Bea Lifter", "Penalty")];
-        assert!(errors(&canonical).contains("matches no contradiction"));
     }
 
     #[test]

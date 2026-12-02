@@ -78,7 +78,6 @@ fn meet(slug: &str, athletes: Vec<AthleteData>) -> CanonicalFormat {
             status: Some(CompetitionStatus::Completed),
             rank_by: osl_domain::RankBy::Total,
             score_name: None,
-            place_exceptions: Vec::new(),
             divisions: std::collections::BTreeMap::new(),
         },
         movements: Movement::ALL.to_vec(),

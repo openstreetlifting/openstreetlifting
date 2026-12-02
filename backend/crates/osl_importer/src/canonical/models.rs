@@ -60,16 +60,7 @@ pub struct CompetitionData {
     pub status: Option<CompetitionStatus>,
     pub rank_by: osl_domain::RankBy,
     pub score_name: Option<String>,
-    pub place_exceptions: Vec<PlaceException>,
     pub divisions: BTreeMap<String, osl_domain::RankBy>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct PlaceException {
-    pub contest: String,
-    pub athlete: String,
-    pub reason: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
