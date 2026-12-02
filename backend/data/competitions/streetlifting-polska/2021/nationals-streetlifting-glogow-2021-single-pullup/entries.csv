@@ -1,6 +1,6 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Dawid,Adamczak,,PL,77.6,,97.5,1,competed,,,,,,,,,97.5,,,,,,,,
-M,Tomasz,Dudek,,PL,81.4,,70,4,competed,,,,,,,,,70,,,,,,,,
-M,Dariusz,Dąbrowski,,PL,83.7,,65,5,competed,,,,,,,,,65,,,,,,,,
-M,Mateusz,Koślak,,PL,67.6,,90,2,competed,,,,,,,,,90,,,,,,,,
-M,Mateusz,Stachowski,,PL,77,,70,3,competed,,,,,,,,,70,,,,,,,,
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,ReportedScore,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Dawid,Adamczak,,PL,77.6,,97.5,1,competed,,121.92213,,,,,,,,97.5,,,,,,,,
+M,Tomasz,Dudek,,PL,81.4,,70,4,competed,,102.25556,,,,,,,,70,,,,,,,,
+M,Dariusz,Dąbrowski,,PL,83.7,,65,5,competed,,98.76654,,,,,,,,65,,,,,,,,
+M,Mateusz,Koślak,,PL,67.6,,90,2,competed,,121.36776,,,,,,,,90,,,,,,,,
+M,Mateusz,Stachowski,,PL,77,,70,3,competed,,102.8853,,,,,,,,70,,,,,,,,

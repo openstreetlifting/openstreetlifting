@@ -1,6 +1,6 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Tomasz,Dudek,,PL,82.4,,165,5,competed,,,,,,,,,,,,,,,,,165
-M,Kamil,Lindecki,,PL,86.6,,175,2,competed,,,,,,,,,,,,,,,,,175
-M,Piotr,Marciszewski,,PL,85.7,,190,1,competed,,,,,,,,,,,,,,,,,190
-M,Bartłomiej,Orchowski,,PL,80.1,,170,4,competed,,,,,,,,,,,,,,,,,170
-M,Sebastian,Stępnowski,,PL,78,,170,3,competed,,,,,,,,,,,,,,,,,170
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,ReportedScore,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Tomasz,Dudek,,PL,82.4,,165,5,competed,,110.616,,,,,,,,,,,,,,,,165
+M,Kamil,Lindecki,,PL,86.6,,175,4,competed,,114.0125,,,,,,,,,,,,,,,,175
+M,Piotr,Marciszewski,,PL,85.7,,190,1,competed,,124.507,,,,,,,,,,,,,,,,190
+M,Bartłomiej,Orchowski,,PL,80.1,,170,3,competed,,115.974,,,,,,,,,,,,,,,,170
+M,Sebastian,Stępnowski,,PL,78,,170,2,competed,,117.963,,,,,,,,,,,,,,,,170
