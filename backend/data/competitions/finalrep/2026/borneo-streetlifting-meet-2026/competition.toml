@@ -1,0 +1,14 @@
+event = "PDS"
+sources = ["https://api.final-rep.com/events-api/v1/events/3JybxgflRUpBdhRIYzjlC3A96rm/statistics"]
+
+[competition]
+name = "Borneo Streetlifting Meet"
+start_date = "2026-11-29"
+city = "Banjarmasin"
+country = "ID"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "FinalRep"
+country = "DE"
