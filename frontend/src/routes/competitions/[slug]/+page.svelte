@@ -307,8 +307,10 @@
   const activeSummary = $derived(
     divisioned ? summary.find((division) => division.name === activeDivision) : undefined
   );
-  const rule = (rankBy: RankBy) => (rankBy === 'ris' ? 'RIS' : i18n.t('Total'));
-  const ruleInline = (rankBy: RankBy) => (rankBy === 'ris' ? 'RIS' : i18n.t('total'));
+  const rule = (rankBy: RankBy) =>
+    rankBy === 'ris' ? 'RIS' : (rankBy === 'score' && competition.score_name) || i18n.t('Total');
+  const ruleInline = (rankBy: RankBy) =>
+    rankBy === 'ris' ? 'RIS' : (rankBy === 'score' && competition.score_name) || i18n.t('total');
   const who = (gender: ContestGroup['gender']) =>
     i18n.t(({ M: 'Men', F: 'Women', MX: 'Men and women' } as const)[gender]);
   const risLabel = $derived(

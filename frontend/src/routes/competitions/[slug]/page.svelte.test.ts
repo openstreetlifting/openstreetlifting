@@ -460,6 +460,10 @@ it("shows the organiser's score next to the places in a meet ranked by score", a
 
   await expect.element(page.getByRole('cell', { name: 'AESL All4 points' }).first()).toBeVisible();
   await expect.element(page.getByRole('cell', { name: '91.25' }).first()).toBeVisible();
+  expect(fieldRows()).toEqual([
+    ['Women', 'Ranked by AESL All4 points, by weight class: -57kg-63kg'],
+    ['Men', 'Ranked by AESL All4 points, by weight class: -80kg'],
+  ]);
 });
 
 it('ranks every lifter on one board with their sex when sorted by RIS', async () => {

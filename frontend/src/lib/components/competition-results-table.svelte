@@ -225,7 +225,7 @@
         {#if columns.score}
           <td class="{TABLE_CELL} {CELL.counted}">
             {#if competed && participant.reported_score != null}
-              {participant.reported_score}
+              {Number(participant.reported_score).toFixed(2)}
             {:else}
               {NO_RESULT}
             {/if}
