@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.88.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.87.0...v0.88.0) (2026-12-02)
+
+
+### Features
+
+* **competitions:** name the default sort after the ranking rule ([#1157](https://github.com/openstreetlifting/openstreetlifting/issues/1157)) ([5ffa5fa](https://github.com/openstreetlifting/openstreetlifting/commit/5ffa5fa61443fbfa7ac7c7bdaf34a5628bd70270))
+* **competitions:** simplify the competition header ([#1153](https://github.com/openstreetlifting/openstreetlifting/issues/1153)) ([25aa464](https://github.com/openstreetlifting/openstreetlifting/commit/25aa4646818ee2137b5bdddc78b490842494f245))
+* **data:** import Balkan Championship 2026 ([#1154](https://github.com/openstreetlifting/openstreetlifting/issues/1154)) ([1115d15](https://github.com/openstreetlifting/openstreetlifting/commit/1115d150976f9f0df6a45b60d676fc10cc6ccf37))
+* **data:** import Borneo Streetlifting Meet 2026 ([#1156](https://github.com/openstreetlifting/openstreetlifting/issues/1156)) ([9d24175](https://github.com/openstreetlifting/openstreetlifting/commit/9d241756e9bef2d98ad8cbbf9b7c86335dfc244b))
+* **data:** import MPDS 2026 ([#1155](https://github.com/openstreetlifting/openstreetlifting/issues/1155)) ([cef5dde](https://github.com/openstreetlifting/openstreetlifting/commit/cef5dded49da2f1394ae1ac7daa4317c03facbba))
+* **importer:** ingest place from the importer only ([#1130](https://github.com/openstreetlifting/openstreetlifting/issues/1130)) ([31a60a0](https://github.com/openstreetlifting/openstreetlifting/commit/31a60a0ee27315b365467684f49175e5d0d682bb))
+
+
+### Bug Fixes
+
+* **data:** rank Głogów 2018-2022 by Wilks ([#1152](https://github.com/openstreetlifting/openstreetlifting/issues/1152)) ([7217bdf](https://github.com/openstreetlifting/openstreetlifting/commit/7217bdffd68c0d68481e9d27599acca5c28b41d5))
+
 ## [0.87.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.86.0...v0.87.0) (2026-12-01)
 
 
