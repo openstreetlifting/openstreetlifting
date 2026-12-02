@@ -138,7 +138,7 @@ pub fn has_result(athlete: &AthleteData, rank_by: RankBy, movements: &[Movement]
                         && athlete.total.is_some()
                         && athlete.bodyweight.is_some())
             }
-            RankBy::Score => athlete.reported_score.is_some(),
+            RankBy::Score => athlete.reported_score.is_some() || athlete.total.is_some(),
         }
 }
 

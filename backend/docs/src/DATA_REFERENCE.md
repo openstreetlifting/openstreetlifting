@@ -85,7 +85,8 @@ rank_by = "total"
 Use `score` when the organiser ranks by a formula of its own, such as AESL's
 All4 points. Copy each athlete's published score into `ReportedScore` and name
 it in `competition.score_name`, for example `score_name = "AESL All4 points"`.
-The results page shows the score under that name. `ReportedScore` is only
+The results page shows the score under that name. When the organiser publishes
+places but not the score, leave `ReportedScore` empty. `ReportedScore` is only
 allowed in contests ranked by `score`.
 
 Each division key must match a `Division` in the entries. The competition page
@@ -196,8 +197,8 @@ The place the organiser announced, copied from the source's results.
   `no_show`.
 - In a `completed` competition, every competed athlete with a result has a
   place. A result is a `TotalKg` in a total contest, a `ReportedRis` or an MPDS
-  total and bodyweight in a RIS contest, and a `ReportedScore` in a score
-  contest.
+  total and bodyweight in a RIS contest, and a `ReportedScore` or a `TotalKg`
+  in a score contest.
 - Places may stay empty while the competition is `live`.
 
 Every check fails the import:
