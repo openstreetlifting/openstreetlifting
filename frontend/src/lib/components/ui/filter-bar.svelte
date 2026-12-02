@@ -15,7 +15,7 @@
     activeCount?: number;
     onClear?: () => void;
     clearable?: boolean;
-    children: Snippet;
+    children?: Snippet;
     primary?: Snippet;
     embedded?: boolean;
     wideColumns?: 8 | 9;
@@ -37,6 +37,7 @@
   let open = $state(false);
   const panelId = $props.id();
 
+  const hasControls = $derived(Boolean(children || primary));
   const showsClear = $derived(
     Boolean(onClear) && (clearable ?? (activeCount > 0 || search.trim().length > 0))
   );
@@ -68,36 +69,44 @@
       <SearchInput bind:value={search} {placeholder} {onSearch} />
     </div>
 
-    <Button
-      variant="outline"
-      size="control"
-      type="button"
-      onclick={() => (open = !open)}
-      aria-expanded={open}
-      aria-controls={panelId}
-      class="shrink-0 gap-1.5 text-meta text-secondary sm:hidden"
-    >
-      {i18n.t('Filters')}
-      {#if activeCount > 0}
-        <span class="bg-action px-1 text-micro font-semibold text-on-action">
-          {activeCount}
-        </span>
-      {/if}
-      <ChevronIcon class="h-3.5 w-3.5 {open ? 'rotate-180' : ''}" />
-    </Button>
-    {#if showsClear}<div class="hidden shrink-0 sm:block">{@render clear()}</div>{/if}
-  </div>
-
-  <div
-    id={panelId}
-    class="{open
-      ? 'grid'
-      : 'hidden'} col-span-2 min-w-0 grid-cols-2 items-end gap-2 border-t border-stroke pt-1.5 sm:contents"
-  >
-    {@render primary?.()}
-    {@render children()}
+    {#if hasControls}
+      <Button
+        variant="outline"
+        size="control"
+        type="button"
+        onclick={() => (open = !open)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        class="shrink-0 gap-1.5 text-meta text-secondary sm:hidden"
+      >
+        {i18n.t('Filters')}
+        {#if activeCount > 0}
+          <span class="bg-action px-1 text-micro font-semibold text-on-action">
+            {activeCount}
+          </span>
+        {/if}
+        <ChevronIcon class="h-3.5 w-3.5 {open ? 'rotate-180' : ''}" />
+      </Button>
+    {/if}
     {#if showsClear}
-      <div class="col-span-2 sm:hidden">{@render clear()}</div>
+      <div class={['shrink-0', hasControls && 'hidden sm:block']}>
+        {@render clear()}
+      </div>
     {/if}
   </div>
+
+  {#if hasControls}
+    <div
+      id={panelId}
+      class="{open
+        ? 'grid'
+        : 'hidden'} col-span-2 min-w-0 grid-cols-2 items-end gap-2 border-t border-stroke pt-1.5 sm:contents"
+    >
+      {@render primary?.()}
+      {@render children?.()}
+      {#if showsClear}
+        <div class="col-span-2 sm:hidden">{@render clear()}</div>
+      {/if}
+    </div>
+  {/if}
 </div>
