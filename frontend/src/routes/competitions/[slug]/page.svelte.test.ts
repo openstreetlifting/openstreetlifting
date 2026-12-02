@@ -127,7 +127,11 @@ it('adds localized short dates when previous editions share a year', async () =>
     props: { data: repeated },
     context: new Map([[I18N_CONTEXT, new I18n(() => 'fr')]]),
   });
-  const links = page.getByRole('navigation', { name: 'Édition' }).getByRole('link');
+  const picker = page.getByRole('combobox', { name: 'Édition' });
+  await expect.element(picker).toHaveValue('current');
+  const links = page
+    .getByRole('navigation', { name: 'Édition', includeHidden: true })
+    .getByRole('link', { includeHidden: true });
   expect(links.elements().map((link) => link.textContent?.trim())).toEqual([
     '2023',
     '2025 · 29 mars',
@@ -186,12 +190,13 @@ it.each([false, true])(
 );
 
 it.each([
-  ['DCSV', true, '79.3'],
-  ['MACHBAR', true, null],
-  ['Organizer', false, '79.3'],
+  ['DCSV', 27, true, '79.3'],
+  ['MACHBAR', 27, true, null],
+  ['MACHBAR', null, false, null],
+  ['Organizer', 27, false, '79.3'],
 ])(
-  'shows age for %s results: %s, and the weight column only when a bodyweight is known',
-  async (federation, shown, bodyweight) => {
+  'shows age for %s results with age %s: %s, and the weight column only when a bodyweight is known',
+  async (federation, age, shown, bodyweight) => {
     const results = data('completed');
     results.competition.federation.name = federation;
     results.competition.categories[0].participants = [
@@ -205,7 +210,7 @@ it.each([
           country: 'DE',
           slug: 'ada-lovelace',
         },
-        age: 27,
+        age,
         bodyweight,
         rank: null,
         ris_score: null,
@@ -272,17 +277,19 @@ it('switches between division boards and lists how each division is ranked', asy
         term.nextElementSibling?.textContent?.replace(/\s+/g, ' ').trim(),
       ])
     );
-  await expect.element(page.getByText('Ranked by RIS', { exact: true })).toBeVisible();
+  await expect.element(page.getByText('Ranked by', { exact: true })).toBeVisible();
   expect(pairs()).toContainEqual([
     ['Format', expect.any(String)],
     ['Divisions', 'Open, FNSL Elite'],
   ]);
-  expect(pairs()).toContainEqual([['Men and women', 'Ranked by RIS']]);
+  expect(pairs()).toContainEqual([
+    ['Ranked by', 'RIS'],
+    ['Men and women', 'open weight'],
+  ]);
   const terms = pairs()
     .flat()
     .map(([term]) => term);
   expect(terms).not.toContain('Division');
-  expect(terms).not.toContain('Ranked by');
 });
 
 const fieldRows = () =>
@@ -291,44 +298,41 @@ const fieldRows = () =>
       term.textContent?.trim(),
       term.nextElementSibling?.textContent?.replace(/\s+/g, ' ').trim(),
     ])
-    .filter(([term]) => ['Women', 'Men', 'Men and women'].includes(term ?? ''));
+    .filter(([term]) => ['Ranked by', 'Women', 'Men', 'Men and women'].includes(term ?? ''));
 
 const field = (gender: 'M' | 'F' | 'MX', weight_class: string, rank_by: 'total' | 'ris') => ({
   category: { name: '', gender, weight_class, division: null, rank_by },
   participants: [],
 });
 
-it('states each field on one line with its rule and weight classes', async () => {
-  render(CompetitionPage, { data: data('completed') });
+it('states the rule once, then the weight classes of each field', async () => {
+  const results = data('completed');
+  results.competition.categories = [
+    field('M', '-80kg', 'total'),
+    field('F', '-57kg', 'total'),
+    field('F', '+57kg', 'total'),
+  ];
+  render(CompetitionPage, { data: results });
 
   await expect.element(page.getByRole('list', { name: "Men's weight classes" })).toBeVisible();
-  const terms = [...document.querySelectorAll('dt')].map((term) => term.textContent?.trim());
-  expect(terms).not.toContain('Ranked by');
-  expect(terms).not.toContain('Division');
   expect(fieldRows()).toEqual([
-    ['Men', expect.stringMatching(/^Ranked by total, by weight class: .80kg$/)],
+    ['Ranked by', 'Total'],
+    ['Women', '-57kg+57kg'],
+    ['Men', '-80kg'],
   ]);
 });
 
-it('lists women first and names only the rule for open fields ranked by RIS', async () => {
+it('names the rule of each field when they differ', async () => {
   const results = data('completed');
-  results.competition.categories = [field('M', '', 'ris'), field('F', '', 'ris')];
+  results.competition.categories = [field('M', '-80kg', 'total'), field('F', '', 'ris')];
   render(CompetitionPage, { data: results });
 
-  await expect.element(page.getByRole('banner').getByText('Women', { exact: true })).toBeVisible();
+  await expect.element(page.getByRole('list', { name: "Men's weight classes" })).toBeVisible();
   expect(fieldRows()).toEqual([
-    ['Women', 'Ranked by RIS'],
-    ['Men', 'Ranked by RIS'],
+    ['Ranked by', 'Women: RIS, Men: Total'],
+    ['Women', 'open weight'],
+    ['Men', '-80kg'],
   ]);
-});
-
-it('says open weight when an open field is ranked by total', async () => {
-  const results = data('completed');
-  results.competition.categories = [field('F', '', 'total')];
-  render(CompetitionPage, { data: results });
-
-  await expect.element(page.getByText('Ranked by total, open weight')).toBeVisible();
-  expect(fieldRows()).toEqual([['Women', 'Ranked by total, open weight']]);
 });
 
 type Entry = PageData['competition']['categories'][number]['participants'][number];
@@ -461,8 +465,9 @@ it("shows the organiser's score next to the places in a meet ranked by score", a
   await expect.element(page.getByRole('cell', { name: 'AESL All4 points' }).first()).toBeVisible();
   await expect.element(page.getByRole('cell', { name: '91.25' }).first()).toBeVisible();
   expect(fieldRows()).toEqual([
-    ['Women', 'Ranked by AESL All4 points, by weight class: -57kg-63kg'],
-    ['Men', 'Ranked by AESL All4 points, by weight class: -80kg'],
+    ['Ranked by', 'AESL All4 points'],
+    ['Women', '-57kg-63kg'],
+    ['Men', '-80kg'],
   ]);
 });
 
