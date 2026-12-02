@@ -94,10 +94,8 @@
       : competition.federation.name
   );
 
-  // The column follows the format the meet contested, the sort follows the data
-  // we hold, so an MPDS meet with no published bodyweight keeps an empty column.
   const ris = $derived(risProvenance(competition));
-  const risSortable = $derived(ris === 'recomputed' || ris === 'reported');
+  const risSortable = $derived(ris !== null);
 
   const classed = $derived(
     competition.categories.some(({ category }) => category.weight_class !== '')
@@ -134,8 +132,11 @@
   const boardRule = $derived<RankBy>(board[0]?.category.rank_by ?? competition.rank_by ?? 'total');
   const classSorts = $derived([
     ...(boardRule === 'total' ? [] : [{ value: 'total' as const, label: 'Total' as const }]),
-    ...contested.map((lift) => ({ value: lift.key, label: lift.label })),
+    ...(contested.length > 1
+      ? contested.map((lift) => ({ value: lift.key, label: lift.label }))
+      : []),
   ]);
+  const sortable = $derived(classSorts.length > 0 || risSortable);
   const defaultSort: ResultSort = 'place';
   const ruleMetric = $derived.by((): ResultMetric => {
     if (boardRule === 'score') return 'score';
@@ -144,7 +145,9 @@
   const sort = $derived.by((): ResultSort => {
     const requested = params.get('movement');
     if (requested === 'ris') return risSortable ? 'ris' : defaultSort;
-    return classSorts.find(({ value }) => value === requested)?.value ?? defaultSort;
+    const single = contested.length === 1 && requested === contested[0].key;
+    const target = single ? 'total' : requested;
+    return classSorts.find(({ value }) => value === target)?.value ?? defaultSort;
   });
   const sorted = $derived(sort === 'place' ? ruleMetric : sort);
 
@@ -210,7 +213,7 @@
 
   const columns = $derived<ResultColumns>({
     event,
-    ris: ris !== 'not-contested',
+    ris: risSortable,
     score: competition.score_name,
     risPublished: ris === 'reported',
     lifts: contested,
@@ -388,6 +391,31 @@
       {i18n.t('Edit competition on GitHub')}
     </Button>
   {/if}
+{/snippet}
+
+{#snippet sortControl()}
+  <SelectField
+    id="sort-by"
+    label={i18n.t('Sort by')}
+    value={sort}
+    onchange={(event) => go({ sort: event.currentTarget.value as ResultSort })}
+  >
+    <optgroup label={i18n.t('Within each category')}>
+      <option value="place">
+        {i18n.t('By {sort}', { sort: rule(boardRule) })}
+      </option>
+      {#each classSorts as option (option.value)}
+        <option value={option.value}>
+          {i18n.t('By {sort}', { sort: i18n.t(option.label) })}
+        </option>
+      {/each}
+    </optgroup>
+    {#if risSortable}
+      <optgroup label={i18n.t('All athletes together')}>
+        <option value="ris">{i18n.t('By {sort}', { sort: risLabel })}</option>
+      </optgroup>
+    {/if}
+  </SelectField>
 {/snippet}
 
 <div class={LAYOUT.page}>
@@ -578,30 +606,8 @@
           go({ q: '', sort: defaultSort });
         }}
         clearable={narrowed}
-      >
-        <SelectField
-          id="sort-by"
-          label={i18n.t('Sort by')}
-          value={sort}
-          onchange={(event) => go({ sort: event.currentTarget.value as ResultSort })}
-        >
-          <optgroup label={i18n.t('Within each category')}>
-            <option value="place">
-              {i18n.t('By {sort}', { sort: rule(boardRule) })}
-            </option>
-            {#each classSorts as option (option.value)}
-              <option value={option.value}>
-                {i18n.t('By {sort}', { sort: i18n.t(option.label) })}
-              </option>
-            {/each}
-          </optgroup>
-          {#if risSortable}
-            <optgroup label={i18n.t('All athletes together')}>
-              <option value="ris">{i18n.t('By {sort}', { sort: risLabel })}</option>
-            </optgroup>
-          {/if}
-        </SelectField>
-      </FilterBar>
+        children={sortable ? sortControl : undefined}
+      />
       {#if sort === 'ris' ? mixed.length === 0 : tables.length === 0}
         <RankingsEmpty
           embedded

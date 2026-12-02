@@ -17,27 +17,17 @@ export const RANKING_GENDERS = [
   { value: 'F', label: 'Women' },
 ] as const;
 
-/** Muscle-up, pull-up, dips and squat: the movements of an MPDS competition. */
-const MPDS_MOVEMENTS = 4;
-
 /**
- * Where a competition's RIS came from, or why it has none.
- *
- * MPDS RIS is recomputed wherever bodyweight and total are available. Shorter events use published
- * scores when the meet explicitly ranks by RIS and has no weight classes.
+ * Where a competition's RIS came from, or null when no athlete has one.
  * A meet can carry both sources and is reported when none were recomputed.
- * `not-contested` means a shorter event has no ranking RIS.
- * `not-published` means the source lacks the score or inputs required for RIS ranking.
  */
-export type RisProvenance = 'recomputed' | 'reported' | 'not-contested' | 'not-published';
+export type RisProvenance = 'recomputed' | 'reported';
 
 type RisShape = {
-  rank_by?: string | null;
-  movements: unknown[];
   categories: { participants: { ris_score?: string | null; ris_source?: string | null }[] }[];
 };
 
-export function risProvenance(competition: RisShape): RisProvenance {
+export function risProvenance(competition: RisShape): RisProvenance | null {
   let hasReported = false;
   for (const category of competition.categories) {
     for (const participant of category.participants) {
@@ -46,8 +36,5 @@ export function risProvenance(competition: RisShape): RisProvenance {
       hasReported = true;
     }
   }
-  if (hasReported) return 'reported';
-  return competition.movements.length === MPDS_MOVEMENTS || competition.rank_by === 'ris'
-    ? 'not-published'
-    : 'not-contested';
+  return hasReported ? 'reported' : null;
 }

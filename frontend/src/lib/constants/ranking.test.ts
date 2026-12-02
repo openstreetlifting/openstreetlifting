@@ -1,29 +1,19 @@
 import { expect, it } from 'vitest';
 import { risProvenance } from './ranking';
 
-const mpds = ['M', 'P', 'D', 'S'];
-
-const meet = (
-  movements: string[],
-  participants: { ris_score?: string; ris_source?: string }[]
-) => ({
-  movements,
+const meet = (participants: { ris_score?: string; ris_source?: string }[]) => ({
   categories: [{ participants }],
 });
 
 it('reads a meet as recomputed when any score was computed from a bodyweight', () => {
-  expect(risProvenance(meet(mpds, [{ ris_score: '312.45', ris_source: 'computed' }]))).toBe(
-    'recomputed'
-  );
+  expect(risProvenance(meet([{ ris_score: '312.45', ris_source: 'computed' }]))).toBe('recomputed');
 });
 
 it('reads a meet as reported only when no score in it could be recomputed', () => {
-  expect(risProvenance(meet(mpds, [{ ris_score: '300', ris_source: 'reported' }]))).toBe(
-    'reported'
-  );
+  expect(risProvenance(meet([{ ris_score: '300', ris_source: 'reported' }]))).toBe('reported');
   expect(
     risProvenance(
-      meet(mpds, [
+      meet([
         { ris_score: '300', ris_source: 'reported' },
         { ris_score: '312.45', ris_source: 'computed' },
       ])
@@ -31,17 +21,6 @@ it('reads a meet as reported only when no score in it could be recomputed', () =
   ).toBe('recomputed');
 });
 
-it('separates a shorter event from an MPDS meet with no published score', () => {
-  expect(risProvenance(meet(['P', 'D'], [{}]))).toBe('not-contested');
-  expect(risProvenance(meet(mpds, [{}, {}]))).toBe('not-published');
-});
-
-it('shows published RIS for a shorter event', () => {
-  expect(
-    risProvenance(meet(['P', 'D', 'S'], [{ ris_score: '88.84', ris_source: 'reported' }]))
-  ).toBe('reported');
-});
-
-it('marks a declared shorter RIS event as unavailable when no scores were published', () => {
-  expect(risProvenance({ ...meet(['P', 'D', 'S'], [{}]), rank_by: 'ris' })).toBe('not-published');
+it('has no provenance when no athlete has a score', () => {
+  expect(risProvenance(meet([{}, {}]))).toBeNull();
 });
