@@ -2,6 +2,7 @@ event = "MPDS"
 sources = [
     "https://api.final-rep.com/events-api/v1/events/3H4qlgACPWvupwcSDBFrTPYiZm4/statistics",
     "https://streetworkoutslovenija.si/",
+    "https://final-rep.com/ris-update-2026/",
 ]
 
 [competition]
