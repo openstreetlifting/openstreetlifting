@@ -102,11 +102,7 @@
 >
   {#snippet head()}
     <th class="{TABLE_HEAD_CELL} {FROZEN_HEAD_CELL} {FROZEN_RANK} text-secondary">
-      {#if columns.field}
-        <RankHeader />
-      {:else}
-        {i18n.t('Place')}
-      {/if}
+      <RankHeader label={columns.field ? 'Rank' : 'Place'} />
     </th>
     <th
       class="{TABLE_HEAD_CELL} {FROZEN_HEAD_CELL} {FROZEN_ATHLETE} {ATHLETE_COLUMN_FILL} text-secondary"

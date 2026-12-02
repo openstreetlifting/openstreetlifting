@@ -28,7 +28,7 @@
   import { resolve } from '$app/paths';
   import type { ResolvedPathname } from '$app/types';
   import { page } from '$app/state';
-  import { afterNavigate } from '$app/navigation';
+  import { afterNavigate, goto } from '$app/navigation';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import {
     formatLongDate,
@@ -226,7 +226,11 @@
     ),
     field: sort === 'ris',
     classed,
-    age: AGE_FEDERATIONS.has(competition.federation.name),
+    age:
+      AGE_FEDERATIONS.has(competition.federation.name) &&
+      competition.categories.some(({ participants }) =>
+        participants.some(({ age }) => age != null)
+      ),
     weight: competition.categories.some(({ participants }) =>
       participants.some(({ bodyweight }) => bodyweight != null)
     ),
@@ -299,6 +303,8 @@
     });
   });
 
+  const editionsCollapse = $derived(editions.length > 3);
+
   const location = $derived(formatLocation(competition.city, competition.region));
   const place = $derived([competition.venue, location].filter(Boolean).join(', '));
   // A class can appear in several divisions but only needs to be listed once per sex.
@@ -309,10 +315,15 @@
   );
   const rule = (rankBy: RankBy) =>
     rankBy === 'ris' ? 'RIS' : (rankBy === 'score' && competition.score_name) || i18n.t('Total');
-  const ruleInline = (rankBy: RankBy) =>
-    rankBy === 'ris' ? 'RIS' : (rankBy === 'score' && competition.score_name) || i18n.t('total');
   const who = (gender: ContestGroup['gender']) =>
     i18n.t(({ M: 'Men', F: 'Women', MX: 'Men and women' } as const)[gender]);
+  const rankedBy = (groups: ContestGroup[]) => {
+    const name = ({ rankBy }: ContestGroup) => (rankBy ? rule(rankBy) : '—');
+    const [first, ...others] = groups.map(name);
+    return others.every((other) => other === first)
+      ? first
+      : groups.map((group) => `${who(group.gender)}: ${name(group)}`).join(', ');
+  };
   const risLabel = $derived(
     ris === 'reported' || !page.data.risEdition ? 'RIS' : `RIS ${page.data.risEdition}`
   );
@@ -344,32 +355,24 @@
 />
 
 {#snippet rules(division: DivisionSummary)}
+  <Detail label={i18n.t('Ranked by')}>{rankedBy(division.groups)}</Detail>
   {#each division.groups as group (group.gender)}
-    {@const rankedBy = group.rankBy ? ruleInline(group.rankBy) : '—'}
-    <Detail label={who(group.gender)} class="flex flex-wrap gap-x-3 gap-y-1">
-      {#if group.classes.length > 0}
-        <span>{i18n.t('Ranked by {rule}, by weight class:', { rule: rankedBy })}</span>
-        <span
-          class="contents"
-          role="list"
-          aria-label={i18n.t("{category}'s weight classes", { category: who(group.gender) })}
-        >
-          {#each group.classes as weightClass (weightClass)}
-            <span role="listitem" class="whitespace-nowrap tabular-nums">
-              {weights.category(weightClass, i18n.locale)}
-            </span>
-          {/each}
-          {#if group.allWeights}
-            <span role="listitem" class="whitespace-nowrap">{i18n.t('open weight')}</span>
-          {/if}
-        </span>
-      {:else if group.rankBy === 'total'}
-        {i18n.t('Ranked by {rule}, open weight', { rule: rankedBy })}
-      {:else if group.rankBy}
-        {i18n.t('Ranked by {rule}', { rule: rankedBy })}
-      {:else}
-        {rankedBy}
-      {/if}
+    <Detail label={who(group.gender)}>
+      <ul
+        class="flex flex-wrap gap-x-3 gap-y-1"
+        aria-label={i18n.t("{category}'s weight classes", { category: who(group.gender) })}
+      >
+        {#each group.classes as weightClass (weightClass)}
+          <li class="whitespace-nowrap tabular-nums">
+            {weights.category(weightClass, i18n.locale)}
+          </li>
+        {/each}
+        {#if group.allWeights}
+          <li class={['whitespace-nowrap', group.classes.length === 0 && 'first-letter:uppercase']}>
+            {i18n.t('open weight')}
+          </li>
+        {/if}
+      </ul>
     </Detail>
   {/each}
 {/snippet}
@@ -408,7 +411,19 @@
     {#if editions.length > 1}
       <DetailList class="mt-4">
         <Detail label={i18n.t('Edition')} labelId="edition-label" labelClass="self-center">
-          <nav aria-labelledby="edition-label">
+          {#if editionsCollapse}
+            <SelectField
+              class="sm:hidden"
+              label={i18n.t('Edition')}
+              value={competition.slug}
+              onchange={(event) => goto(resultsHref(event.currentTarget.value))}
+            >
+              {#each editions as edition (edition.slug)}
+                <option value={edition.slug}>{edition.label}</option>
+              {/each}
+            </SelectField>
+          {/if}
+          <nav aria-labelledby="edition-label" class={editionsCollapse ? 'max-sm:hidden' : ''}>
             <SegmentedControl
               items={editions}
               key={(edition) => edition.slug}
