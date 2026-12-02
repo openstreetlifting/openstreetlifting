@@ -1,0 +1,19 @@
+event = "MPDS"
+sources = [
+    "https://api.final-rep.com/events-api/v1/events/3H4qlgACPWvupwcSDBFrTPYiZm4/statistics",
+    "https://streetworkoutslovenija.si/",
+    "https://final-rep.com/ris-update-2026/",
+]
+
+[competition]
+name = "Balkan Championship"
+start_date = "2026-11-29"
+city = "Kranj"
+venue = "Mega center Kranj"
+country = "SI"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "Street Workout Slovenija"
+country = "SI"
