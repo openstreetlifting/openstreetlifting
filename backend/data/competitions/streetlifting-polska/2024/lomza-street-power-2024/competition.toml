@@ -1,5 +1,8 @@
 event = "M"
-sources = ["https://www.instagram.com/p/DAEXspQMDze/"]
+sources = [
+    "https://docs.google.com/spreadsheets/d/1KtIFduz0gjleSfQgpbJIwsHm6ifZfLbA/edit?gid=710695198#gid=710695198",
+    "https://www.instagram.com/p/DAEXspQMDze/",
+]
 
 [competition]
 name = "Łomża Street Power VII"
