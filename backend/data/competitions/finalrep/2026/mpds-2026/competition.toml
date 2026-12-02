@@ -1,0 +1,19 @@
+event = "MPDS"
+sources = [
+    "https://api.final-rep.com/events-api/v1/events/3J61hIm5DaZi2jpGWcILEcyandI/statistics",
+    "https://www.facebook.com/119338551134050/",
+    "https://final-rep.com/ris-update-2026/",
+]
+
+[competition]
+name = "MPDS"
+start_date = "2026-11-29"
+city = "Ho Chi Minh City"
+venue = "Sept Strength Club"
+country = "VN"
+status = "completed"
+rank_by = "ris"
+
+[federation]
+name = "FinalRep"
+country = "DE"
