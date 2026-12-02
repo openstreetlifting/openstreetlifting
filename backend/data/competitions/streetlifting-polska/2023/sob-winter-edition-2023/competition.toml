@@ -9,6 +9,7 @@ name = "SOB Winter Edition"
 start_date = "2023-02-26"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

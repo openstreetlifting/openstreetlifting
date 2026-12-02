@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "https://sthlmsthenics.se/results/",
+    "Sthlmsthenics results page",
     "https://calibase.org/competitions/streetlifting-nordic-8pis6kf8/",
 ]
 
@@ -12,6 +12,7 @@ city = "Nacka"
 region = "Stockholm County"
 country = "SE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Streetlifting Nordic"

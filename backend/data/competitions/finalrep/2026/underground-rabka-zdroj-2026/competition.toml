@@ -1,8 +1,7 @@
 event = "MPDS"
 sources = [
-    "https://api.final-rep.com/events-api/v1/events/3DnubIXkCOIaTXeewgkKWrtFgE0/statistics",
+    "https://app.final-rep.com/#/events/statistics/3DnubIXkCOIaTXeewgkKWrtFgE0",
     "https://final-rep.com/ris-update-2026/",
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
     "https://final-rep.com/event-calendar/",
 ]
 

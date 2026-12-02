@@ -1,11 +1,12 @@
 event = "MPDS"
-sources = ["FinalRep app, /events-api/v1/events/{id}/statistics"]
+sources = ["FinalRep app"]
 
 [competition]
 name = "Indonesia Underground"
 start_date = "2026-01-24"
 country = "ID"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Asosiasi Kalistenik dan Streetworkout Indonesia"

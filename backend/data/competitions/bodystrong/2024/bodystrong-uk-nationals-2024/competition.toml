@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
 ]
 
@@ -11,6 +11,7 @@ start_date = "2024-06-15"
 end_date = "2024-06-16"
 country = "GB"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Bodystrong"

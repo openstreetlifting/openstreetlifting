@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
     "Contributor confirmed Olivia Bjurling is Swedish on 2026-10-07",
 ]
@@ -12,6 +12,7 @@ start_date = "2026-06-06"
 end_date = "2026-06-07"
 country = "GB"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Bodystrong"

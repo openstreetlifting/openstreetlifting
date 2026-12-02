@@ -10,6 +10,8 @@ series = "aesl-gods-battles-all4"
 start_date = "2024-11-23"
 country = "ES"
 status = "completed"
+rank_by = "score"
+score_name = "AESL All4 points"
 
 [federation]
 name = "Asociación Española de Streetlifting"

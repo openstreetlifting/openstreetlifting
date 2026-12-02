@@ -7,6 +7,7 @@ start_date = "2027-03-20"
 end_date = "2027-03-21"
 country = "FR"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

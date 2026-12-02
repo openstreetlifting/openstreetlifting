@@ -12,6 +12,7 @@ city = "Halle (Westfalen)"
 region = "Nordrhein-Westfalen"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "DCSV"

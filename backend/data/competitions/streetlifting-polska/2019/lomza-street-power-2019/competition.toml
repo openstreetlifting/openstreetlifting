@@ -8,6 +8,7 @@ start_date = "2019-09-01"
 city = "Łomża"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

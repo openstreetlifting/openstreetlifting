@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
 ]
 
@@ -13,6 +13,7 @@ city = "Montgeron"
 region = "Île-de-France"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Ace Squad"

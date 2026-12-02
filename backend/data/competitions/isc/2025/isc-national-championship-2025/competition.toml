@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
     "https://final-rep.com/indianopen25/",
 ]
@@ -13,6 +13,7 @@ venue = "ISC Malad"
 region = "Maharashtra"
 country = "IN"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "ISC"

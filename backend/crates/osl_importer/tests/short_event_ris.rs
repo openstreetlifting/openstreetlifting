@@ -2,7 +2,7 @@ use osl_db::filter::Filters;
 use osl_db::params::{RankingFilter, RankingMovement, SortDirection};
 use osl_db::repository::{competition::CompetitionRepository, ranking::RankingRepository};
 use osl_domain::{AthleteStatus, Gender, Movement, RankBy};
-use osl_importer::canonical::{models::CanonicalFormat, validator::CanonicalValidator};
+use osl_importer::canonical::models::CanonicalFormat;
 use rust_decimal::Decimal;
 use sqlx::PgPool;
 
@@ -31,7 +31,7 @@ fn underground() -> CanonicalFormat {
     category.weight_class_slug = None;
     let mut canonical = common::competition("underground", vec![category]);
     canonical.movements = vec![Movement::PullUp, Movement::Dips, Movement::Squat];
-    canonical.competition.rank_by = Some(RankBy::Ris);
+    canonical.competition.rank_by = RankBy::Ris;
     for athlete in &mut canonical.categories[0].athletes {
         if athlete.total.is_none() {
             athlete.total = athlete.total_from_lifts(&canonical.movements);
@@ -51,7 +51,7 @@ fn rejects_weight_classes_for_short_ris_events() {
         canonical.movements = movements;
         canonical.categories[0].athletes.truncate(1);
         canonical.categories[0].athletes[0].lifts.clear();
-        CanonicalValidator::validate(&canonical).unwrap();
+        common::validate(&canonical).unwrap();
         for (min, max) in [
             (None, Some(common::decimal("80"))),
             (Some(common::decimal("101")), None),
@@ -60,14 +60,12 @@ fn rejects_weight_classes_for_short_ris_events() {
             classed.weight_class_min = min;
             classed.weight_class_max = max;
             canonical.categories.push(classed);
-            let error = CanonicalValidator::validate(&canonical)
-                .unwrap_err()
-                .to_string();
+            let error = common::validate(&canonical).unwrap_err().to_string();
             assert!(error.contains("no weight classes"), "{error}");
             canonical.categories.pop();
         }
         canonical.categories[0].weight_class_slug = Some(osl_domain::WeightClassSlug::M80);
-        assert!(CanonicalValidator::validate(&canonical).is_err());
+        assert!(common::validate(&canonical).is_err());
     }
 }
 
@@ -82,7 +80,7 @@ fn accepts_grouped_short_ris_events() {
     for category in &mut canonical.categories {
         category.division = Some("Open".into());
     }
-    let report = CanonicalValidator::validate(&canonical).unwrap();
+    let report = common::validate(&canonical).unwrap();
     assert!(
         report
             .warnings
@@ -90,13 +88,13 @@ fn accepts_grouped_short_ris_events() {
             .any(|warning| warning.contains("no published RIS"))
     );
     canonical.categories[1].gender = Gender::Mx;
-    CanonicalValidator::validate(&canonical).unwrap();
+    common::validate(&canonical).unwrap();
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]
 async fn preserves_reported_scores_when_recomputing_short_events(pool: PgPool) {
     let canonical = underground();
-    CanonicalValidator::validate(&canonical).unwrap();
+    common::validate(&canonical).unwrap();
     common::import(&pool, canonical).await;
     osl_db::services::ris_computation::recompute_all_ris(&pool)
         .await
@@ -174,7 +172,7 @@ async fn excludes_short_events_from_full_event_standings(pool: PgPool) {
 async fn clears_short_scores_when_rank_by_changes(pool: PgPool) {
     common::import(&pool, underground()).await;
     let mut canonical = underground();
-    canonical.competition.rank_by = Some(RankBy::Total);
+    canonical.competition.rank_by = RankBy::Total;
     common::import(&pool, canonical).await;
     let rows: Vec<(Option<Decimal>, Option<Decimal>)> =
         sqlx::query_as("SELECT reported_ris_score, ris_score FROM competition_participants")

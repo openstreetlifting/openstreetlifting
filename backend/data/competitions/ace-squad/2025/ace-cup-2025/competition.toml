@@ -1,5 +1,5 @@
 event = "MPDS"
-sources = ["FinalRep app, /events-api/v1/events/{id}/statistics"]
+sources = ["FinalRep app"]
 
 [competition]
 name = "Ace Cup"
@@ -7,6 +7,7 @@ series = "ace-squad-ace-cup"
 start_date = "2025-04-26"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Ace Squad"

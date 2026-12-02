@@ -9,6 +9,7 @@ name = "SOB Winter Frostbite"
 start_date = "2024-03-03"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

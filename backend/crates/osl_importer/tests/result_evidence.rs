@@ -1,8 +1,5 @@
 use osl_domain::{AthleteStatus, Movement};
-use osl_importer::canonical::{
-    models::{AttemptData, LiftData},
-    validator::CanonicalValidator,
-};
+use osl_importer::canonical::models::{AttemptData, LiftData};
 use sqlx::PgPool;
 
 mod common;
@@ -26,7 +23,7 @@ fn rejects_invalid_evidence_when_disqualified() {
             best_lift: best.map(common::decimal),
         });
         assert!(
-            CanonicalValidator::validate(&common::competition(
+            common::validate(&common::competition(
                 "invalid",
                 vec![common::men_80(vec![athlete])]
             ))
@@ -41,7 +38,7 @@ fn accepts_only_zero_scores_for_no_shows() {
         let mut athlete = common::no_show(common::athlete("Absent", "Lifter"), None);
         athlete.reported_ris = score.map(common::decimal);
         assert_eq!(
-            CanonicalValidator::validate(&common::competition(
+            common::validate(&common::competition(
                 "no-show",
                 vec![common::men_80(vec![athlete])]
             ))

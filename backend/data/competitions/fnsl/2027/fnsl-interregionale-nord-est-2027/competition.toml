@@ -9,6 +9,7 @@ city = "Mulhouse"
 region = "Grand Est"
 country = "FR"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

@@ -9,6 +9,7 @@ name = "Finale Nazionale Street 3"
 start_date = "2025-11-02"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

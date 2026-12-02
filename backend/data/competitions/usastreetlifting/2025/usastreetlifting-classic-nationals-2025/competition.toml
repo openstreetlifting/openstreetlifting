@@ -8,6 +8,7 @@ start_date = "2025-11-23"
 region = "Pennsylvania"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

@@ -57,6 +57,7 @@ pub struct ParticipantDetail {
     pub rank: Option<i32>,
     pub ris_score: Option<Decimal>,
     pub ris_source: Option<RisSource>,
+    pub reported_score: Option<Decimal>,
     pub status: AthleteStatus,
     pub status_reason: Option<String>,
     pub lifts: Vec<LiftDetail>,

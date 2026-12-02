@@ -12,6 +12,7 @@ city = "Angers"
 region = "Pays de la Loire"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

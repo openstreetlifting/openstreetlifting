@@ -303,7 +303,7 @@ impl<'a> AthleteRepository<'a> {
                 COALESCE(cp.category_gender, wc.gender, a.gender) as "category_gender!: Gender",
                 wc.min_kg as weight_class_min,
                 wc.max_kg as weight_class_max,
-                placed.rank as "rank?",
+                cp.place::int as "rank?",
                 cp.total as "total: Decimal",
                 total_mark.mark as "total_record?: RecordMark",
                 cp.ris_score,
@@ -347,10 +347,9 @@ impl<'a> AthleteRepository<'a> {
             LEFT JOIN record_marks total_mark
                 ON total_mark.participant_id = cp.participant_id AND total_mark.movement_name = 'Total'
             LEFT JOIN movements m ON m.name = l.movement_name
-            LEFT JOIN participant_standings placed ON placed.participant_id = cp.participant_id
             WHERE cp.athlete_id = $1
             GROUP BY c.competition_id, c.name, c.slug, c.start_date, c.event_code, d.name,
-                     COALESCE(cp.category_gender, wc.gender, a.gender), wc.min_kg, wc.max_kg, placed.rank,
+                     COALESCE(cp.category_gender, wc.gender, a.gender), wc.min_kg, wc.max_kg, cp.place,
                      cp.ris_score, cp.ris_source, cp.status, cp.total, total_mark.mark
             ORDER BY c.start_date DESC NULLS LAST
             "#,

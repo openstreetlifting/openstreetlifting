@@ -48,6 +48,9 @@ pub struct CompetitionResponse {
     /// Metric the competition ranks on.
     #[schema(required = true)]
     pub rank_by: Option<osl_domain::RankBy>,
+    /// Name of the organiser's score when a contest ranks by `score`.
+    #[schema(required = true)]
+    pub score_name: Option<String>,
     /// Unique identifier for the organising federation.
     pub federation_id: Uuid,
     /// City.
@@ -188,6 +191,9 @@ pub struct ParticipantDetail {
     /// Origin of the RIS.
     #[schema(required = true)]
     pub ris_source: Option<RisSource>,
+    /// The organiser's published score, in contests ranked by `score`.
+    #[schema(required = true)]
+    pub reported_score: Option<rust_decimal::Decimal>,
     /// Participation status.
     pub status: AthleteStatus,
     /// Published reason for the status.
@@ -257,6 +263,7 @@ impl From<CompetitionRow> for CompetitionResponse {
             slug: comp.slug,
             status: comp.status,
             rank_by: comp.rank_by,
+            score_name: comp.score_name,
             federation_id: comp.federation_id,
             city: comp.city,
             venue: comp.venue,
@@ -371,6 +378,7 @@ impl From<DbParticipantDetail> for ParticipantDetail {
             rank: participant.rank,
             ris_score: participant.ris_score,
             ris_source: participant.ris_source,
+            reported_score: participant.reported_score,
             status: participant.status,
             status_reason: participant.status_reason,
             lifts: participant.lifts.into_iter().map(Into::into).collect(),

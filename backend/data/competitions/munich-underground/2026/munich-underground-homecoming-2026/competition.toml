@@ -1,5 +1,5 @@
 event = "MPDS"
-sources = ["FinalRep app, /events-api/v1/events/{id}/statistics"]
+sources = ["FinalRep app"]
 
 [competition]
 name = "Underground Munich Homecoming"
@@ -9,6 +9,7 @@ city = "Munich"
 region = "Bayern"
 country = "DE"
 status = "completed"
+rank_by = "ris"
 
 [federation]
 name = "Munich Underground"

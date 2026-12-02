@@ -15,6 +15,7 @@ venue = "Espace Jean Ferrat"
 region = "Île-de-France"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

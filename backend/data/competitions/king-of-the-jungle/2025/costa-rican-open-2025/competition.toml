@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
     "https://final-rep.com/costaricanopen25/",
 ]
@@ -15,6 +15,7 @@ venue = "MC Gym Training Center"
 region = "San José"
 country = "CR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "King of the Jungle"

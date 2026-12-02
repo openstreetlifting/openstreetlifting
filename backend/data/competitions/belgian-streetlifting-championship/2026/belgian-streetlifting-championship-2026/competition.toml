@@ -1,7 +1,7 @@
 event = "MPDS"
 sources = [
     "https://www.instagram.com/p/DZ0BlyAsppv/",
-    "FinalRep app, /events-api/v1/events/3K30CsQla9ZCLNMP4hqGgX5Oa4F/statistics",
+    "https://app.final-rep.com/#/events/statistics/3K30CsQla9ZCLNMP4hqGgX5Oa4F",
 ]
 
 [competition]
@@ -13,6 +13,7 @@ city = "Auderghem"
 venue = "Club Akuma 2.0"
 country = "BE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Belgian Streetlifting Championship"

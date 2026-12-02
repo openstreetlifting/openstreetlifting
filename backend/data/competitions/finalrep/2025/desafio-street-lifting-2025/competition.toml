@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
     "https://final-rep.com/dsl-2025-becomes-an-international-milestone-for-venezuelan-streetlifting/",
 ]
@@ -13,6 +13,7 @@ city = "Caracas"
 venue = "Plaza Las Américas"
 country = "VE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

@@ -72,6 +72,7 @@ const result = (overrides: Partial<Participant> = {}): Participant => ({
   total_record: null,
   ris_score: null,
   ris_source: null,
+  reported_score: null,
   status: 'competed',
   status_reason: null,
   lifts: [],
@@ -109,67 +110,63 @@ const lifter = (id: string, overrides: Partial<Participant> = {}) =>
 const ids = (rows: { participant: Participant; rank: number | null }[]) =>
   rows.map(({ participant, rank }) => [participant.athlete.athlete_id, rank]);
 
-it('ranks by the chosen metric, lighter first on equal totals, and leaves the rest unranked', () => {
-  const category = {
-    name: '',
-    division: null,
-    gender: 'M',
-    weight_class: '-80kg',
-    rank_by: 'total',
-  } as const;
-  const entries = [
-    lifter('dq', { status: 'disqualified', total: null }),
-    lifter('heavy', { total: '300', bodyweight: '79.5' }),
-    lifter('ns', { status: 'no_show', total: null }),
-    lifter('bombed', { total: null }),
-    lifter('light', { total: '300', bodyweight: '72' }),
-    lifter('top', { total: '320' }),
-  ].map((participant) => ({ participant, category }));
+const menU80 = {
+  name: '',
+  division: null,
+  gender: 'M',
+  weight_class: '-80kg',
+  rank_by: 'total',
+} as const;
 
-  expect(ids(rankResults(entries, 'total'))).toEqual([
+it('lists the imported places in order, ties lighter first, and the unplaced last', () => {
+  const entries = [
+    lifter('dq', { rank: null, status: 'disqualified', total: null }),
+    lifter('heavy', { rank: 2, total: '300', bodyweight: '79.5' }),
+    lifter('ns', { rank: null, status: 'no_show', total: null }),
+    lifter('bombed', { rank: null, total: null }),
+    lifter('light', { rank: 2, total: '300', bodyweight: '72' }),
+    lifter('top', { rank: 1, total: '320' }),
+  ].map((participant) => ({ participant, category: menU80 }));
+
+  expect(ids(rankResults(entries, 'place'))).toEqual([
     ['top', 1],
     ['light', 2],
-    ['heavy', 3],
+    ['heavy', 2],
     ['bombed', null],
     ['dq', null],
     ['ns', null],
   ]);
 });
 
-it('ranks unplaced lifters by RIS too, with a missing score at the bottom', () => {
-  const category = {
-    name: '',
-    division: null,
-    gender: 'F',
-    weight_class: '',
-    rank_by: 'ris',
-  } as const;
+it('sorts by another metric but keeps showing the imported place', () => {
   const entries = [
-    lifter('low', { ris_score: '40' }),
-    lifter('none', { ris_score: null }),
-    lifter('high', { ris_score: '90' }),
-  ].map((participant) => ({ participant, category }));
+    lifter('winner', { rank: 1, total: '300' }),
+    lifter('runner-up', { rank: 2, total: '320' }),
+    lifter('bombed', { rank: null, total: null }),
+  ].map((participant) => ({ participant, category: menU80 }));
 
-  expect(ids(rankResults(entries, 'ris'))).toEqual([
-    ['high', 1],
-    ['low', 2],
-    ['none', null],
+  expect(ids(rankResults(entries, 'total'))).toEqual([
+    ['runner-up', 2],
+    ['winner', 1],
+    ['bombed', null],
   ]);
 });
 
-it('lists one table per contest, women light to heavy before men, each ranked from 1', () => {
+it('lists one table per contest, women light to heavy before men, each in its imported places', () => {
   const field = (gender: 'M' | 'F', weight_class: string, ...totals: string[]): CategoryDetail => ({
     category: { name: '', division: null, gender, weight_class, rank_by: 'total' },
-    participants: totals.map((total) => lifter(`${gender}${weight_class}${total}`, { total })),
+    participants: totals.map((total, index) =>
+      lifter(`${gender}${weight_class}${total}`, { total, rank: index + 1 })
+    ),
   });
   const tables = resultTables(
     [
       field('M', '+80kg', '300'),
       field('F', '-63kg', '150'),
-      field('M', '-80kg', '280', '290'),
+      field('M', '-80kg', '290', '280'),
       field('F', '-57kg', '140'),
     ],
-    'total'
+    'place'
   );
 
   expect(tables.map(({ category }) => `${category.gender}${category.weight_class}`)).toEqual([
@@ -184,7 +181,7 @@ it('lists one table per contest, women light to heavy before men, each ranked fr
   ]);
 });
 
-it('ranks every contest together on one RIS board', () => {
+it('numbers the RIS board by position, apart from each contest place', () => {
   const field = (gender: 'M' | 'F', ris: string): CategoryDetail => ({
     category: { name: '', division: null, gender, weight_class: '', rank_by: 'ris' },
     participants: [lifter(gender, { ris_score: ris })],

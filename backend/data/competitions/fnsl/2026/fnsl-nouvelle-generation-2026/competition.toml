@@ -13,6 +13,7 @@ venue = "Gymnase Maurice Baquet"
 region = "Île-de-France"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

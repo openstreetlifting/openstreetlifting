@@ -23,7 +23,7 @@ impl Workspace {
             .join(&canonical.competition.slug);
         std::fs::create_dir_all(&directory).unwrap();
         let mut canonical = canonical.clone();
-        osl_importer::canonical::format::prepare(&mut canonical).unwrap();
+        common::prepare(&mut canonical).unwrap();
         store::write(&directory, &canonical).unwrap();
         directory
     }

@@ -8,6 +8,7 @@ start_date = "2025-04-27"
 region = "Maryland"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

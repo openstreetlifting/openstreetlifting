@@ -9,7 +9,7 @@ When a text fetch returns only the cover (`og:image` always shows it), use headl
 3. Instagram preloads neighbours: take the image inside the carousel viewport, wait for `complete` and nonzero `naturalWidth`, then download its `currentSrc` and screenshot it.
 4. Keep captures and a slide-to-file manifest outside the repo. Read the caption and every slide; deduplicate athletes repeated across summary and category tables.
 
-Cite the post URL, not CDN URLs, which expire. The post date is not the competition date. Report anomalies such as RIS cells repeating totals or bodyweights above the class.
+Cite the post URL, not CDN URLs, which expire. Cite only links anyone can open: a public page, never an API endpoint, a signed URL or a page behind a login; describe the source in words when no such link exists. The post date is not the competition date. Report anomalies such as RIS cells repeating totals or bodyweights above the class.
 
 ## FinalRep screenshots
 
@@ -22,7 +22,7 @@ One weight class per image; sex and class come from the header (`Female -52kg`).
 | Red | Failure |
 | All red in a movement, pink row, `Dis` | Bomb-out |
 
-Zoom in to tell quarter kilos apart (`26.25` vs `26.75`). A grey globe means unknown country. Ask for truncated names. Printed placings can disagree with totals; reconcile bests against the total, since the importer computes placing.
+Zoom in to tell quarter kilos apart (`26.25` vs `26.75`). A grey globe means unknown country. Ask for truncated names. Copy the printed placings. When one disagrees with the totals, reconcile bests against the total, then report the contradiction the import raises.
 
 ## Third-party aggregators
 

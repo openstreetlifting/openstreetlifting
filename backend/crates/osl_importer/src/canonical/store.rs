@@ -3,8 +3,8 @@ use std::path::{Path, PathBuf};
 use std::str::FromStr;
 
 use osl_domain::{
-    Age, AthleteStatus, CountryCode, Edition, Gender, Movement, WeightClass, WeightClassSlug,
-    event, slugify,
+    Age, AthleteStatus, CountryCode, Edition, Gender, Movement, Place, WeightClass,
+    WeightClassSlug, event, slugify,
 };
 use rust_decimal::Decimal;
 
@@ -283,6 +283,8 @@ fn read_entry(
 
     let reported_ris = entries::parse_decimal(columns.get(record, entries::REPORTED_RIS))
         .map_err(|e| format!("{}: {e}", entries::REPORTED_RIS))?;
+    let reported_score = entries::parse_decimal(columns.get(record, entries::REPORTED_SCORE))
+        .map_err(|e| format!("{}: {e}", entries::REPORTED_SCORE))?;
     let bodyweight_source = optional(columns, record, entries::BODYWEIGHT_SOURCE)
         .map(|source| source.parse())
         .transpose()?;
@@ -314,6 +316,10 @@ fn read_entry(
         reported_ris_edition,
         total: entries::parse_decimal(columns.get(record, entries::TOTAL))
             .map_err(|e| format!("{}: {e}", entries::TOTAL))?,
+        reported_score,
+        place: optional(columns, record, entries::PLACE)
+            .map(|raw| Place::parse(&raw))
+            .transpose()?,
         status,
         status_reason: optional(columns, record, entries::STATUS_REASON),
         lifts: read_lifts(columns, record, movements)?,
@@ -414,6 +420,11 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
             .iter()
             .flat_map(|c| &c.athletes)
             .any(|athlete| athlete.age.is_some()),
+        reported_scores: canonical
+            .categories
+            .iter()
+            .flat_map(|c| &c.athletes)
+            .any(|athlete| athlete.reported_score.is_some()),
     };
 
     writer
@@ -452,6 +463,7 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
                 entries::render_decimal(athlete.bodyweight),
                 entries::render_decimal(athlete.reported_ris),
                 entries::render_decimal(athlete.total),
+                athlete.place.map_or_default(|place| place.to_string()),
                 athlete.status.as_str().to_string(),
                 athlete.status_reason.clone().unwrap_or_default(),
             ]);
@@ -475,6 +487,9 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
             }
             if layout.ages {
                 row.push(athlete.age.map_or_default(|age| age.to_string()));
+            }
+            if layout.reported_scores {
+                row.push(entries::render_decimal(athlete.reported_score));
             }
 
             for movement in Movement::ALL {
@@ -653,6 +668,21 @@ mod tests {
         let (_, _, weight_class, _) = entry(entries::Layout::default(), &cells).unwrap();
 
         assert_eq!(weight_class, None);
+    }
+
+    #[test]
+    fn reads_places() {
+        let layout = entries::Layout::default();
+        let mut cells = NAMED.to_vec();
+        cells.push((entries::PLACE, "2"));
+        let (_, _, _, athlete) = entry(layout, &cells).unwrap();
+        assert_eq!(athlete.place.map(Place::get), Some(2));
+
+        for invalid in ["0", "-1", "first", "1.5"] {
+            let mut cells = NAMED.to_vec();
+            cells.push((entries::PLACE, invalid));
+            assert!(entry(layout, &cells).is_err(), "{invalid}");
+        }
     }
 
     #[test]

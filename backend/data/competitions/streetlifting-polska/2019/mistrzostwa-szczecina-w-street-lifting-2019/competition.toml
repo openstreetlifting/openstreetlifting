@@ -7,6 +7,7 @@ start_date = "2019-11-10"
 city = "Szczecin"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

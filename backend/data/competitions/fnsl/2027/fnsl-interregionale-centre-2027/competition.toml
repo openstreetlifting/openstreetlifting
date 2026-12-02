@@ -8,6 +8,7 @@ end_date = "2027-05-16"
 city = "Tremblay"
 country = "FR"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

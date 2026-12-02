@@ -12,6 +12,7 @@ city = "München"
 region = "Bayern"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "DCSV"

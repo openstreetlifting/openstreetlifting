@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/world-championship/",
 ]
 
@@ -13,6 +13,7 @@ city = "Cologne"
 region = "Nordrhein-Westfalen"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

@@ -9,6 +9,7 @@ city = "Lille"
 region = "Hauts-de-France"
 country = "FR"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

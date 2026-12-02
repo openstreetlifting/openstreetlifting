@@ -10,6 +10,7 @@ pub struct CompetitionRow {
     pub slug: String,
     pub status: CompetitionStatus,
     pub rank_by: Option<osl_domain::RankBy>,
+    pub score_name: Option<String>,
     pub federation_id: Uuid,
     pub city: Option<String>,
     pub venue: Option<String>,

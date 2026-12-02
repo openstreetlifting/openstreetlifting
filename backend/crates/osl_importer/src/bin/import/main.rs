@@ -51,15 +51,7 @@ async fn run(cli: Cli) -> Result<()> {
         } => {
             let database_url = optional_database_url(cli.database_url.as_deref(), dry_run)?;
             let privacy = import_privacy(&cli.privacy_file, skip_privacy_check)?;
-            handle_competitions(
-                &paths,
-                dry_run,
-                prune,
-                database_url,
-                privacy.as_ref(),
-                cli.verbose,
-            )
-            .await?;
+            handle_competitions(&paths, dry_run, prune, database_url, privacy.as_ref()).await?;
         }
         Commands::Redact {
             name,
@@ -428,7 +420,6 @@ async fn handle_competitions(
     prune: bool,
     database_url: Option<&str>,
     privacy: Option<&PrivacyList>,
-    verbose: bool,
 ) -> Result<()> {
     let competitions = competition_directories(directories)?;
     validate_competition_slugs(&competitions)?;
@@ -440,7 +431,7 @@ async fn handle_competitions(
     let mut failures = 0;
     let mut warnings = 0;
     for directory in &competitions {
-        match read_competition(directory, privacy, verbose) {
+        match read_competition(directory, privacy) {
             Ok((canonical, competition_warnings)) => {
                 warnings += competition_warnings;
                 prepared.push(canonical);
@@ -516,7 +507,6 @@ fn report_prune(plan: &SyncPlan) {
 fn read_competition(
     directory: &Path,
     privacy: Option<&PrivacyList>,
-    verbose: bool,
 ) -> Result<(osl_importer::canonical::models::CanonicalFormat, usize)> {
     let canonical = store::read(directory)?;
     store::check_location(directory, &canonical)?;
@@ -525,7 +515,7 @@ fn read_competition(
     }
     let report = CanonicalValidator::validate(&canonical)?;
     report.log_warnings(&canonical.competition.slug);
-    if verbose && std::env::var("LOG_FORMAT").as_deref() != Ok("json") {
+    if std::env::var("LOG_FORMAT").as_deref() != Ok("json") {
         for warning in &report.warnings {
             eprintln!("{warning}");
         }

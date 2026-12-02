@@ -45,8 +45,10 @@ pub struct CompetitionSection {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<CompetitionStatus>,
 
+    pub rank_by: RankBy,
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rank_by: Option<RankBy>,
+    pub score_name: Option<String>,
 
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub divisions: BTreeMap<String, DivisionSection>,
@@ -74,6 +76,7 @@ impl CompetitionSection {
             country: self.country,
             status: self.status,
             rank_by: self.rank_by,
+            score_name: self.score_name,
             divisions: self
                 .divisions
                 .into_iter()
@@ -96,6 +99,7 @@ impl CompetitionSection {
             country: competition.country,
             status: competition.status,
             rank_by: competition.rank_by,
+            score_name: competition.score_name.clone(),
             divisions: competition
                 .divisions
                 .iter()
@@ -118,6 +122,7 @@ start_date = "2026-05-15"
 end_date = "2026-05-17"
 city = "Sevran"
 country = "FR"
+rank_by = "total"
 status = "completed"
 
 [federation]
@@ -160,6 +165,15 @@ country = "FR"
             reparsed.divisions.get("FNSL Elite").map(|d| d.rank_by),
             Some(RankBy::Ris)
         );
+    }
+
+    #[test]
+    fn requires_rank_by() {
+        let text = COMPETITION.replace("rank_by = \"total\"\n", "");
+        let error = toml::from_str::<CompetitionFile>(&text)
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("rank_by"), "{error}");
     }
 
     #[test]

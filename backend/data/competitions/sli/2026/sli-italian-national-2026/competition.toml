@@ -1,8 +1,8 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
-    "https://streetliftingitalia.it/wp-content/uploads/2025/04/risultatiMASCHILI-italia-open-25.pdf",
+    "Streetlifting Italia, Italia Open 2025 men's results PDF",
     "https://github.com/openstreetlifting/openstreetlifting/issues/535",
 ]
 
@@ -12,6 +12,7 @@ start_date = "2026-04-18"
 end_date = "2026-04-19"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

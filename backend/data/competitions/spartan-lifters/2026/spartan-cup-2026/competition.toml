@@ -9,6 +9,7 @@ city = "Rennes"
 region = "Bretagne"
 country = "FR"
 status = "completed"
+rank_by = "ris"
 
 [federation]
 name = "Spartan Lifters"

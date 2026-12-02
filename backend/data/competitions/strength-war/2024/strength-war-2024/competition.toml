@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://www.lanuovacalabria.it/streetlifting-la-catanzarese-chiara-renda-si-aggiudica-il-titolo-di-campionessa-ditalia",
     "https://www.soveratoweb.com/nicole-anania-da-catanzaro-agli-europei-di-streetlifting/",
 ]
@@ -14,6 +14,7 @@ venue = "Hyperlift Arena"
 region = "Lombardia"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Strength War"

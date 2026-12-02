@@ -1,5 +1,5 @@
 use osl_domain::Gender;
-use osl_importer::canonical::{store, validator::CanonicalValidator};
+use osl_importer::canonical::store;
 
 mod common;
 
@@ -22,7 +22,7 @@ fn preserves_partially_classed_entries_on_preparation() {
     assert!(before.contains("\nF,,Sam,Example,"));
 
     let read = store::read(&path).unwrap();
-    CanonicalValidator::validate(&read).unwrap();
+    common::validate(&read).unwrap();
     assert_eq!(read.categories.len(), 2);
     let men = read
         .categories

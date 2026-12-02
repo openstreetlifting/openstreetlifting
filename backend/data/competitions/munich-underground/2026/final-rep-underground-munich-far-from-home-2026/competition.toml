@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://github.com/openstreetlifting/openstreetlifting/issues/573",
 ]
 
@@ -13,6 +13,7 @@ venue = "EO Gym"
 region = "Bayern"
 country = "DE"
 status = "completed"
+rank_by = "ris"
 
 [federation]
 name = "Munich Underground"

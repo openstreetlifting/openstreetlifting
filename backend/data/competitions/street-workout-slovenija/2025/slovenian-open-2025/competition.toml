@@ -1,11 +1,12 @@
 event = "MPDS"
-sources = ["FinalRep app, /events-api/v1/events/{id}/statistics"]
+sources = ["FinalRep app"]
 
 [competition]
 name = "Slovenian Open Streetlifting"
 start_date = "2025-11-29"
 country = "SI"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Street Workout Slovenija"

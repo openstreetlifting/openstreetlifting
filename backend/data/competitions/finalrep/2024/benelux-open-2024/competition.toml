@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/beneluxopen24/",
 ]
 
@@ -11,6 +11,7 @@ end_date = "2024-06-02"
 city = "Ghent"
 country = "BE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

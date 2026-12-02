@@ -10,6 +10,7 @@ venue = "DS Gym"
 region = "Bayern"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

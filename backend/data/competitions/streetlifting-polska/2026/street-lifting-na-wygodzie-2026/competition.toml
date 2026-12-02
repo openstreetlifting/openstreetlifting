@@ -8,6 +8,7 @@ start_date = "2026-05-23"
 city = "Rembertów"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

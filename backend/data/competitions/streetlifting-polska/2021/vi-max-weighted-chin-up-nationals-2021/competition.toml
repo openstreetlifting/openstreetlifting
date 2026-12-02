@@ -8,6 +8,7 @@ start_date = "2021-10-09"
 city = "Sochaczew"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

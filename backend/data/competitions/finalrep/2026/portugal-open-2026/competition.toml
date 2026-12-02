@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
 ]
 
@@ -10,6 +10,7 @@ series = "finalrep-portugal-open"
 start_date = "2026-05-31"
 country = "PT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FinalRep"

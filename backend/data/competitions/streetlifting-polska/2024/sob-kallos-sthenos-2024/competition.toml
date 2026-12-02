@@ -9,6 +9,7 @@ name = "SOB Kallos Sthenos"
 start_date = "2024-07-27"
 country = "PL"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "StreetLifting Polska"

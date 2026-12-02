@@ -4,9 +4,7 @@ use osl_db::repository::ranking::RankingRepository;
 use osl_db::services::ris_computation::recompute_all_ris;
 use osl_domain::{Edition, Gender, RisSource, WeightClassSlug};
 use osl_importer::canonical::models::{BodyweightSource, CanonicalFormat};
-use osl_importer::canonical::{
-    store, transformer::CanonicalTransformer, validator::CanonicalValidator,
-};
+use osl_importer::canonical::{store, transformer::CanonicalTransformer};
 use rust_decimal::Decimal;
 use sqlx::PgPool;
 
@@ -31,29 +29,29 @@ fn recovered() -> CanonicalFormat {
 #[test]
 fn requires_valid_source_evidence() {
     let valid = recovered();
-    CanonicalValidator::validate(&valid).unwrap();
+    common::validate(&valid).unwrap();
     let mut missing_edition = valid.clone();
     missing_edition.categories[0].athletes[0].reported_ris_edition = None;
     assert!(
-        CanonicalValidator::validate(&missing_edition)
+        common::validate(&missing_edition)
             .unwrap_err()
             .to_string()
             .contains("ReportedRisEdition")
     );
     let mut missing_score = valid.clone();
     missing_score.categories[0].athletes[0].reported_ris = None;
-    assert!(CanonicalValidator::validate(&missing_score).is_err());
+    assert!(common::validate(&missing_score).is_err());
     let mut altered_weight = valid.clone();
     altered_weight.categories[0].athletes[0].bodyweight = Some(Decimal::from(90));
     assert!(
-        CanonicalValidator::validate(&altered_weight)
+        common::validate(&altered_weight)
             .unwrap_err()
             .to_string()
             .contains("reproduces RIS")
     );
     let mut reported_weight = valid;
     reported_weight.categories[0].athletes[0].bodyweight_source = Some(BodyweightSource::Reported);
-    CanonicalValidator::validate(&reported_weight).unwrap();
+    common::validate(&reported_weight).unwrap();
 }
 
 #[test]
@@ -61,18 +59,16 @@ fn validates_scores_against_source_edition() {
     for source in [None, Some(BodyweightSource::Reported)] {
         let mut canonical = recovered();
         canonical.categories[0].athletes[0].bodyweight_source = source;
-        let report = CanonicalValidator::validate(&canonical).unwrap();
+        let report = common::validate(&canonical).unwrap();
         assert_eq!(report.warnings, [] as [String; 0]);
 
         let athlete = &mut canonical.categories[0].athletes[0];
         athlete.total = Some(athlete.complete_total().unwrap());
         athlete.lifts.clear();
-        CanonicalValidator::validate(&canonical).unwrap();
+        common::validate(&canonical).unwrap();
 
         canonical.categories[0].athletes[0].reported_ris = Some(common::decimal("113.44"));
-        let error = CanonicalValidator::validate(&canonical)
-            .unwrap_err()
-            .to_string();
+        let error = common::validate(&canonical).unwrap_err().to_string();
         assert!(error.contains("contradicts BodyweightKg"), "{error}");
         assert!(error.contains("2024 gives 113.43"), "{error}");
     }
@@ -83,7 +79,7 @@ fn warns_when_recovery_evidence_is_incomplete() {
     let mut canonical = recovered();
     canonical.categories[0].athletes[0].bodyweight_source = None;
     canonical.categories[0].athletes[0].reported_ris_edition = None;
-    let report = CanonicalValidator::validate(&canonical).unwrap();
+    let report = common::validate(&canonical).unwrap();
     assert!(
         report
             .warnings
@@ -98,7 +94,7 @@ fn warns_when_recovery_evidence_is_incomplete() {
     canonical.categories[0].athletes[0].reported_ris_edition = Some(Edition::V2024);
     canonical.categories[0].athletes[0].lifts.pop();
     canonical.categories[0].athletes[0].total = None;
-    let report = CanonicalValidator::validate(&canonical).unwrap();
+    let report = common::validate(&canonical).unwrap();
     assert!(
         report
             .warnings
@@ -164,7 +160,7 @@ fn validates_recovery_evidence_on_round_trip() {
         athlete.bodyweight_source(),
         Some(BodyweightSource::Recovered)
     );
-    CanonicalValidator::validate(&read).unwrap();
+    common::validate(&read).unwrap();
 
     let path = directory.join("entries.csv");
     let csv = std::fs::read_to_string(&path).unwrap();
@@ -258,7 +254,7 @@ async fn preserves_source_evidence_when_recomputing(pool: PgPool) {
         let athlete = &mut canonical.categories[0].athletes[0];
         athlete.bodyweight_source = None;
         athlete.reported_ris_edition = edition;
-        CanonicalValidator::validate(&canonical).unwrap();
+        common::validate(&canonical).unwrap();
         importer
             .import_to_database(canonical.clone())
             .await
@@ -330,13 +326,13 @@ fn validates_extra_precision_scores_at_two_decimal_places() {
         let athlete = &mut canonical.categories[0].athletes[0];
         athlete.bodyweight_source = source;
         athlete.reported_ris = Some(common::decimal("113.42859777214694"));
-        CanonicalValidator::validate(&canonical).unwrap();
+        common::validate(&canonical).unwrap();
         assert_eq!(
             canonical.categories[0].athletes[0].reported_ris,
             Some(common::decimal("113.42859777214694"))
         );
         canonical.categories[0].athletes[0].reported_ris =
             Some(common::decimal("113.43859777214694"));
-        assert!(CanonicalValidator::validate(&canonical).is_err());
+        assert!(common::validate(&canonical).is_err());
     }
 }

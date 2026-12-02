@@ -1,7 +1,7 @@
 event = "MPDS"
 sources = [
     "https://docs.google.com/spreadsheets/d/1rZtk7S_iV6vBnZOoieHqRYo1j53J8XeHKMz1icmIJBI/edit",
-    "https://sthlmsthenics.se/results/",
+    "Sthlmsthenics results page",
     "https://pfxpo.se/tavlingar/",
     "https://pfxpo.se/om-massan/",
 ]
@@ -15,6 +15,7 @@ city = "Nacka"
 region = "Stockholm County"
 country = "SE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Streetlifting Nordic"

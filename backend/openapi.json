@@ -2351,6 +2351,7 @@
           "slug",
           "status",
           "rank_by",
+          "score_name",
           "federation_id",
           "city",
           "venue",
@@ -2460,6 +2461,13 @@
               "null"
             ],
             "description": "Region."
+          },
+          "score_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the organiser's score when a contest ranks by `score`."
           },
           "slug": {
             "type": "string",
@@ -3195,6 +3203,7 @@
                 "slug",
                 "status",
                 "rank_by",
+                "score_name",
                 "federation_id",
                 "city",
                 "venue",
@@ -3304,6 +3313,13 @@
                     "null"
                   ],
                   "description": "Region."
+                },
+                "score_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Name of the organiser's score when a contest ranks by `score`."
                 },
                 "slug": {
                   "type": "string",
@@ -3562,6 +3578,7 @@
           "rank",
           "ris_score",
           "ris_source",
+          "reported_score",
           "status",
           "status_reason",
           "lifts",
@@ -3607,6 +3624,13 @@
             ],
             "format": "int32",
             "description": "Place in the category."
+          },
+          "reported_score": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The organiser's published score, in contests ranked by `score`."
           },
           "ris_score": {
             "type": [
@@ -3705,10 +3729,11 @@
       },
       "RankBy": {
         "type": "string",
-        "description": "Ranking metric: `total` or `ris`.",
+        "description": "Ranking metric: `total`, `ris`, or `score`, the organiser's own published score.",
         "enum": [
           "total",
-          "ris"
+          "ris",
+          "score"
         ]
       },
       "RankedGender": {

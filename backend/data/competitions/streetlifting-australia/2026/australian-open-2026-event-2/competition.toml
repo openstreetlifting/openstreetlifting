@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
     "https://streetliftingaustralia.com.au/previous-valid-results",
     "https://img1.wsimg.com/blobby/go/66e68ad1-c2d3-473a-9260-17e2d76d39f0/downloads/b0b2b168-7138-42d0-84ec-6ab4ecd0946e/March%202026%20Australian%20Open%20Event%202%20Final%20Rep.pdf",
@@ -15,6 +15,7 @@ city = "Melbourne"
 region = "Victoria"
 country = "AU"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Streetlifting Australia"

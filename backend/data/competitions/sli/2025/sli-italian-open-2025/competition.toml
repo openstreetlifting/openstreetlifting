@@ -1,8 +1,8 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
-    "https://streetliftingitalia.it/wp-content/uploads/2025/04/risultatiMASCHILI-italia-open-25.pdf",
+    "Streetlifting Italia, Italia Open 2025 men's results PDF",
     "https://streetlifting-italia.it/gare-2025",
 ]
 
@@ -15,6 +15,7 @@ city = "Monza"
 region = "Lombardia"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

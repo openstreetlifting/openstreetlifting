@@ -9,6 +9,7 @@ city = "Bordeaux"
 region = "Nouvelle-Aquitaine"
 country = "FR"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

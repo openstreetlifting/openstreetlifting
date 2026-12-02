@@ -5,8 +5,8 @@ use osl_db::repository::{
     ris::RisRepository,
 };
 use osl_db::services::ris_computation::recompute_all_ris;
-use osl_domain::{AthleteStatus, Edition, Gender, Movement};
-use osl_importer::canonical::{models::CanonicalFormat, store, validator::CanonicalValidator};
+use osl_domain::{AthleteStatus, Edition, Gender, Movement, RankBy};
+use osl_importer::canonical::{models::CanonicalFormat, store};
 use rust_decimal::Decimal;
 use sqlx::PgPool;
 
@@ -32,27 +32,27 @@ fn filter(movement: RankingMovement) -> RankingFilter {
 
 #[test]
 fn validates_reported_totals() {
-    CanonicalValidator::validate(&source()).unwrap();
+    common::validate(&source()).unwrap();
     let mut negative = source();
     negative.categories[0].athletes[0].total = Some(Decimal::NEGATIVE_ONE);
-    assert!(CanonicalValidator::validate(&negative).is_err());
+    assert!(common::validate(&negative).is_err());
     for status in [AthleteStatus::Disqualified, AthleteStatus::NoShow] {
         let mut invalid = source();
         invalid.categories[0].athletes[0].status = status;
-        assert!(CanonicalValidator::validate(&invalid).is_err());
+        assert!(common::validate(&invalid).is_err());
     }
     let mut partial = source();
     partial.movements = vec![Movement::PullUp, Movement::Dips];
-    CanonicalValidator::validate(&partial).unwrap();
+    common::validate(&partial).unwrap();
     let mut mixed = source();
     mixed.categories[0].athletes[0] = common::best(
         mixed.categories[0].athletes[0].clone(),
         Movement::Squat,
         "200",
     );
-    CanonicalValidator::validate(&mixed).unwrap();
+    common::validate(&mixed).unwrap();
     mixed.categories[0].athletes[0].total = Some(Decimal::from(199));
-    assert!(CanonicalValidator::validate(&mixed).is_err());
+    assert!(common::validate(&mixed).is_err());
 }
 
 #[test]
@@ -61,7 +61,7 @@ fn preserves_totals_without_inventing_lifts() {
     std::fs::create_dir(&directory).unwrap();
     store::write(&directory, &source()).unwrap();
     let read = store::read(&directory).unwrap();
-    CanonicalValidator::validate(&read).unwrap();
+    common::validate(&read).unwrap();
     assert_eq!(
         read.categories[0].athletes[0].total,
         Some(Decimal::from(400))
@@ -216,44 +216,42 @@ async fn replaces_totals_with_lifts_and_back(pool: PgPool) {
 
 #[test]
 fn fills_complete_totals_and_preserves_partial_totals() {
-    use osl_importer::canonical::format::prepare;
     let mut canonical = source();
     let athlete = &mut canonical.categories[0].athletes[0];
     athlete.total = None;
     *athlete = common::lifting(athlete.clone(), ["0", "70", "110", "210"]);
     assert!(
-        CanonicalValidator::validate(&canonical)
+        common::validate(&canonical)
             .unwrap_err()
             .to_string()
             .contains("run `osl-import prepare`")
     );
-    prepare(&mut canonical).unwrap();
+    common::prepare(&mut canonical).unwrap();
     assert_eq!(
         canonical.categories[0].athletes[0].total,
         Some(Decimal::from(390))
     );
-    prepare(&mut canonical).unwrap();
+    common::prepare(&mut canonical).unwrap();
     canonical.categories[0].athletes[0].lifts.pop();
-    prepare(&mut canonical).unwrap();
+    common::prepare(&mut canonical).unwrap();
     assert_eq!(
         canonical.categories[0].athletes[0].total,
         Some(Decimal::from(390))
     );
     canonical.categories[0].athletes[0].total = None;
-    prepare(&mut canonical).unwrap();
+    common::prepare(&mut canonical).unwrap();
     assert_eq!(canonical.categories[0].athletes[0].total, None);
 }
 
 #[test]
 fn preserves_totals_when_evidence_conflicts() {
-    use osl_importer::canonical::format::prepare;
     for total in [399, 401] {
         let mut canonical = source();
         let athlete = &mut canonical.categories[0].athletes[0];
         *athlete = common::lifting(athlete.clone(), ["20", "70", "110", "200"]);
         athlete.total = Some(Decimal::from(total));
         assert!(
-            prepare(&mut canonical)
+            common::prepare(&mut canonical)
                 .unwrap_err()
                 .to_string()
                 .contains("contradicts")
@@ -267,7 +265,6 @@ fn preserves_totals_when_evidence_conflicts() {
 
 #[test]
 fn calculates_totals_from_declared_events() {
-    use osl_importer::canonical::format::prepare;
     let mut canonical = source();
     canonical.movements = vec![Movement::PullUp, Movement::Dips];
     canonical.categories[0].athletes[0] = common::best(
@@ -275,7 +272,7 @@ fn calculates_totals_from_declared_events() {
         Movement::Dips,
         "0",
     );
-    prepare(&mut canonical).unwrap();
+    common::prepare(&mut canonical).unwrap();
     assert_eq!(
         canonical.categories[0].athletes[0].total,
         Some(Decimal::ZERO)
@@ -283,7 +280,7 @@ fn calculates_totals_from_declared_events() {
     let duplicate = canonical.categories[0].athletes[0].lifts[0].clone();
     canonical.categories[0].athletes[0].lifts.push(duplicate);
     assert!(
-        prepare(&mut canonical)
+        common::prepare(&mut canonical)
             .unwrap_err()
             .to_string()
             .contains("duplicate")
@@ -427,7 +424,9 @@ async fn ranks_classless_reported_scores_without_totals(pool: PgPool) {
     let unknown = common::scored(common::athlete("Unknown", "Total"), "100");
     let mut category = common::men_80(vec![known, unknown]);
     category.weight_class_slug = None;
-    common::import(&pool, common::competition("classless", vec![category])).await;
+    let mut canonical = common::competition("classless", vec![category]);
+    canonical.competition.rank_by = RankBy::Ris;
+    common::import(&pool, canonical).await;
     let detail = CompetitionRepository::new(&pool)
         .find_by_slug_detailed("classless")
         .await

@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
 ]
 
@@ -9,6 +9,7 @@ name = "Streetlifting National Championship"
 start_date = "2026-10-24"
 country = "LB"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Turbosthenics"

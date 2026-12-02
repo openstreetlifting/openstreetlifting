@@ -7,6 +7,7 @@ start_date = "2025-07-05"
 city = "Drawsko Pomorskie"
 country = "PL"
 status = "completed"
+rank_by = "ris"
 
 [federation]
 name = "StreetLifting Polska"

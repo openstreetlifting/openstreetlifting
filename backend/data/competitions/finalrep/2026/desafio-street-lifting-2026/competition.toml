@@ -1,5 +1,5 @@
 event = "MPDS"
-sources = ["FinalRep app, /events-api/v1/events/3Lc76MwmXVRY9LCXzFsXmic4uS7/statistics"]
+sources = ["https://app.final-rep.com/#/events/statistics/3Lc76MwmXVRY9LCXzFsXmic4uS7"]
 
 [competition]
 name = "Desafío Street Lifting"

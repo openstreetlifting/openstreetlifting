@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://streetlifting-italia.it/",
 ]
 
@@ -9,6 +9,7 @@ name = "Finale Nazionale Street 4"
 start_date = "2025-12-19"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "SLI"

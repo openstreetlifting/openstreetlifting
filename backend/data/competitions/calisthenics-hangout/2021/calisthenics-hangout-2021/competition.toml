@@ -1,7 +1,7 @@
 event = "MPDS"
 sources = [
     "https://app.weighted-calisthenics.de/#events",
-    "https://weighted-calisthenics.de/wp-json/overallRanking/getRankingData (comp_id=4, qualification=false)",
+    "Weighted Calisthenics app, competition 4",
 ]
 
 [competition]
@@ -12,6 +12,7 @@ city = "Inning am Ammersee"
 region = "Bayern"
 country = "DE"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Calisthenics Hangout"

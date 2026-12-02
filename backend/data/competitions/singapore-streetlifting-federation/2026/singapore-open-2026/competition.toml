@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
 ]
 
@@ -10,6 +10,7 @@ start_date = "2026-04-11"
 end_date = "2026-04-12"
 country = "SG"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "Singapore Streetlifting Federation"

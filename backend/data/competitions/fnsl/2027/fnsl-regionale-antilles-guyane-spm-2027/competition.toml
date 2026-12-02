@@ -7,6 +7,7 @@ end_date = "2027-02-21"
 region = "Martinique"
 country = "FR"
 status = "upcoming"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

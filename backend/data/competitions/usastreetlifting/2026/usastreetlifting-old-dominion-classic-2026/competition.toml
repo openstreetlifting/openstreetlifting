@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
 ]
 
@@ -10,6 +10,7 @@ start_date = "2026-04-25"
 region = "Virginia"
 country = "US"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USAStreetlifting"

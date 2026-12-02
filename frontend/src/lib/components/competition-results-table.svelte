@@ -6,6 +6,7 @@
     event: string | null;
     ris: boolean;
     risPublished: boolean;
+    score: string | null;
     lifts: readonly Lift[];
     withAttempts: Set<Movement>;
     field: boolean;
@@ -101,7 +102,11 @@
 >
   {#snippet head()}
     <th class="{TABLE_HEAD_CELL} {FROZEN_HEAD_CELL} {FROZEN_RANK} text-secondary">
-      <RankHeader />
+      {#if columns.field}
+        <RankHeader />
+      {:else}
+        {i18n.t('Place')}
+      {/if}
     </th>
     <th
       class="{TABLE_HEAD_CELL} {FROZEN_HEAD_CELL} {FROZEN_ATHLETE} {ATHLETE_COLUMN_FILL} text-secondary"
@@ -115,6 +120,11 @@
     {#if columns.ris}
       <th class="{TABLE_HEAD_CELL} text-secondary {highlight('ris')}">
         <RisHeader published={columns.risPublished} />
+      </th>
+    {/if}
+    {#if columns.score}
+      <th class="{TABLE_HEAD_CELL} whitespace-normal text-secondary {highlight('score')}">
+        {columns.score}
       </th>
     {/if}
     {#each columns.lifts as lift (lift.key)}
@@ -131,6 +141,7 @@
       </th>
     {/each}
     {#if columns.field}
+      <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Place')}</th>
       <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Sex')}</th>
       {#if columns.classed}
         <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Class')}</th>
@@ -211,6 +222,15 @@
             {/if}
           </td>
         {/if}
+        {#if columns.score}
+          <td class="{TABLE_CELL} {CELL.counted}">
+            {#if competed && participant.reported_score != null}
+              {participant.reported_score}
+            {:else}
+              {NO_RESULT}
+            {/if}
+          </td>
+        {/if}
         {#each columns.lifts as lift (lift.key)}
           {@const cell = liftCell(participant, lift)}
           <td class="{TABLE_CELL} whitespace-nowrap">
@@ -262,6 +282,9 @@
           </td>
         {/each}
         {#if columns.field}
+          <td class="{TABLE_CELL} {participant.rank == null ? CELL.absent : CELL.data}">
+            {participant.rank ?? NO_VALUE}
+          </td>
           <td class="{TABLE_CELL} {CELL.data}">{participant.athlete.gender}</td>
           {#if columns.classed}
             <td class="{TABLE_CELL} {CELL.data}">

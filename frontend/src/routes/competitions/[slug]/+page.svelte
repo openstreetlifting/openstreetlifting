@@ -43,7 +43,7 @@
   import { GitHubIcon } from '#lib/components/icons/index.js';
   import { risProvenance } from '#lib/constants/ranking.js';
   import { ListingSearch } from '#lib/state/listing-search.svelte.js';
-  import type { RankBy, RankingMetric } from '#lib/types/enums.js';
+  import type { RankBy } from '#lib/types/enums.js';
   import {
     attemptSuccess,
     competitionDivisions,
@@ -51,6 +51,8 @@
     matchesAthlete,
     mixedResults,
     resultTables,
+    type ResultMetric,
+    type ResultSort,
     type ContestGroup,
     type DivisionSummary,
   } from '#lib/utils/competition-results.js';
@@ -133,25 +135,28 @@
     { value: 'total' as const, label: 'Total' as const },
     ...contested.map((lift) => ({ value: lift.key, label: lift.label })),
   ]);
-  const defaultSort = $derived.by((): RankingMetric => {
+  const defaultSort: ResultSort = 'place';
+  const ruleMetric = $derived.by((): ResultMetric => {
     const rankBy =
       divisions.find((division) => division.name === activeDivision)?.rankBy ??
       competition.rank_by ??
       board[0]?.category.rank_by;
+    if (rankBy === 'score') return 'score';
     return rankBy === 'ris' && risSortable ? 'ris' : 'total';
   });
-  const sort = $derived.by((): RankingMetric => {
+  const sort = $derived.by((): ResultSort => {
     const requested = params.get('movement');
     if (requested === 'ris') return risSortable ? 'ris' : defaultSort;
     return classSorts.find(({ value }) => value === requested)?.value ?? defaultSort;
   });
+  const sorted = $derived(sort === 'place' ? ruleMetric : sort);
 
   const search = new ListingSearch(page.url);
   const query = $derived(search.value.trim());
   const matches = (participant: Parameters<typeof matchesAthlete>[0]) =>
     !query || matchesAthlete(participant, query);
 
-  type ResultsState = { division: string | null; sort: RankingMetric; q: string; page: number };
+  type ResultsState = { division: string | null; sort: ResultSort; q: string; page: number };
 
   function resultsHref(slug: string, next: Partial<ResultsState> = {}) {
     const state: ResultsState = {
@@ -209,6 +214,7 @@
   const columns = $derived<ResultColumns>({
     event,
     ris: ris !== 'not-contested',
+    score: competition.score_name,
     risPublished: ris === 'reported',
     lifts: contested,
     withAttempts: new Set(
@@ -563,8 +569,9 @@
           id="sort-by"
           label={i18n.t('Sort by')}
           value={sort}
-          onchange={(event) => go({ sort: event.currentTarget.value as RankingMetric })}
+          onchange={(event) => go({ sort: event.currentTarget.value as ResultSort })}
         >
+          <option value="place">{i18n.t('Official places')}</option>
           <optgroup label={i18n.t('By class')}>
             {#each classSorts as option (option.value)}
               <option value={option.value}>
@@ -615,7 +622,7 @@
             <CompetitionResultsTable
               rows={table.rows}
               {columns}
-              sorted={sort}
+              {sorted}
               {focused}
               label={heading}
             />

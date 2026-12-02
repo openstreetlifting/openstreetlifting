@@ -45,6 +45,7 @@ function data(status: 'upcoming' | 'completed' = 'upcoming'): PageData {
       slug: 'current',
       status,
       rank_by: null,
+      score_name: null,
       start_date: '2026-11-01',
       end_date: '2026-11-01',
       city: null,
@@ -209,6 +210,7 @@ it.each([
         rank: null,
         ris_score: null,
         ris_source: null,
+        reported_score: null,
         status: 'competed',
         status_reason: null,
         lifts: [],
@@ -345,6 +347,7 @@ const lifter = (name: string, overrides: Partial<Entry> = {}): Entry => ({
   rank: null,
   ris_score: null,
   ris_source: null,
+  reported_score: null,
   status: 'competed',
   status_reason: null,
   lifts: [],
@@ -434,11 +437,37 @@ it('opens on one table per contest, women light to heavy, ranked by the meet rul
   );
 });
 
+it('opens a RIS-ranked meet on the official places of each contest', async () => {
+  const results = meet();
+  results.competition.rank_by = 'ris';
+  for (const { category } of results.competition.categories) category.rank_by = 'ris';
+  render(CompetitionPage, { data: results });
+
+  await expect.element(page.getByRole('heading', { name: 'Women -57kg' })).toBeVisible();
+  expect(document.querySelectorAll('table').length).toBeGreaterThan(1);
+  await expect.element(page.getByRole('combobox', { name: 'Sort by' })).toHaveValue('place');
+});
+
+it("shows the organiser's score next to the places in a meet ranked by score", async () => {
+  const results = meet();
+  results.competition.rank_by = 'score';
+  results.competition.score_name = 'AESL All4 points';
+  for (const { category, participants } of results.competition.categories) {
+    category.rank_by = 'score';
+    for (const participant of participants) participant.reported_score = '91.25';
+  }
+  render(CompetitionPage, { data: results });
+
+  await expect.element(page.getByRole('cell', { name: 'AESL All4 points' }).first()).toBeVisible();
+  await expect.element(page.getByRole('cell', { name: '91.25' }).first()).toBeVisible();
+});
+
 it('ranks every lifter on one board with their sex when sorted by RIS', async () => {
   visit('?movement=ris');
   render(CompetitionPage, { data: meet() });
 
   await expect.element(page.getByRole('cell', { name: 'Sex', exact: true })).toBeVisible();
+  await expect.element(page.getByRole('cell', { name: 'Place', exact: true })).toBeVisible();
   expect(document.querySelectorAll('table')).toHaveLength(1);
   expect(tableRows()).toEqual([
     ['1', 'Heavy Lifter'],

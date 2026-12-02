@@ -1,6 +1,6 @@
 event = "MPDS"
 sources = [
-    "FinalRep app, /events-api/v1/events/{id}/statistics",
+    "FinalRep app",
     "https://final-rep.com/event-calendar/",
     "https://final-rep.com/usc25/",
 ]
@@ -14,6 +14,7 @@ venue = "The Strongbox"
 region = "Campania"
 country = "IT"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "USC"

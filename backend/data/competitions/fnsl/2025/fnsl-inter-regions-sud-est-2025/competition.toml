@@ -10,6 +10,7 @@ city = "Épagny Metz-Tessy"
 region = "Auvergne-Rhône-Alpes"
 country = "FR"
 status = "completed"
+rank_by = "total"
 
 [federation]
 name = "FNSL"

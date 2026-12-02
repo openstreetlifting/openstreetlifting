@@ -1,6 +1,6 @@
 use osl_domain::Age;
 use osl_importer::canonical::models::CanonicalFormat;
-use osl_importer::canonical::{store, validator::CanonicalValidator};
+use osl_importer::canonical::store;
 use sqlx::PgPool;
 
 mod common;
@@ -25,7 +25,7 @@ fn keeps_age_on_round_trip() {
     store::write(&directory, &aged(Some("27"))).unwrap();
     let read = store::read(&directory).unwrap();
     assert_eq!(read.categories[0].athletes[0].age.map(Age::get), Some(27));
-    CanonicalValidator::validate(&read).unwrap();
+    common::validate(&read).unwrap();
     assert!(headers(&directory).iter().any(|name| name == "Age"));
 
     store::write(&directory, &aged(None)).unwrap();
