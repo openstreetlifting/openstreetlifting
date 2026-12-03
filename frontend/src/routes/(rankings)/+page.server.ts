@@ -36,9 +36,9 @@ export const load: PageServerLoad = async ({ url }) => {
       pagination: initialData.pagination,
       otherAthletes: matches
         ? otherAthletes(
-          matches,
-          initialData.data.map((entry) => entry.athlete.slug)
-        )
+            matches,
+            initialData.data.map((entry) => entry.athlete.slug)
+          )
         : null,
     };
   } catch (error) {
