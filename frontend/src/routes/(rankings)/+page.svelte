@@ -35,7 +35,7 @@
   import { formatDate, countryName, formatAthleteName } from '#lib/utils/index.js';
   import { CELL, FIGURE, NO_VALUE, SORTED_COLUMN, TEXT_CELL } from '#lib/constants/table.js';
   import { recordFor } from '#lib/utils/records.js';
-  import { RANKING_LIFTS, RANKING_SORTS, RANKING_GENDERS } from '#lib/constants/ranking.js';
+  import { RANKING_LIFTS, GLOBAL_RANKING_SORTS, RANKING_GENDERS } from '#lib/constants/ranking.js';
   import { RankingsTable } from '#lib/state/rankings-table.svelte.js';
   import { RANKING_FILTERS } from '#lib/constants/filters.js';
   import { rememberRankings } from '#lib/state/rankings-return.svelte.js';
@@ -59,7 +59,7 @@
   const busy = $derived(loading.current);
 
   const lifts = RANKING_LIFTS;
-  const sorts = RANKING_SORTS;
+  const sorts = GLOBAL_RANKING_SORTS;
   const genders = RANKING_GENDERS;
 
   const seo = $derived(listingSeo(page.url));
@@ -91,7 +91,11 @@
       : table.filters.values.series
   );
 
-  const sorted = (column: string) => (table.movementFilter === column ? SORTED_COLUMN : '');
+  const sorted = (column: string) =>
+    table.movementFilter === column ||
+    (column === 'total' && table.movementFilter === 'classic_total')
+      ? SORTED_COLUMN
+      : '';
 </script>
 
 <Seo
@@ -246,6 +250,7 @@
               {i18n.t(lift.label)}
             </th>
           {/each}
+          <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Event')}</th>
           <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Competition')}</th>
           <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Federation')}</th>
           <th class="{TABLE_HEAD_CELL} text-secondary">{i18n.t('Date')}</th>
@@ -327,6 +332,7 @@
                   {weights.format(entry.squat, i18n.locale)}
                 </span><RecordMark worldOnly mark={recordFor(entry.records, 'Squat')} />
               </td>
+              <td class="{TABLE_CELL} {CELL.data}">{entry.event ?? NO_VALUE}</td>
               <td class="{TABLE_CELL} {CELL.data}">
                 <a
                   href={i18n.href(resolve(`competitions/${entry.competition.slug}`))}

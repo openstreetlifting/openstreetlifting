@@ -544,7 +544,7 @@
           "rankings"
         ],
         "summary": "List ranked results",
-        "description": "Returns results ranked by `movement`, RIS by default.",
+        "description": "Returns results ranked by `movement`, RIS by default. A name search\nnarrows the selected board and keeps each athlete's rank on it.",
         "operationId": "get_global_ranking",
         "parameters": [
           {
@@ -625,7 +625,7 @@
           {
             "name": "q",
             "in": "query",
-            "description": "Search on athlete name.",
+            "description": "Search on athlete name.\n\nNarrows the selected board and keeps each athlete's rank on it.",
             "required": false,
             "schema": {
               "type": [
@@ -655,7 +655,7 @@
           {
             "name": "event",
             "in": "query",
-            "description": "Event code. Defaults to `MPDS`.",
+            "description": "Event code, such as `MPDS` or `PD`. Defaults to `MPDS`.",
             "required": false,
             "schema": {
               "type": [
@@ -806,7 +806,7 @@
           {
             "name": "q",
             "in": "query",
-            "description": "Search on athlete name.",
+            "description": "Search on athlete name.\n\nNarrows the selected board and keeps each athlete's rank on it.",
             "required": false,
             "schema": {
               "type": [
@@ -836,7 +836,7 @@
           {
             "name": "event",
             "in": "query",
-            "description": "Event code. Defaults to `MPDS`.",
+            "description": "Event code, such as `MPDS` or `PD`. Defaults to `MPDS`.",
             "required": false,
             "schema": {
               "type": [
@@ -3882,6 +3882,7 @@
           "dips",
           "squat",
           "total",
+          "classic_total",
           "ris"
         ]
       },

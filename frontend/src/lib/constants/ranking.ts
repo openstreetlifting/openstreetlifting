@@ -11,6 +11,13 @@ export const RANKING_SORTS = [
   ...RANKING_LIFTS,
 ] as const;
 
+export const GLOBAL_RANKING_SORTS = [
+  { value: 'total', label: 'Total' },
+  { value: 'classic_total', label: 'Classic Total' },
+  { value: 'ris', label: 'RIS' },
+  ...RANKING_LIFTS,
+] as const;
+
 export const RANKING_GENDERS = [
   { value: null, label: 'All Sex' },
   { value: 'M', label: 'Men' },

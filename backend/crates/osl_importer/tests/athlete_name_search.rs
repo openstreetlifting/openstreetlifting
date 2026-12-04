@@ -22,7 +22,7 @@ fn filter(name: Option<&str>) -> RankingFilter {
         name: name.map(str::to_string),
         movement: RankingMovement::Total,
         direction: SortDirection::Desc,
-        event: osl_domain::FULL_EVENT.to_string(),
+        event: Some(osl_domain::FULL_EVENT.to_string()),
         offset: 0,
         limit: 50,
     }
@@ -203,4 +203,26 @@ async fn applies_ranking_filters_before_search(pool: PgPool) {
     let (french, _) = placings(&pool, &french).await;
 
     assert_eq!(french, vec![("Jean Dupont".to_string(), 1)]);
+}
+
+#[sqlx::test(migrations = "../osl_db/migrations")]
+async fn keeps_the_board_rank_when_searching(pool: PgPool) {
+    seed(&pool).await;
+    import(
+        &pool,
+        common::classic_competition(
+            "polish-classic",
+            vec![common::classic_athlete("Paul", "Martin", "200", "200")],
+        ),
+    )
+    .await;
+
+    let (placings, total) = placings(&pool, &filter(Some("martin"))).await;
+
+    assert_eq!(total, 1, "a Classic-only athlete is not on this board");
+    assert_eq!(
+        placings,
+        vec![("Pierre Martin".to_string(), 2)],
+        "the rank is the athlete's place on the board, not a position in the results"
+    );
 }

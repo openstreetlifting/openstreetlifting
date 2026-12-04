@@ -636,7 +636,7 @@ export interface components {
       abbreviation: string | null;
       name: string;
     };
-    RankingMetric: 'muscleup' | 'pullup' | 'dips' | 'squat' | 'total' | 'ris';
+    RankingMetric: 'muscleup' | 'pullup' | 'dips' | 'squat' | 'total' | 'classic_total' | 'ris';
     RankingSeries: {
       federation: string;
       name: string;
@@ -1239,7 +1239,7 @@ export const rankedGenderValues: ReadonlyArray<
 > = ['M', 'F'];
 export const rankingMetricValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['RankingMetric']
-> = ['muscleup', 'pullup', 'dips', 'squat', 'total', 'ris'];
+> = ['muscleup', 'pullup', 'dips', 'squat', 'total', 'classic_total', 'ris'];
 export const recordGenderValues: ReadonlyArray<
   FlattenedDeepRequired<components>['schemas']['RecordGender']
 > = ['M', 'F'];

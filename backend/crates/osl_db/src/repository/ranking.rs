@@ -8,7 +8,7 @@ use super::ranking_query::{
     ranked_results, same_class,
 };
 use crate::error::Result;
-use crate::params::{RankingBy, RankingFilter, RankingMovement};
+use crate::params::{RankingBy, RankingFilter};
 use crate::projections::ranking::{
     AthleteMetricStandingRow, AthleteNeighborRow, RankingFacets, RankingRow,
 };
@@ -49,7 +49,8 @@ impl<'a> RankingRepository<'a> {
     }
 
     async fn fetch_ranked_entries(&self, filter: &RankingFilter) -> Result<Vec<RankingRow>> {
-        let sort_column = filter.movement.as_column();
+        let movement = filter.movement;
+        let sort_column = movement.as_column();
 
         let mut query = Self::movement_weights(Some(filter));
         push_ranking_pool(&mut query, filter);
@@ -58,10 +59,11 @@ impl<'a> RankingRepository<'a> {
         query.push(sort_column);
         query.push(" ");
         query.push(filter.direction.as_sql());
-        if filter.movement == RankingMovement::Total {
+        if movement.ranks_total() {
             query.push(", bodyweight ASC NULLS LAST");
         }
-        query.push(", athlete_id, participant_id) as rank FROM ranking_pool ) ");
+        query.push(", athlete_id, participant_id");
+        query.push(") as rank FROM ranking_pool ) ");
         query.push(" SELECT * FROM ranked_movements ");
         push_name_match(&mut query, filter);
         query.push(" ORDER BY rank LIMIT ");

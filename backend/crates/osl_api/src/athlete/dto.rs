@@ -341,6 +341,7 @@ impl AthleteStanding {
                 RankingMovement::Pullup => &mut standing.pullup,
                 RankingMovement::Dips => &mut standing.dips,
                 RankingMovement::Squat => &mut standing.squat,
+                RankingMovement::ClassicTotal => continue,
             };
             *slot = Some(MetricStanding::from_row(row));
         }

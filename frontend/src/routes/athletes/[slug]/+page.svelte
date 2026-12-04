@@ -137,7 +137,11 @@
     athlete.best_total && athlete.best_ris ? 'md:col-span-2' : 'col-span-2 md:col-span-4'
   );
 
-  const selectedMetric = $derived(asRankingMetric(page.url.searchParams.get('ranking')) ?? 'ris');
+  const selectedMetric = $derived.by((): Exclude<RankingMetric, 'classic_total'> => {
+    const metric = asRankingMetric(page.url.searchParams.get('ranking'));
+    // Classic Total is a rankings board only; athlete standings span the four lifts.
+    return metric && metric !== 'classic_total' ? metric : 'ris';
+  });
 
   function updateRanking(value: string) {
     const params = new SvelteURLSearchParams(page.url.search);

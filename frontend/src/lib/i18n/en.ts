@@ -54,6 +54,7 @@ export const messages = [
   'Rank',
   'Athlete',
   'Total',
+  'Classic Total',
   'Sex',
   'Class',
   'Streetlifting rankings',

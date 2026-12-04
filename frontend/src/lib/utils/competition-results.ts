@@ -17,9 +17,11 @@ export function weightClasses(categories: CategoryDetail[], gender: Gender): str
   ].sort((a, b) => max(a) - max(b) || min(a) - min(b));
 }
 
+type LiftMetric = Exclude<RankingMetric, 'total' | 'ris' | 'classic_total'>;
+
 const FIELD_ORDER: Gender[] = ['F', 'M', 'MX'];
 
-const movements: Record<Exclude<RankingMetric, 'total' | 'ris'>, Movement> = {
+const movements: Record<LiftMetric, Movement> = {
   muscleup: 'Muscle-up',
   pullup: 'Pull-up',
   dips: 'Dips',
@@ -30,6 +32,7 @@ export type ResultMetric = RankingMetric | 'score';
 
 export function resultValue(participant: Participant, metric: ResultMetric): number | null {
   if (participant.status !== 'competed') return null;
+  if (metric === 'classic_total') return null;
   const value =
     metric === 'ris'
       ? participant.ris_score

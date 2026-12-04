@@ -62,6 +62,7 @@ export default {
   Rank: 'Posizione',
   Athlete: 'Atleta',
   Total: 'Totale',
+  'Classic Total': 'Totale classico',
   Sex: 'Sesso',
   Class: 'Categoria',
   'Streetlifting rankings': 'Classifiche di streetlifting',

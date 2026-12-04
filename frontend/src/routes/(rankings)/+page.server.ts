@@ -16,6 +16,7 @@ export const load: PageServerLoad = async ({ url }) => {
     const direction = url.searchParams.get('direction') === 'asc' ? 'asc' : 'desc';
     const q = url.searchParams.get('q') || null;
     const page = Number(url.searchParams.get('page') ?? 1) || 1;
+    const filters = readFilters(url.searchParams, RANKING_FILTERS);
 
     const [initialData, matches] = await Promise.all([
       rankingsService.getGlobalRankings({
@@ -23,7 +24,7 @@ export const load: PageServerLoad = async ({ url }) => {
         page_size: MAIN_RANKING_PAGE_SIZE,
         movement,
         direction,
-        ...readFilters(url.searchParams, RANKING_FILTERS),
+        ...filters,
         q,
       }),
       q ? searchAthletes(q) : null,
