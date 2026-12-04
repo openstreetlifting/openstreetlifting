@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.89.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.88.0...v0.89.0) (2026-12-04)
+
+
+### Features
+
+* **competitions:** hide empty RIS columns and duplicate sorts ([#1158](https://github.com/openstreetlifting/openstreetlifting/issues/1158)) ([c7a960b](https://github.com/openstreetlifting/openstreetlifting/commit/c7a960b8e204c534899b3f6cceaf04e129e2eae6))
+
+
+### Bug Fixes
+
+* piotr marcisz and marciszewski distinguished as being two different athletes ([#1160](https://github.com/openstreetlifting/openstreetlifting/issues/1160)) ([179bc52](https://github.com/openstreetlifting/openstreetlifting/commit/179bc52b0cd43d6ec8209c4135b9e938e0a1bd14))
+
 ## [0.88.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.87.0...v0.88.0) (2026-12-02)
 
 
