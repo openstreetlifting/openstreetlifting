@@ -1,13 +1,16 @@
-sources = ["https://www.instagram.com/p/Dd_qoq7jaRP/"]
+event = "MPDS"
+sources = [
+    "https://www.instagram.com/p/Dd_qoq7jaRP/",
+    "https://docs.google.com/spreadsheets/d/1IgXKJbGxroeea0WLeLi6xYMHx8GvCp4bKpgH_lE2B_Y/edit?gid=3#gid=3",
+]
 
 [competition]
 name = "BSLC Rookie"
 start_date = "2026-12-05"
-end_date = "2026-12-06"
 city = "Auderghem"
 venue = "Club Akuma 2.0"
 country = "BE"
-status = "upcoming"
+status = "completed"
 rank_by = "total"
 
 [federation]
