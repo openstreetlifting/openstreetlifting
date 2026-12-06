@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.90.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.89.0...v0.90.0) (2026-12-06)
+
+
+### Features
+
+* **data:** import BSLC Rookie 2026 ([#1162](https://github.com/openstreetlifting/openstreetlifting/issues/1162)) ([34ad34a](https://github.com/openstreetlifting/openstreetlifting/commit/34ad34a1b6dca62a87616d689c06de34ab81d0a9))
+
+
+### Bug Fixes
+
+* **data:** rank Spartan Cup 2026 athletes who skipped a movement ([#1161](https://github.com/openstreetlifting/openstreetlifting/issues/1161)) ([f26ce71](https://github.com/openstreetlifting/openstreetlifting/commit/f26ce715d8f81bcb47ce1356c4117b0106678aee))
+
 ## [0.89.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.88.0...v0.89.0) (2026-12-04)
 
 
