@@ -1,0 +1,41 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,Age,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,66,Amine,Alaanaya,,BE,65,,230,7,competed,,18,2.5,5,10x,5,37.5,40,45,45,45,50,55,55,110,120,125,125
+M,66,Gabriel,Baeck,,BE,65.9,,235,5,competed,,16,6.25,10,12.5,12.5,40,47.5,47.5,47.5,60,70,75,75,90,100,100,100
+M,66,Gaetan,Coquelet,,BE,61.1,,190,9,competed,,30,0,2.5,5,5,30,35,40,40,40,45,47.5x,45,85,95,100,100
+M,66,Alexander,Debruyne,,BE,55.1,,230,6,competed,,18,10,12.5,12.5,12.5,40,45,52.5,52.5,65,70,75,75,65,80,90,90
+M,66,Jabir,El Hajjaji,,BE,65.7,,340,2,competed,,26,12.5,15,17.5,17.5,50,55,57.5,57.5,90,97.5,100,100,150,160,165,165
+M,66,Dany,Gruijters,,BE,,,,,no_show,,,,,,,,,,,,,,,,,,
+M,66,Ayman,Idamre,,BE,65.4,,300,3,competed,,20,15,20,25,25,50,55,60,60,60,70,75,75,120,130,140,140
+M,66,Hugo,Jacquet,,BE,65.8,,365,1,competed,,21,17.5,22.5,26.25,26.25,62.5,70,77.5,77.5,95,107.5,116.25,116.25,125,140,145,145
+M,66,Reza,Javadian,,BE,63.1,,212.5,8,competed,,24,7.5,7.5,10,10,40,45,47.5,47.5,45,50,55,55,85,90,100,100
+M,66,Maxime,Nlekens,,BE,64.8,,,,disqualified,No muscle-up counted,,0,0,0,0,25,35,40,40,65,75,80x,75,110,125,135,135
+M,66,Tomy,Truong,,BE,60.3,,275,4,competed,,31,5,8.75x,8.75x,5,40,47.5,50,50,70,75,,75,130,140,145,145
+M,73,Abdellah,Ajaji,,BE,67.6,,275,6,competed,,22,5,7.5,10,10,40,45,50x,45,60,70x,70,70,130,140,150,150
+M,73,Jökulle,Bihr,,BE,72,,275,7,competed,,,10,12.5,15,15,40,50,55,55,45,55,65,65,125,140,150x,140
+M,73,Seppe,Daelemans,,BE,71.1,,325,4,competed,,21,5,10,12.5x,10,45,50,55,55,80,85,90x,85,160,170,175,175
+M,73,Noah,Farci,,BE,71.9,,357.5,2,competed,,21,10,15,20,20,55,61.25,67.5,67.5,100,110,125,125,130,145,165x,145
+M,73,Julian,Linssen,,NL,,,,,no_show,,,,,,,,,,,,,,,,,,
+M,73,Rayan,Mahmoudi,,BE,68.3,,280,5,competed,,20,30x,30,35x,30,70,75x,75x,70,85,95,105x,95,70,85,100x,85
+M,73,Enrico,Marro,,BE,72.1,,387.5,1,competed,,21,10,17.5,22.5,22.5,51.25,62.5,67.5x,62.5,110,121.25,127.5,127.5,157.5,165,175,175
+M,73,Matteo,Pellizzari,,BE,72.9,,,,disqualified,Skipped the muscle-up and dips,21,,,,,55,60,63.75,63.75,,,,,150,160,165x,160
+M,73,Milo,Soquay,,BE,68,,342.5,3,competed,,21,10,15,20x,15,45,55,60,60,95,105,110x,105,140,152.5,162.5,162.5
+M,80,Siméon,Lefevre,,FR,79.6,,406.25,1,competed,,21,15,18.75,20,20,62.5,68.75,73.75,73.75,110,117.5,121.25x,117.5,185,195,202.5x,195
+M,80,Ben,Ninyishu,,BE,75.6,,,,disqualified,No muscle-up counted,,,,0,0,25,32.5,37.5x,32.5,35,42.5,50,50,100,120,120,120
+M,80,Alane,Preser,,BE,75.2,,,,disqualified,No muscle-up counted,19,,0,0,0,27.5,35,40x,35,55,62.5,65,65,110,120,130,130
+M,80,Maxime,Taibi,,BE,77.9,,,,disqualified,No muscle-up counted,17,0,0,0,0,40,47.5,50,50,72.5,82.5,90,90,150,165,170,170
+M,80,Tarik,Wariach,,BE,75.3,,287.5,2,competed,,24,0,2.5,2.5x,2.5,35,40,45,45,80,90,100x,90,140,150,160x,150
+M,87,Benjamin,Brepoels,,BE,86.5,,325,3,competed,,27,2.5,5,10,10,50,60,65x,60,70,80,85,85,160,170,180x,170
+M,87,Swan,Gozim,,FR,86.4,,403.75,1,competed,,26,12.5,16.25,17.5,17.5,57.5,63.75,66.25x,63.75,100,110,112.5,112.5,200,210,220x,210
+M,87,Clément,Naulleau,,FR,84.8,,402.5,2,competed,,25,23.75,27.5,30x,27.5,65,70,75,75,92.5,100,105x,100,180,190,200,200
+M,87,Hermant,Régnier,,BE,85,,,,disqualified,No muscle-up counted,,,,0,0,26.25,28.75,30,30,47.5,55,58.75,58.75,70,80,80,80
+M,87,Sarmeegan,Sabesan,,FR,81.3,,240,4,competed,,27,5,7.5,10x,7.5,25,32.5,40x,32.5,65,72.5,80,80,105,115,120,120
+M,101,Pierre,Van Wonterghem,,BE,96.8,,330,1,competed,,23,0,2.5,2.5,2.5,45,52.5,60,60,92.5,102.5,110x,102.5,140,150,165,165
+F,52,Zoé,Pascoli,,BE,47,,,,disqualified,No muscle-up counted,17,,,,,10,13.75,16.25,16.25,22.5,28.75,35,35,80,85,92.5,92.5
+F,52,Clara,Pasquier,,FR,51.9,,196.25,1,competed,,25,13.75,17.5,18.75x,17.5,27.5,31.25,33.75,33.75,40,45,50x,45,92.5,97.5,100,100
+F,52,Flo,Van Eeckhout,,BE,49.2,,,,disqualified,No muscle-up counted,26,,,,,15,20,25,25,2.5,5,10,10,55,,,55
+F,57,Karen,Govaert,,BE,55,,179,1,competed,,28,2.5,5,5x,5,17.5,25,26.5,26.5,32.5,40,47.5,47.5,85,95,100,100
+F,63,Aurore,Fave,,FR,62.9,,,,disqualified,No muscle-up counted,26,0,2.5x,2.5x,0,11.25,16.25,20,20,15,20,22.5,22.5,85,92.5,100,100
+F,70,Justine,Bayet,,BE,66.6,,,,disqualified,No muscle-up counted,,,,,,10,15,17.5x,15,20,25,27.5x,25,100,105,110,110
+F,70,Cassie,Clerbois,,BE,65.9,,151.25,2,competed,,21,0,2.5,5x,2.5,7.5,11.25,13.75,13.75,20,25,30x,25,100,110,112x,110
+F,70,Eva,Muñoz Salamanca,,ES,63.4,,152.5,1,competed,,28,0,1.25,2.5,2.5,15,20,25,25,32.5,37.5,45x,37.5,70,82.5,87.5,87.5
+F,70,Phoebe,Van Loy,,BE,68.9,,,,disqualified,No muscle-up counted,22,,,,,0,1.25,2.5x,1.25,15,17.5,20,20,105,115,120,120
