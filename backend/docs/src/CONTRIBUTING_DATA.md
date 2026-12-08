@@ -7,9 +7,9 @@ send me the results through the [contact page](https://openstreetlifting.org/con
 
 ## Before you start
 
-### What i consider a source
+### What I consider a source
 
-A PDF, a scoresheet photo, a competition livestream or a Instagram post can all be useful. The source should identify the competition and
+A PDF, a scoresheet photo, a competition livestream or an Instagram post can all be useful. The source should identify the competition and
 let me check the results. Please only use official federation material.
 
 ## Adding a competition

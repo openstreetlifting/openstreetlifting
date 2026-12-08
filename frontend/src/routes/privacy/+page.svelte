@@ -24,20 +24,9 @@
 <div class="mx-auto max-w-reading px-gutter py-12 sm:py-16">
   <header class="mb-chapter">
     <Text as="h1" variant="title" class="mb-4 text-ink">{i18n.t('Privacy policy')}</Text>
-    <p class="mb-6 text-body text-muted">
+    <p class="text-body text-muted">
       {i18n.t('Last updated:')}
-      <time datetime="2026-09-16">{formatLongDate('2026-09-16', i18n.locale)}</time>
-    </p>
-    <p class="mb-4 leading-relaxed text-secondary">
-      {i18n.t(
-        'OpenStreetlifting collects public competition results into a searchable archive. If you compete, your results may appear here even if you have never used the site.'
-      )}
-    </p>
-    <p class="leading-relaxed text-secondary">
-      <Message
-        message={'To correct your data, remove your Instagram link, or ask to be taken off the site, email {email}. Please keep privacy requests out of public GitHub issues and Discord messages.'}
-        values={{ email }}
-      />
+      <time datetime="2026-12-08">{formatLongDate('2026-12-08', i18n.locale)}</time>
     </p>
   </header>
 
@@ -46,7 +35,6 @@
       <li><a href="#data" class={linkClass}>{i18n.t('Personal data')}</a></li>
       <li><a href="#legal-basis" class={linkClass}>{i18n.t('Legal basis')}</a></li>
       <li><a href="#your-rights" class={linkClass}>{i18n.t('GDPR rights')}</a></li>
-      <li><a href="#removal" class={linkClass}>{i18n.t('Removal requests')}</a></li>
       <li><a href="#retention" class={linkClass}>{i18n.t('Data retention')}</a></li>
     </ul>
   </nav>
@@ -78,7 +66,7 @@
         <li>{i18n.t('Competitions entered, dates, locations, divisions, and weight classes.')}</li>
         <li>
           {i18n.t(
-            'Bodyweight, attempts, best lifts, totals, placings, scores, and participation status.'
+            'Age, bodyweight, attempts, best lifts, totals, placings, scores, and participation status.'
           )}
         </li>
         <li>{i18n.t('A public Instagram handle, when an account has been matched to you.')}</li>
@@ -88,9 +76,14 @@
           'The site also calculates rankings and performance comparisons. Some missing bodyweights are estimated from published scores and marked as recovered in the data.'
         )}
       </p>
-      <p>
+      <p class="mb-4">
         {i18n.t(
           'Emails contain your address and the information you send. GitHub contributions display your public account and contribution history.'
+        )}
+      </p>
+      <p>
+        {i18n.t(
+          'After a name removal, a public removal record holds a keyed fingerprint of the name, matching details, and the replacement number to help prevent republication.'
         )}
       </p>
     </section>
@@ -117,22 +110,20 @@
       </Text>
       <p class="mb-4">
         {i18n.t(
-          'Athlete data is public through the website, API, downloads, and GitHub repository. Search engines can index it, and people worldwide can copy it. The CC0 licence does not affect your data protection rights.'
+          'Athlete data is public through the website, API, and GitHub repository. Search engines can index it, and people worldwide can copy it.'
         )}
       </p>
-      <p class="mb-4">
+      <p>
         {i18n.t(
           'OVH hosts the service and database on a VPS in France. PostHog hosts website analytics in the European Union. GitHub hosts the public repository. Public copies may be held outside the European Economic Area.'
         )}
       </p>
-      <p>{i18n.t('Privacy-request emails are handled privately.')}</p>
     </section>
 
     <section aria-labelledby="visitors">
       <Text as="h2" variant="heading" class="mb-4 text-ink" id="visitors">
         {i18n.t('Website analytics')}
       </Text>
-      <p class="mb-4">{i18n.t('Your weight unit preference is saved in your browser.')}</p>
       <p class="mb-4">
         {i18n.t(
           'You can browse without an account. Servers receive connection information, including your IP address and browser details, to deliver pages and protect the service, on the basis of legitimate interests under Article 6(1)(f).'
@@ -140,7 +131,7 @@
       </p>
       <p>
         {i18n.t(
-          'PostHog, hosted in the European Union, measures visits and errors to help me understand how the site is used and fix problems. It can record pages, clicks, referral sources, browser and device details, and approximate location. It sets no cookies and keeps no identifier between visits.'
+          'PostHog, hosted in the European Union, measures visits and errors to help me understand how the site is used and fix problems, on the basis of legitimate interests under Article 6(1)(f). It can record pages, clicks, referral sources, browser and device details, and approximate location. It sets no cookies and keeps no identifier between visits.'
         )}
       </p>
     </section>
@@ -178,11 +169,6 @@
         <li>{i18n.t('Restriction of processing (Article 18).')}</li>
         <li>
           {i18n.t(
-            'Information about recipients notified of rectification, erasure, or restriction (Article 19).'
-          )}
-        </li>
-        <li>
-          {i18n.t(
             'Portability of data you provided, where processing is automated and based on consent or contract (Article 20).'
           )}
         </li>
@@ -191,55 +177,17 @@
             'Objection to processing based on legitimate interests, on grounds relating to your particular situation (Article 21).'
           )}
         </li>
-        <li>{i18n.t('Withdrawal of consent where processing relies on it (Article 7(3)).')}</li>
-        <li>
-          {i18n.t(
-            'Protection against solely automated decisions with legal or similarly significant effects (Article 22).'
-          )}
-        </li>
-        <li>
-          {i18n.t(
-            'Notification of a personal data breach posing a high risk to your rights and freedoms (Article 34).'
-          )}
-        </li>
       </ul>
       <p class="mt-4">
         {i18n.t(
           'Athlete-result publication relies on legitimate interests. You can object to that processing.'
         )}
       </p>
-    </section>
-
-    <section aria-labelledby="removal">
-      <Text as="h2" variant="heading" class="mb-4 text-ink" id="removal">
-        {i18n.t('Removal requests')}
-      </Text>
-      <p class="mb-4">
+      <p class="mt-4">
         <Message
-          message={'Write to {email} with your athlete-page link or competition details and the change you are requesting. Requests are handled in accordance with Article 12 of the GDPR.'}
+          message={'To exercise these rights, email {email} with your athlete-page link or competition details.'}
           values={{ email }}
         />
-      </p>
-      <Text as="h3" variant="subheading" class="mb-3 text-ink">{i18n.t('Name removal')}</Text>
-      <p class="mb-4">
-        {i18n.t(
-          'The procedure replaces your name with a numbered label, such as “Redacted Athlete #7”, and removes your original-script name and Instagram link. Once published, the change appears on the website, API, and fresh downloads, and the old named profile is removed.'
-        )}
-      </p>
-      <p class="mb-4">
-        {i18n.t(
-          'Competition details, sex category, country, bodyweight, and results remain. These may still identify you when compared with other sources. Name removal is pseudonymisation; a request for erasure may require further action.'
-        )}
-      </p>
-      <p class="mb-4">
-        {i18n.t(
-          'A public removal record contains a keyed fingerprint of your name, matching details, and the replacement number to help prevent republication. The key is kept separately. The record remains personal data.'
-        )}
-      </p>
-      <p>
-        {i18n.t(
-          'The procedure does not automatically remove earlier Git revisions, downloaded copies, source results, or search-engine caches. Requests affecting those copies are assessed under the GDPR, including the notification duties in Articles 17(2) and 19.'
-        )}
       </p>
     </section>
 

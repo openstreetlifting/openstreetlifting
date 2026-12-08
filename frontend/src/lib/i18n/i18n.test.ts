@@ -64,9 +64,6 @@ it.each(Object.entries({ fr: french, de: german, it: italian, pl: polish }))(
       expect(catalog[message].trim(), message).not.toBe('');
       expect(placeholders(catalog[message]), message).toEqual(placeholders(message));
     }
-    const removalMessage =
-      'The procedure replaces your name with a numbered label, such as “Redacted Athlete #7”, and removes your original-script name and Instagram link. Once published, the change appears on the website, API, and fresh downloads, and the old named profile is removed.';
-    expect(catalog[removalMessage]).toContain('Redacted Athlete #7');
   }
 );
 
