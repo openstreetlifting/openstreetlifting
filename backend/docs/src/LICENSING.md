@@ -26,6 +26,13 @@ If you would like to credit the project, you can use:
 When you open a pull request that adds or corrects data in `backend/data/`, you
 agree to share your contribution under CC0 too, so everyone can reuse it.
 
+## CC0 and personal data
+
+CC0 waives only the rights I hold in the data. Under section 4(c) of CC0, I take no
+responsibility for clearing other people's rights, including athletes' data
+protection rights. If you reuse athlete results, data protection law such as the
+GDPR can apply to you as a separate controller.
+
 ## Code
 
 The code is licensed under the

@@ -32,7 +32,6 @@ pagination details so you can request the remaining pages.
 For available requests, filters and response fields, see the
 [API reference](https://api.openstreetlifting.org/swagger-ui/). You can also find
 the [OpenAPI specification](https://github.com/openstreetlifting/openstreetlifting/blob/main/backend/openapi.json)
-and [Bruno request examples](https://github.com/openstreetlifting/openstreetlifting/tree/main/osl-bruno)
 on GitHub.
 
 ## Bulk download

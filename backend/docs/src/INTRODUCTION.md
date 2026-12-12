@@ -17,8 +17,7 @@ Important concepts in this project:
   it can.
 - freely: the project costs nothing to use and carries no advertising
 
-I will refuse any advertising or partnership that would harm the project
-.
+I will refuse any advertising or partnership that would harm the project.
 
 ## How to help
 

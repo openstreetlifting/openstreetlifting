@@ -97,15 +97,10 @@ export default {
   Active: 'Periodo di attività',
   'Privacy policy': 'Informativa sulla privacy',
   'Last updated:': 'Ultimo aggiornamento:',
-  'OpenStreetlifting collects public competition results into a searchable archive. If you compete, your results may appear here even if you have never used the site.':
-    'OpenStreetlifting raccoglie i risultati pubblici delle gare in un archivio consultabile. Se partecipi alle gare, i tuoi risultati potrebbero comparire qui anche se non hai mai usato il sito.',
-  'To correct your data, remove your Instagram link, or ask to be taken off the site, email {email}. Please keep privacy requests out of public GitHub issues and Discord messages.':
-    "Per correggere i tuoi dati, rimuovere il tuo link Instagram o chiedere di essere rimosso dal sito, invia un'e-mail a {email}. Ti preghiamo di non inserire richieste relative alla privacy nelle segnalazioni pubbliche su GitHub né nei messaggi su Discord.",
   'On this page': 'In questa pagina',
   'Personal data': 'Dati personali',
   'Legal basis': 'Base giuridica',
   'GDPR rights': 'Diritti GDPR',
-  'Removal requests': 'Richieste di rimozione',
   'Data retention': 'Conservazione dei dati',
   'Data controller': 'Titolare del trattamento',
   'Adrien Pelfresne is the data controller for OpenStreetlifting. Contact: {email}.':
@@ -116,8 +111,8 @@ export default {
     'Il tuo nome, anche nella grafia originale, la categoria di sesso e il Paese.',
   'Competitions entered, dates, locations, divisions, and weight classes.':
     'Gare disputate, date, località, divisioni e categorie di peso.',
-  'Bodyweight, attempts, best lifts, totals, placings, scores, and participation status.':
-    'Peso corporeo, tentativi, migliori alzate, totali, piazzamenti, punteggi e stato di partecipazione.',
+  'Age, bodyweight, attempts, best lifts, totals, placings, scores, and participation status.':
+    'Età, peso corporeo, tentativi, migliori alzate, totali, piazzamenti, punteggi e stato di partecipazione.',
   'A public Instagram handle, when an account has been matched to you.':
     'Un nome utente Instagram pubblico, quando un account è stato associato a te.',
   'The site also calculates rankings and performance comparisons. Some missing bodyweights are estimated from published scores and marked as recovered in the data.':
@@ -129,17 +124,15 @@ export default {
   'The same basis applies to answering enquiries and managing contributions. Handling privacy requests and maintaining the removal record relies on legal obligations under Article 6(1)(c).':
     'La stessa base si applica alle risposte alle richieste e alla gestione dei contributi. La gestione delle richieste relative alla privacy e la tenuta del registro delle rimozioni si basano sugli obblighi legali previsti dall’articolo 6, paragrafo 1, lettera c).',
   'Data sharing': 'Condivisione dei dati',
-  'Athlete data is public through the website, API, downloads, and GitHub repository. Search engines can index it, and people worldwide can copy it. The CC0 licence does not affect your data protection rights.':
-    'I dati degli atleti sono pubblici sul sito, tramite API, nei download e nel repository GitHub. I motori di ricerca possono indicizzarli e chiunque, in tutto il mondo, può copiarli. La licenza CC0 non modifica i tuoi diritti in materia di protezione dei dati.',
+  'Athlete data is public through the website, API, and GitHub repository. Search engines can index it, and people worldwide can copy it.':
+    'I dati degli atleti sono pubblici sul sito, tramite API e nel repository GitHub. I motori di ricerca possono indicizzarli e chiunque, in tutto il mondo, può copiarli.',
   'OVH hosts the service and database on a VPS in France. PostHog hosts website analytics in the European Union. GitHub hosts the public repository. Public copies may be held outside the European Economic Area.':
     'OVH ospita il servizio e il database su un VPS in Francia. PostHog ospita gli strumenti di analisi nell’Unione europea. GitHub ospita il repository pubblico. Copie pubbliche possono essere conservate al di fuori dello Spazio economico europeo.',
-  'Privacy-request emails are handled privately.':
-    'Le e-mail con richieste relative alla privacy vengono trattate in modo riservato.',
   'Website analytics': 'Analisi delle visite',
   'You can browse without an account. Servers receive connection information, including your IP address and browser details, to deliver pages and protect the service, on the basis of legitimate interests under Article 6(1)(f).':
     'Puoi navigare senza un account. I server ricevono informazioni di connessione, tra cui il tuo indirizzo IP e dettagli sul browser, per mostrare le pagine e proteggere il servizio, sulla base del legittimo interesse previsto dall’articolo 6, paragrafo 1, lettera f).',
-  'PostHog, hosted in the European Union, measures visits and errors to help me understand how the site is used and fix problems. It can record pages, clicks, referral sources, browser and device details, and approximate location. It sets no cookies and keeps no identifier between visits.':
-    'PostHog, ospitato nell’Unione europea, misura le visite e gli errori per aiutarmi a capire come viene usato il sito e a risolvere i problemi. Può registrare pagine, clic, fonti di provenienza, dettagli sul browser e sul dispositivo e una posizione approssimativa. Non imposta cookie e non conserva alcun identificatore tra una visita e l’altra.',
+  'PostHog, hosted in the European Union, measures visits and errors to help me understand how the site is used and fix problems, on the basis of legitimate interests under Article 6(1)(f). It can record pages, clicks, referral sources, browser and device details, and approximate location. It sets no cookies and keeps no identifier between visits.':
+    'PostHog, ospitato nell’Unione europea, misura le visite e gli errori per aiutarmi a capire come viene usato il sito e a risolvere i problemi, sulla base del legittimo interesse previsto dall’articolo 6, paragrafo 1, lettera f). Può registrare pagine, clic, fonti di provenienza, dettagli sul browser e sul dispositivo e una posizione approssimativa. Non imposta cookie e non conserva alcun identificatore tra una visita e l’altra.',
   'Subject to the conditions of the {gdpr}, you have the following rights:':
     'Alle condizioni previste dal {gdpr}, hai i seguenti diritti:',
   GDPR: 'GDPR',
@@ -150,31 +143,16 @@ export default {
   'Erasure of your personal data (Article 17).':
     'Cancellazione dei tuoi dati personali (articolo 17).',
   'Restriction of processing (Article 18).': 'Limitazione del trattamento (articolo 18).',
-  'Information about recipients notified of rectification, erasure, or restriction (Article 19).':
-    'Informazioni sui destinatari a cui sono state notificate rettifiche, cancellazioni o limitazioni (articolo 19).',
   'Portability of data you provided, where processing is automated and based on consent or contract (Article 20).':
     'Portabilità dei dati che hai fornito, quando il trattamento è automatizzato e basato sul consenso o su un contratto (articolo 20).',
   'Objection to processing based on legitimate interests, on grounds relating to your particular situation (Article 21).':
     'Opposizione al trattamento basato sul legittimo interesse, per motivi connessi alla tua situazione particolare (articolo 21).',
-  'Withdrawal of consent where processing relies on it (Article 7(3)).':
-    'Revoca del consenso quando il trattamento si basa su di esso (articolo 7, paragrafo 3).',
-  'Protection against solely automated decisions with legal or similarly significant effects (Article 22).':
-    'Protezione dalle decisioni esclusivamente automatizzate con effetti giuridici o analogamente significativi (articolo 22).',
-  'Notification of a personal data breach posing a high risk to your rights and freedoms (Article 34).':
-    'Notifica di una violazione dei dati personali che presenti un rischio elevato per i tuoi diritti e le tue libertà (articolo 34).',
   'Athlete-result publication relies on legitimate interests. You can object to that processing.':
     'La pubblicazione dei risultati degli atleti si basa sul legittimo interesse. Puoi opporti a questo trattamento.',
-  'Write to {email} with your athlete-page link or competition details and the change you are requesting. Requests are handled in accordance with Article 12 of the GDPR.':
-    "Scrivi all'indirizzo {email} indicando il link alla tua pagina dell'atleta o i dettagli della competizione e la modifica che desideri apportare. Le richieste vengono gestite in conformità con l'articolo 12 del GDPR.",
-  'Name removal': 'Rimozione del nome',
-  'The procedure replaces your name with a numbered label, such as “Redacted Athlete #7”, and removes your original-script name and Instagram link. Once published, the change appears on the website, API, and fresh downloads, and the old named profile is removed.':
-    'La procedura sostituisce il tuo nome con un’etichetta numerata, come “Redacted Athlete #7”, e rimuove il nome nella grafia originale e il link Instagram. Una volta pubblicata, la modifica compare sul sito, nell’API e nei nuovi download; il vecchio profilo nominativo viene rimosso.',
-  'Competition details, sex category, country, bodyweight, and results remain. These may still identify you when compared with other sources. Name removal is pseudonymisation; a request for erasure may require further action.':
-    'Restano i dettagli delle gare, la categoria di sesso, il Paese, il peso corporeo e i risultati. Confrontati con altre fonti, questi dati potrebbero ancora identificarti. La rimozione del nome è una pseudonimizzazione; una richiesta di cancellazione potrebbe richiedere ulteriori interventi.',
-  'A public removal record contains a keyed fingerprint of your name, matching details, and the replacement number to help prevent republication. The key is kept separately. The record remains personal data.':
-    'Un registro pubblico delle rimozioni contiene un’impronta del tuo nome generata con una chiave, dati per la corrispondenza e il numero sostitutivo, per evitare una nuova pubblicazione. La chiave viene conservata separatamente. Il registro resta un dato personale.',
-  'The procedure does not automatically remove earlier Git revisions, downloaded copies, source results, or search-engine caches. Requests affecting those copies are assessed under the GDPR, including the notification duties in Articles 17(2) and 19.':
-    'La procedura non rimuove automaticamente le revisioni Git precedenti, le copie scaricate, i risultati originali o le cache dei motori di ricerca. Le richieste relative a queste copie vengono valutate ai sensi del GDPR, inclusi gli obblighi di notifica degli articoli 17, paragrafo 2, e 19.',
+  'To exercise these rights, email {email} with your athlete-page link or competition details.':
+    'Per esercitare questi diritti, scrivi all’indirizzo {email} indicando il link alla tua pagina dell’atleta o i dettagli della competizione.',
+  'After a name removal, a public removal record holds a keyed fingerprint of the name, matching details, and the replacement number to help prevent republication.':
+    'Dopo la rimozione di un nome, un registro pubblico delle rimozioni contiene un’impronta del nome generata con una chiave, dati per la corrispondenza e il numero sostitutivo, per evitare una nuova pubblicazione.',
   'Competition results have no scheduled expiry: they form the sporting archive. Continued retention remains subject to your GDPR rights.':
     'I risultati delle gare non hanno una scadenza programmata: costituiscono l’archivio sportivo. La loro conservazione resta soggetta ai tuoi diritti GDPR.',
   'Removal records are kept while needed to prevent your name from being republished through future imports.':
@@ -376,8 +354,6 @@ export default {
     'Mantenendo il totale a {total} {unit}, un punteggio di {target} RIS corrisponde a {bodyweight}: {difference} rispetto al peso corporeo inserito.',
   RIS: 'RIS',
   'Weight unit': 'Unità di peso',
-  'Your weight unit preference is saved in your browser.':
-    'L’unità di peso scelta viene salvata nel browser.',
   'Non-MPDS results': 'Risultati non MPDS',
   'No valid lift': 'Nessuna alzata valida',
   '{count} more. Type more of the name to narrow the list.':
