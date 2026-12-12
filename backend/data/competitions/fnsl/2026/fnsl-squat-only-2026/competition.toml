@@ -1,0 +1,21 @@
+event = "S"
+sources = [
+    "https://www.instagram.com/p/DgxDfDzERju/",
+    "https://www.instagram.com/p/DgPlEC-kTEp/",
+]
+
+[competition]
+name = "Squat Only"
+series = "fnsl-squat-only"
+start_date = "2026-12-06"
+city = "Sevran"
+venue = "Gymnase Maurice-Baquet"
+region = "Île-de-France"
+country = "FR"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "FNSL"
+abbreviation = "FNSL"
+country = "FR"
