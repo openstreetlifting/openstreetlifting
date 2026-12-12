@@ -38,7 +38,7 @@ utoipa = "6.0.0"
 clap = { version = "4.5.52", features = ["derive"] }
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
-metrics = "0.24.6"
+metrics = "0.25.0"
 thiserror = "2.0.17"
 anyhow = "1.0.102"
 dotenvy = "0.15.7"
