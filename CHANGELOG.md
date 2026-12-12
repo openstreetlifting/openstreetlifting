@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.91.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.90.0...v0.91.0) (2026-12-12)
+
+
+### Features
+
+* **data:** import FNSL Dips Only 2026 ([#1168](https://github.com/openstreetlifting/openstreetlifting/issues/1168)) ([69ff8b7](https://github.com/openstreetlifting/openstreetlifting/commit/69ff8b7f8ca61f63631a33bd0b7de3a744a9869c))
+* **data:** import FNSL Muscle Up Only 2026 ([#1170](https://github.com/openstreetlifting/openstreetlifting/issues/1170)) ([b7c50c1](https://github.com/openstreetlifting/openstreetlifting/commit/b7c50c180ad85ff913c0bc509f018083bd63e916))
+* **data:** import FNSL Pull Up Only 2026 ([#1169](https://github.com/openstreetlifting/openstreetlifting/issues/1169)) ([d213d30](https://github.com/openstreetlifting/openstreetlifting/commit/d213d30b59efa1a6aff7ffd4562e3ae657802e40))
+* **data:** import FNSL Squat Only 2026 ([#1167](https://github.com/openstreetlifting/openstreetlifting/issues/1167)) ([bf79cfe](https://github.com/openstreetlifting/openstreetlifting/commit/bf79cfe04600b912ee59e78674fe823c2738321e))
+
+
+### Bug Fixes
+
+* **deps:** update backend dependencies (cargo) ([#1165](https://github.com/openstreetlifting/openstreetlifting/issues/1165)) ([57bd0ef](https://github.com/openstreetlifting/openstreetlifting/commit/57bd0ef4b2b8ee7c3a51007f3c006c83efa36a36))
+* **privacy:** keep only required GDPR content and fix broken doc links ([#1166](https://github.com/openstreetlifting/openstreetlifting/issues/1166)) ([769e22a](https://github.com/openstreetlifting/openstreetlifting/commit/769e22af835b1c3119e10d72b1304f6e21ff2a90))
+
 ## [0.90.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.89.0...v0.90.0) (2026-12-06)
 
 
