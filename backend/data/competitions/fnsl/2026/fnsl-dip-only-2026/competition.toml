@@ -1,0 +1,21 @@
+event = "D"
+sources = [
+    "https://www.instagram.com/p/DgxDUWOkeqp/",
+    "https://www.instagram.com/p/DgPlEC-kTEp/",
+]
+
+[competition]
+name = "Dips Only"
+series = "fnsl-dips-only"
+start_date = "2026-12-05"
+city = "Sevran"
+venue = "Gymnase Maurice-Baquet"
+region = "Île-de-France"
+country = "FR"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "FNSL"
+abbreviation = "FNSL"
+country = "FR"
