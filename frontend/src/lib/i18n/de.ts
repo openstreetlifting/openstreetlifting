@@ -6,10 +6,6 @@ export default {
   'Rivals (class: {weightClass})': 'Rivalen (Klasse: {weightClass})',
   'Ranking scope': 'Ranglistenbereich',
   'Profile athlete': 'Athlet dieses Profils',
-  'An MPDS total in the latest MPDS category is needed to show nearby athletes.':
-    'Ein MPDS-Gesamtergebnis in der neuesten MPDS-Gewichtsklasse ist nötig, um benachbarte Athleten anzuzeigen.',
-  'The only ranked athlete in this category and scope.':
-    'Der einzige gewertete Athlet in dieser Gewichtsklasse und diesem Bereich.',
 
   'Back to rankings': 'Zurück zu den Ranglisten',
   'Get in touch': 'Kontakt aufnehmen',
@@ -27,7 +23,6 @@ export default {
   'Open menu': 'Menü öffnen',
   'Close menu': 'Menü schließen',
   'Performance over time': 'Leistungsentwicklung',
-  'Shown after two full MPDS meets.': 'Wird nach zwei vollständigen MPDS-Wettkämpfen angezeigt.',
   Event: 'Format',
   Best: 'Bestleistung',
   Date: 'Datum',
@@ -228,7 +223,6 @@ export default {
     'Gib einen Zielwert größer als null ein, um das passende Total und Körpergewicht zu berechnen.',
   'Clear search & filters': 'Suche und Filter zurücksetzen',
   'Clear search': 'Suche löschen',
-  'Country not recorded': 'Land nicht erfasst',
   'Weight class': 'Gewichtsklasse',
   Ranking: 'Rangliste',
   Metric: 'Kennzahl',
@@ -237,7 +231,6 @@ export default {
   'Best RIS': 'Bester RIS',
   'Competition history': 'Wettkampfhistorie',
   Division: 'Division',
-  'No competition history available': 'Keine Wettkämpfe erfasst',
   Venue: 'Wettkampfstätte',
   'Ranked by': 'Wertung',
   Divisions: 'Divisionen',
@@ -267,10 +260,7 @@ export default {
   Male: 'Männlich',
   Female: 'Weiblich',
   Mixed: 'Gemischt',
-  'Not ranked': 'Nicht in der Rangliste',
   Global: 'Weltweit',
-  National: 'National',
-  'Country needed for national ranking': 'Für die nationale Rangliste fehlt das Land',
   'Oops, no athletes found.': 'Ups, keine Athleten gefunden.',
   'No athletes to show yet.': 'Noch keine Athleten erfasst.',
   'No ranked results in this view yet.':

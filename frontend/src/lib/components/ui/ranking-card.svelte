@@ -11,16 +11,14 @@
     place,
     field,
     href,
-    missingLabel,
     background,
     flagBackground = false,
     children,
   }: {
     heading: string;
-    place?: number;
-    field?: number;
-    href?: ResolvedPathname;
-    missingLabel: string;
+    place: number;
+    field: number;
+    href: ResolvedPathname;
     background?: Snippet;
     flagBackground?: boolean;
     children?: Snippet;
@@ -28,8 +26,6 @@
 </script>
 
 <MetricCard {heading} {href} {background} {flagBackground} footer={children}>
-  {#if place !== undefined && field !== undefined}
-    <span class={TEXT.cardFigure}>#{i18n.number(place, 0)}</span>
-    <span class="font-mono text-meta text-secondary">/ {i18n.number(field, 0)}</span>
-  {:else}<span class="text-body text-secondary">{missingLabel}</span>{/if}
+  <span class={TEXT.cardFigure}>#{i18n.number(place, 0)}</span>
+  <span class="font-mono text-meta text-secondary">/ {i18n.number(field, 0)}</span>
 </MetricCard>

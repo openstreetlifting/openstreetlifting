@@ -66,26 +66,23 @@ it('switches to the national neighborhood without leaving the profile', async ()
   await expect.element(page.getByRole('link', { name: /Robin tied/ })).toBeVisible();
 });
 
-it('explains unavailable national rankings while preserving global context', async () => {
+it('shows global rivals without a switch when national rankings are unavailable', async () => {
   render(AthleteNeighbors, {
     neighbors: { ...neighbors, national: null },
     athleteSlug: 'profile',
     country: null,
   });
-  await page.getByRole('button', { name: 'National', exact: true }).click();
-  await expect.element(page.getByText('Country needed for national ranking')).toBeVisible();
-  await page.getByRole('button', { name: 'Global', exact: true }).click();
+  expect(page.getByRole('button').elements()).toHaveLength(0);
   await expect.element(page.getByRole('link', { name: /Robin above/ })).toBeVisible();
 });
 
-it('explains a missing qualifying total', async () => {
-  render(AthleteNeighbors, { neighbors: null, athleteSlug: 'profile', country: 'FR' });
-  await expect
-    .element(
-      page.getByText('An MPDS total in the latest MPDS category is needed to show nearby athletes.')
-    )
-    .toBeVisible();
-});
+it.each([null, { ...neighbors, global: [neighbors.global[1]], national: null }])(
+  'hides the section when there are no rivals (%#)',
+  async (data) => {
+    render(AthleteNeighbors, { neighbors: data, athleteSlug: 'profile', country: 'FR' });
+    await expect.element(page.getByRole('region', { name: 'Rivals' })).not.toBeInTheDocument();
+  }
+);
 
 it('converts totals and the category with the weight preference', async () => {
   const preference = new WeightPreference(() => 'lb');
