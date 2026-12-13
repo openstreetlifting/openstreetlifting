@@ -1,0 +1,16 @@
+event = "PD"
+sources = ["https://www.instagram.com/p/Dgsosg_ABkL/"]
+
+[competition]
+name = "Pull & Dip Only"
+start_date = "2026-11-28"
+city = "Eindhoven"
+venue = "Indoor Sportcentrum Eindhoven"
+country = "NL"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "Dutch Streetlifting Nationals"
+abbreviation = "DSN"
+country = "NL"
