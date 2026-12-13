@@ -33,12 +33,6 @@ The archive is a public record that athletes, federations and record lists rely 
 
 6. **Resolve identities** of every athlete the source introduces before writing their name or country, because a spelling variant silently creates a second athlete. Run the lookup on all names at once from the worktree, then apply [references/athletes.md](references/athletes.md):
 
-   ```sh
-   .agents/skills/extract-competition/scripts/lookup_athletes.py --file names.txt   # one "First Last" per line
-   ```
-
-   Keep `names.txt` outside the repo. The output stays short on purpose; rerun with `--max-partial 20` for one name when its partial matches deserve a closer look.
-
 7. **Merge.** Add rows and fill empty cells; leave existing data outside the source's scope alone, since it may come from a source you have not seen. Explain any correction with its evidence. Append to `sources`, keeping earlier entries.
 
 8. **Validate** from `backend` until there are no errors:

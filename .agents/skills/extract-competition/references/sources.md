@@ -15,12 +15,12 @@ Cite the post URL, not CDN URLs, which expire. Cite only links anyone can open, 
 
 One weight class per image; sex and class come from the header (`Female -52kg`). No bodyweight, so record the RIS and leave bodyweight empty.
 
-| Appearance | Meaning |
-| --- | --- |
-| Green | Success, superseded |
-| Orange box | Counted best |
-| Red | Failure |
-| All red in a movement, pink row, `Dis` | Bomb-out |
+| Appearance                             | Meaning             |
+| -------------------------------------- | ------------------- |
+| Green                                  | Success, superseded |
+| Orange box                             | Counted best        |
+| Red                                    | Failure             |
+| All red in a movement, pink row, `Dis` | Bomb-out            |
 
 Zoom in to tell quarter kilos apart (`26.25` vs `26.75`). A grey globe means unknown country. Ask for truncated names. Copy the printed placings. When one disagrees with the totals, reconcile bests against the total, then report the contradiction the import raises.
 
