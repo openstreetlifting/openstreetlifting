@@ -74,7 +74,7 @@ async fn omits_rank_when_disqualified(pool: PgPool) {
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]
-async fn excludes_disqualified_results_from_rankings(pool: PgPool) {
+async fn ranks_successful_lifts_even_when_disqualified(pool: PgPool) {
     import(
         &pool,
         competition(
@@ -88,12 +88,12 @@ async fn excludes_disqualified_results_from_rankings(pool: PgPool) {
     assert_eq!(names, vec!["Clean"], "a thrown-out total is not a total");
     assert_eq!(count, 1, "the count has to agree with the rows");
 
-    let (names, _) = board(&pool, RankingMovement::Squat).await;
-    assert_eq!(
-        names,
-        vec!["Clean"],
-        "the single movement boards drop it too"
-    );
+    let (names, count) = board(&pool, RankingMovement::Squat).await;
+    assert_eq!(names, vec!["Disqualified", "Clean"]);
+    assert_eq!(count, 2);
+
+    let (names, _) = board(&pool, RankingMovement::Ris).await;
+    assert!(!names.contains(&"Disqualified".to_owned()));
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]

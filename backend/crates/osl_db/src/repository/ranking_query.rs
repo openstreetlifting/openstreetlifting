@@ -30,6 +30,7 @@ fn scored_on(movement: RankingMovement) -> String {
         format!(
             "EXISTS (SELECT 1 FROM lifts scored \
              WHERE scored.participant_id = cp.participant_id \
+               AND scored.max_weight IS NOT NULL \
                AND scored.movement_name = '{}')",
             movement.as_str()
         )
@@ -53,6 +54,7 @@ fn push_ranked_on_metric(query: &mut QueryBuilder<Postgres>, filter: &RankingFil
         filter.movement,
         RankingMovement::Total | RankingMovement::Ris
     ) {
+        query.push(" AND cp.status = 'competed' ");
         query.push(" AND c.event_code = ");
         query.push_bind(filter.event.clone());
     }
@@ -71,7 +73,7 @@ pub(crate) fn ranked_results(
             INNER JOIN competitions c ON cp.competition_id = c.competition_id
             INNER JOIN federations f ON c.federation_id = f.federation_id
             LEFT JOIN weight_classes wc ON wc.weight_class_id = cp.weight_class_id
-            WHERE cp.status = 'competed'
+            WHERE cp.status IN ('competed', 'disqualified')
         ",
     );
     push_ranked_on_metric(&mut query, filter);
@@ -116,9 +118,9 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
                     MAX(CASE WHEN l.movement_name = 'Pull-up' THEN l.max_weight END) as pullup,
                     MAX(CASE WHEN l.movement_name = 'Dips' THEN l.max_weight END) as dips,
                     MAX(CASE WHEN l.movement_name = 'Squat' THEN l.max_weight END) as squat,
-                    cp.total,
-                    cp.ris_score,
-                    cp.ris_source
+                    CASE WHEN cp.status = 'competed' THEN cp.total END AS total,
+                    CASE WHEN cp.status = 'competed' THEN cp.ris_score END AS ris_score,
+                    CASE WHEN cp.status = 'competed' THEN cp.ris_source END AS ris_source
                 FROM competition_participants cp
                 INNER JOIN athletes a ON cp.athlete_id = a.athlete_id
                 INNER JOIN competitions c ON cp.competition_id = c.competition_id
@@ -129,7 +131,7 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
                 LEFT JOIN athlete_socials ats
                     ON ats.athlete_id = a.athlete_id
                    AND ats.social_id = (SELECT social_id FROM socials WHERE name = 'instagram')
-                WHERE cp.status = 'competed'
+                WHERE cp.status IN ('competed', 'disqualified')
                   AND (l.lift_id IS NOT NULL OR cp.total IS NOT NULL OR cp.ris_score IS NOT NULL)
             ",
     );
