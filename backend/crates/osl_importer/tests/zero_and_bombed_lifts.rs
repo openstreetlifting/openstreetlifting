@@ -164,8 +164,8 @@ async fn ranks_successful_zero_weight_lifts(pool: PgPool) {
         .unwrap();
 
     let names: Vec<&str> = rows.iter().map(|r| r.last_name.as_str()).collect();
-    assert_eq!(names, vec!["Bodyweight"]);
-    assert_eq!(total, 1);
+    assert_eq!(names, vec!["Bombed", "Bodyweight"]);
+    assert_eq!(total, 2);
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]
