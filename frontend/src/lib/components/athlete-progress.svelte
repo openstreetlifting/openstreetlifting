@@ -84,17 +84,17 @@
   }
 </script>
 
-<ChartPanel title={i18n.t('Performance over time')}>
-  <ul class="{TEXT.meta} mb-2 flex flex-wrap gap-x-4 gap-y-1 text-secondary">
-    {#each LIFTS as lift (lift.key)}
-      <li class="flex items-center gap-2">
-        <span class="size-2.5 rounded-xs" style:background={lift.tone} aria-hidden="true"></span>
-        {i18n.t(lift.label)}
-      </li>
-    {/each}
-  </ul>
+{#if charted}
+  <ChartPanel title={i18n.t('Performance over time')}>
+    <ul class="{TEXT.meta} mb-2 flex flex-wrap gap-x-4 gap-y-1 text-secondary">
+      {#each LIFTS as lift (lift.key)}
+        <li class="flex items-center gap-2">
+          <span class="size-2.5 rounded-xs" style:background={lift.tone} aria-hidden="true"></span>
+          {i18n.t(lift.label)}
+        </li>
+      {/each}
+    </ul>
 
-  {#if charted}
     {#key weights.unit}
       <div
         class="{CHART.plot} w-full"
@@ -261,13 +261,5 @@
         </Chart>
       </div>
     {/key}
-  {:else}
-    <div
-      class="{CHART.plot} flex w-full items-center justify-center rounded-sm border border-dashed border-stroke"
-    >
-      <p class="{TEXT.meta} text-muted">
-        {i18n.t('Shown after two full MPDS meets.')}
-      </p>
-    </div>
-  {/if}
-</ChartPanel>
+  </ChartPanel>
+{/if}

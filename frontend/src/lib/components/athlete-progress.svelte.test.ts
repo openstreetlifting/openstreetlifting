@@ -99,8 +99,10 @@ it('converts weights to pounds and keeps a real zero', async () => {
     .toBeInTheDocument();
 });
 
-it('keeps an empty frame until two full MPDS meets exist', async () => {
+it('hides the chart until two full MPDS meets exist', async () => {
   render(AthleteProgress, { meets: meets.slice(0, 1) });
-  await expect.element(page.getByText('Shown after two full MPDS meets.')).toBeVisible();
+  await expect
+    .element(page.getByRole('heading', { name: 'Performance over time' }))
+    .not.toBeInTheDocument();
   expect(page.getByRole('button').elements()).toHaveLength(0);
 });

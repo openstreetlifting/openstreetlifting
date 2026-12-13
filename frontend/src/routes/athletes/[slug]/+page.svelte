@@ -15,7 +15,6 @@
   import {
     MetricCard,
     RankingCard,
-    ResultState,
     Breadcrumb,
     Flag,
     Table,
@@ -137,7 +136,15 @@
     athlete.best_total && athlete.best_ris ? 'md:col-span-2' : 'col-span-2 md:col-span-4'
   );
 
-  const selectedMetric = $derived(asRankingMetric(page.url.searchParams.get('ranking')) ?? 'ris');
+  const rankedMetrics = $derived(RANKING_SORTS.filter(({ value }) => athlete.standing?.[value]));
+  const requestedMetric = $derived(asRankingMetric(page.url.searchParams.get('ranking')) ?? 'ris');
+  const selectedMetric = $derived(
+    athlete.standing?.[requestedMetric]
+      ? requestedMetric
+      : athlete.standing?.ris
+        ? 'ris'
+        : rankedMetrics[0]?.value
+  );
 
   function updateRanking(value: string) {
     const params = new SvelteURLSearchParams(page.url.search);
@@ -154,8 +161,7 @@
     );
   }
 
-  const selectedStanding = $derived(athlete.standing?.[selectedMetric] ?? null);
-  const selectedCountry = $derived(selectedStanding?.country?.code ?? athlete.country);
+  const selectedStanding = $derived(athlete.standing?.[selectedMetric]);
   const selectedBoardFilters = $derived.by((): Record<string, string> =>
     selectedMetric === 'ris'
       ? {}
@@ -250,10 +256,6 @@
       {/if}
     </div>
 
-    {#if !athlete.country}
-      <p class="mt-1 text-body text-secondary">{i18n.t('Country not recorded')}</p>
-    {/if}
-
     {#if athlete.native_name}
       <p class="mt-1 break-words text-lead text-secondary">{athlete.native_name}</p>
     {/if}
@@ -273,18 +275,16 @@
   {#snippet standing(
     country: string | null,
     scope: string,
-    place: number | undefined,
-    field: number | undefined,
-    query: string | undefined,
-    missingLabel = i18n.t('Not ranked')
+    place: number,
+    field: number,
+    query: string
   )}
     <RankingCard
       heading={scope}
       {place}
       {field}
-      {missingLabel}
       flagBackground={country !== null}
-      href={query ? i18n.href(resolve(`?${query}`)) : undefined}
+      href={i18n.href(resolve(`?${query}`))}
     >
       {#snippet background()}
         {#if country}<Flag countryCode={country} background />
@@ -297,7 +297,7 @@
       {/if}
     </RankingCard>
   {/snippet}
-  {#if athlete.standing}
+  {#if selectedStanding}
     <div class="mb-section max-w-summary">
       <div class="mb-3 flex items-center justify-between gap-3">
         <Text as="h2" variant="heading" class="text-ink">{i18n.t('Ranking')}</Text>
@@ -309,7 +309,7 @@
             onchange={(event) => updateRanking(event.currentTarget.value)}
             class="px-3 py-1.5"
           >
-            {#each RANKING_SORTS as metric (metric.value)}
+            {#each rankedMetrics as metric (metric.value)}
               <option value={metric.value}>{i18n.t(metric.label)}</option>
             {/each}
           </Select>
@@ -319,25 +319,20 @@
         {@render standing(
           null,
           i18n.t('Global'),
-          selectedStanding?.global.place,
-          selectedStanding?.global.field,
-          selectedStanding
-            ? boardQuery(selectedStanding.global.place, selectedBoardFilters)
-            : undefined
+          selectedStanding.global.place,
+          selectedStanding.global.field,
+          boardQuery(selectedStanding.global.place, selectedBoardFilters)
         )}
-        {@render standing(
-          selectedCountry,
-          selectedCountry ? countryName(selectedCountry, i18n.locale) : i18n.t('National'),
-          selectedStanding?.country?.place,
-          selectedStanding?.country?.field,
-          selectedStanding?.country && selectedCountry
-            ? boardQuery(selectedStanding.country.place, {
-                ...selectedBoardFilters,
-                country: selectedCountry,
-              })
-            : undefined,
-          selectedCountry ? i18n.t('Not ranked') : i18n.t('Country needed for national ranking')
-        )}
+        {#if selectedStanding.country}
+          {@const country = selectedStanding.country}
+          {@render standing(
+            country.code,
+            countryName(country.code, i18n.locale),
+            country.place,
+            country.field,
+            boardQuery(country.place, { ...selectedBoardFilters, country: country.code })
+          )}
+        {/if}
       </div>
     </div>
   {/if}
@@ -418,7 +413,9 @@
     />
   {/key}
 
-  <div class="grid items-stretch gap-tile lg:auto-rows-fr lg:grid-cols-2">
+  <div
+    class="mb-section grid items-stretch gap-tile empty:hidden lg:auto-rows-fr lg:has-[>:nth-child(2)]:grid-cols-2"
+  >
     <AthleteProgress athleteSlug={athlete.slug} {meets} />
 
     {#if balance}
@@ -426,9 +423,9 @@
     {/if}
   </div>
 
-  <div class={LAYOUT.section}>
-    <Text as="h2" variant="heading" class="mb-3 text-ink">{i18n.t('Competition history')}</Text>
-    {#if athlete.competitions.length > 0}
+  {#if athlete.competitions.length > 0}
+    <div>
+      <Text as="h2" variant="heading" class="mb-3 text-ink">{i18n.t('Competition history')}</Text>
       <Table
         rows={athlete.competitions}
         itemName="competition"
@@ -561,8 +558,6 @@
           {/each}
         {/snippet}
       </Table>
-    {:else}
-      <ResultState title={i18n.t('No competition history available')} />
-    {/if}
-  </div>
+    </div>
+  {/if}
 </div>

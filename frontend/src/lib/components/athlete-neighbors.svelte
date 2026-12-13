@@ -19,10 +19,16 @@
   const i18n = useI18n();
   const weights = useWeightUnit();
   const SCOPES = ['global', 'national'] as const;
-  let scope = $state<(typeof SCOPES)[number]>('global');
-  const rows = $derived(neighbors?.[scope] ?? []);
-  const own = $derived(rows.find((row) => row.slug === athleteSlug));
-  const lineup = $derived(rows.toReversed());
+  const scopes = $derived(
+    SCOPES.filter((scope) => {
+      if (scope === 'national' && !country) return false;
+      const rows = neighbors?.[scope];
+      return rows && rows.length > 1 && rows.some((row) => row.slug === athleteSlug);
+    })
+  );
+  let selectedScope = $state<(typeof SCOPES)[number]>('global');
+  const scope = $derived(scopes.includes(selectedScope) ? selectedScope : scopes[0]);
+  const lineup = $derived(neighbors?.[scope]?.toReversed() ?? []);
   const weightClass = $derived(weights.weightClass(neighbors?.category, i18n.locale));
   const signed = (gap: number) =>
     `${gap > 0 ? '+' : '−'}${weights.format(Math.abs(gap), i18n.locale)}`;
@@ -37,35 +43,27 @@
   </span>
 {/snippet}
 
-<section class="@container mb-section" aria-label={i18n.t('Rivals')}>
-  <div class="mb-4">
-    <Text as="h2" variant="heading" class="text-ink">
-      {weightClass ? i18n.t('Rivals (class: {weightClass})', { weightClass }) : i18n.t('Rivals')}
-    </Text>
-    <SegmentedControl
-      class="mt-3"
-      items={SCOPES}
-      key={(option) => option}
-      selected={(option) => option === scope}
-      onselect={(option) => (scope = option)}
-      label={i18n.t('Ranking scope')}
-    >
-      {#snippet children(option)}
-        {option === 'global'
-          ? i18n.t('Global')
-          : country
-            ? countryName(country, i18n.locale)
-            : i18n.t('National')}
-      {/snippet}
-    </SegmentedControl>
-  </div>
-  {#if scope === 'national' && !country}
-    <Text variant="body" class="text-muted">{i18n.t('Country needed for national ranking')}</Text>
-  {:else if !neighbors || !own}
-    <Text variant="body" class="text-muted">
-      {i18n.t('An MPDS total in the latest MPDS category is needed to show nearby athletes.')}
-    </Text>
-  {:else}
+{#if scopes.length}
+  <section class="@container mb-section" aria-label={i18n.t('Rivals')}>
+    <div class="mb-4">
+      <Text as="h2" variant="heading" class="text-ink">
+        {weightClass ? i18n.t('Rivals (class: {weightClass})', { weightClass }) : i18n.t('Rivals')}
+      </Text>
+      {#if scopes.length > 1 && country}
+        <SegmentedControl
+          class="mt-3"
+          items={scopes}
+          key={(option) => option}
+          selected={(option) => option === scope}
+          onselect={(option) => (selectedScope = option)}
+          label={i18n.t('Ranking scope')}
+        >
+          {#snippet children(option)}
+            {option === 'global' ? i18n.t('Global') : countryName(country, i18n.locale)}
+          {/snippet}
+        </SegmentedControl>
+      {/if}
+    </div>
     <ol
       class="flex flex-col-reverse gap-0.5 text-body @3xl:flex-row @3xl:flex-wrap @3xl:items-baseline @3xl:gap-x-4 @3xl:gap-y-2"
       aria-label={i18n.t('Athletes')}
@@ -117,10 +115,5 @@
         </li>
       {/each}
     </ol>
-    {#if own.field === 1}
-      <Text variant="meta" class="mt-3 text-muted">
-        {i18n.t('The only ranked athlete in this category and scope.')}
-      </Text>
-    {/if}
-  {/if}
-</section>
+  </section>
+{/if}

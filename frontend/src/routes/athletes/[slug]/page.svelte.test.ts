@@ -238,7 +238,7 @@ it('switches both cards and their leaderboard filters for every kilogram metric'
   );
 });
 
-it('shows unranked cards without links when the selected metric is missing', async () => {
+it('defaults to the available ranking when RIS is missing', async () => {
   const partial = athlete();
   partial.standing = {
     ris: null,
@@ -249,15 +249,8 @@ it('shows unranked cards without links when the selected metric is missing', asy
     squat: null,
   };
   render(AthletePage, { data: { locale: 'en', risEdition: 2026, athlete: partial } });
-  await expect.element(page.getByRole('combobox', { name: 'Metric' })).toHaveValue('ris');
-  expect(page.getByRole('link', { name: /Global/ }).elements()).toHaveLength(0);
-  const countryCards = page
-    .getByRole('link', { name: /France/ })
-    .elements()
-    .filter((link) => link.getAttribute('href')?.startsWith('/?'));
-  expect(countryCards).toHaveLength(0);
-  await expect.element(page.getByText('Not ranked', { exact: true }).first()).toBeVisible();
-  await page.getByRole('combobox', { name: 'Metric' }).selectOptions('pullup');
+  await expect.element(page.getByRole('combobox', { name: 'Metric' })).toHaveValue('pullup');
+  expect(page.getByRole('option').elements()).toHaveLength(1);
   await expect.element(page.getByRole('link', { name: /Global.*#101/ })).toBeVisible();
 });
 
@@ -266,7 +259,9 @@ it('omits the ranking controls when the athlete has no ranked performances', asy
   unranked.standing = null;
   render(AthletePage, { data: { locale: 'en', risEdition: 2026, athlete: unranked } });
   expect(page.getByRole('combobox', { name: 'Metric' }).elements()).toHaveLength(0);
-  await expect.element(page.getByRole('heading', { name: 'Competition history' })).toBeVisible();
+  await expect
+    .element(page.getByRole('heading', { name: 'Competition history' }))
+    .not.toBeInTheDocument();
 });
 
 it('renders multiple divisions from the same meet and distinguishes absent, bombed and zero lifts', async () => {
@@ -354,34 +349,33 @@ it('does not mistake a classless category name for a weight class', async () => 
   expect(header.textContent).toContain('Male');
 });
 
-it('keeps global rankings and history when country is not recorded', async () => {
+it('keeps only global rankings when country is not recorded', async () => {
   const lifter = athlete();
   lifter.country = null;
   for (const metric of Object.values(lifter.standing!)) {
     if (metric) metric.country = null;
   }
   render(AthletePage, { data: { locale: 'en', risEdition: 2026, athlete: lifter } });
-  await expect.element(page.getByText('Country not recorded', { exact: true })).toBeVisible();
-  await expect
-    .element(page.getByText('Country needed for national ranking', { exact: true }))
-    .toBeVisible();
+  expect(page.getByText('France').elements()).toHaveLength(0);
   await expect.element(page.getByRole('link', { name: /Global.*#101/ })).toBeVisible();
-  await expect.element(page.getByRole('heading', { name: 'Competition history' })).toBeVisible();
+  await expect
+    .element(page.getByRole('heading', { name: 'Competition history' }))
+    .not.toBeInTheDocument();
   expect(page.getByRole('link', { name: /France/ }).elements()).toHaveLength(0);
   await page.getByRole('combobox', { name: 'Metric' }).selectOptions('total');
   await expect.element(page.getByRole('link', { name: /Global.*#101/ })).toBeVisible();
-  await expect
-    .element(page.getByText('Country needed for national ranking', { exact: true }))
-    .toBeVisible();
+  expect(page.getByText('France').elements()).toHaveLength(0);
 });
 
-it('keeps an empty performance frame and drops lift balance when neither has data', async () => {
+it('hides both charts when neither has enough data', async () => {
   const lifter = athlete();
   lifter.total_competitions = 1;
   lifter.lift_balance = { ...balance('Elite Men -80kg'), field: 9 };
   render(AthletePage, { data: { locale: 'en', risEdition: 2026, athlete: lifter } });
   await expect.element(page.getByRole('heading', { name: /Alex Martin/, level: 1 })).toBeVisible();
-  await expect.element(page.getByText('Shown after two full MPDS meets.')).toBeVisible();
+  await expect
+    .element(page.getByRole('heading', { name: 'Performance over time' }))
+    .not.toBeInTheDocument();
   expect(page.getByRole('heading', { name: 'Lift balance' }).elements()).toHaveLength(0);
 });
 
@@ -391,8 +385,9 @@ it('shows lift balance as its own section after a single competition', async () 
   lifter.lift_balance = balance('Elite Men -80kg');
   render(AthletePage, { data: { locale: 'en', risEdition: 2026, athlete: lifter } });
   await expect.element(page.getByRole('heading', { name: 'Lift balance', level: 2 })).toBeVisible();
-  expect(page.getByRole('heading', { name: 'Performance', level: 2 }).elements()).toHaveLength(0);
-  await expect.element(page.getByText('Shown after two full MPDS meets.')).toBeVisible();
+  await expect
+    .element(page.getByRole('heading', { name: 'Performance over time' }))
+    .not.toBeInTheDocument();
 });
 
 it('marks a lift that is a current record', async () => {
