@@ -4,13 +4,9 @@ A spelling difference or swapped name silently creates a second athlete, so look
 
 ## Lookup
 
-Search one name part at a time (surname, then first name) to catch swapped order, paging as needed:
+Run [`scripts/lookup_athletes.py`](../scripts/lookup_athletes.py) with every name from the source. It searches each name part separately, ignoring accents, case and small misspellings, so swapped order and spelling variants surface. It checks every `entries.csv` in the repo (complete, including athletes the rankings API omits) and the public rankings API. A full match lists everyone whose name contains every part, in any order; that covers swapped names and extra middle names, so read every full match, not only the first. Rows marked `~` match only some parts and appear only when nothing matched fully; most are unrelated people sharing a first name, but read them for heavier misspellings. When two full matches look like one person (`Niccolo` / `Niccolò`), that is an archive split to report, not a choice to make silently.
 
-```sh
-curl -s 'https://api.openstreetlifting.org/api/v1/rankings?q=chevillard&page_size=50'
-```
-
-Each hit's `athlete` carries `first_name`, `last_name`, `country`, and `athlete_id`; details at `/athletes/{slug}?include=competitions,records`. Use the API for identity and country only, never to fill results. Report conflicts with the source, and report an unreachable API as unresolved checks.
+Details of an API athlete are at `https://api.openstreetlifting.org/api/v1/athletes/{slug}?include=competitions,records`. Use the archive for identity and country only, never to fill results: results must trace to this competition's source. Report conflicts with the source, and report an unreachable API as an unresolved check.
 
 | Finding | Action |
 | --- | --- |

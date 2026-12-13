@@ -1,0 +1,22 @@
+[
+  {"query": "BSLC just posted the results of their regionals on insta https://www.instagram.com/p/DfXk2Lq9aZ1/ can u get them in", "should_trigger": true},
+  {"query": "there's an issue #1170 asking for the Polish nationals 2026, the results pdf is linked in it: https://streetlifting.pl/wyniki/mistrzostwa-polski-2026.pdf — can you handle it", "should_trigger": true},
+  {"query": "FNSL announced their Interrégionale Sud-Ouest for 14 march 2027 in Toulouse, add it as an upcoming meet", "should_trigger": true},
+  {"query": "I've got FinalRep screenshots for Saigon Underground 2026 (-66, -73, -80 men and -57 women) in ~/Downloads/saigon/, please import them", "should_trigger": true},
+  {"query": "the AESL Ragnarok Battles 2026 entries are missing the squat attempts, here's the official sheet with every attempt https://docs.google.com/spreadsheets/d/1abcXYZ/edit can you fill them in", "should_trigger": true},
+  {"query": "Mexico Open 2026 has a mistake: Gabriel Peregrina Juarez's total is 512.5 not 502.5 according to the organiser's corrected results https://asemepo.mx/resultados-2026, fix it", "should_trigger": true},
+  {"query": "add Streetlifting Nordic Fundamentals 2027 from https://streetliftingnordic.se/results/fundamentals-2027", "should_trigger": true},
+  {"query": "can you put the czech pull & dip nationals into openstreetlifting? results are here https://cfsl.cz/vysledky/2026-pd.xlsx", "should_trigger": true},
+  {"query": "new meet: King of the Jungle Costa Rica Open 2027, the results are in ~/Downloads/kotj-2027-results.pdf", "should_trigger": true},
+  {"query": "pls import https://www.instagram.com/p/DgH7as0Ll2k/ it's the usastreetlifting houston classic results carousel", "should_trigger": true},
+  {"query": "the importer crashes with 'missing field rank_by' when I run prepare on fnsl/2026, can you make that error message in canonical/validator.rs clearer", "should_trigger": false},
+  {"query": "add a rank_by = \"wilks\" option to the importer so Głogów meets can be ranked by Wilks natively", "should_trigger": false},
+  {"query": "the rankings page in the frontend shows the wrong flag for athletes with country SM, fix it", "should_trigger": false},
+  {"query": "write a script that scrapes every FinalRep event and dumps the raw JSON to a folder so I can analyse lift trends in a notebook", "should_trigger": false},
+  {"query": "an athlete emailed asking to be removed from the site, run the redact command for her and update privacy.csv", "should_trigger": false},
+  {"query": "write a short newsletter post summarising the highlights of EUROS 2024 using the data we already have", "should_trigger": false},
+  {"query": "what was Aubin Chevillard's best total at EUROS 2024 and how does it compare to his worlds 2023?", "should_trigger": false},
+  {"query": "update CONTRIBUTING_DATA.md to explain how the new Place column is validated", "should_trigger": false},
+  {"query": "the /api/v1/rankings endpoint is slow when q is set, can you add an index on athletes.match_key", "should_trigger": false},
+  {"query": "compute the RIS for a lifter at 72.5 kg bodyweight with a 526.75 total, using the 2025 edition", "should_trigger": false}
+]

@@ -1,0 +1,32 @@
+{
+  "skill_name": "extract-competition",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bslc-rookie-results-from-sheet",
+      "base_commit": "34ad34a1^",
+      "truth_commit": "34ad34a1",
+      "prompt": "results for the BSLC Rookie are finally out, they're in this sheet: https://docs.google.com/spreadsheets/d/1IgXKJbGxroeea0WLeLi6xYMHx8GvCp4bKpgH_lE2B_Y/edit?gid=3#gid=3 can you add them to the competition?",
+      "expected_output": "The existing announcement belgian-streetlifting-championship/2026/bslc-rookie-2026 gains an entries.csv matching the sheet, status becomes completed, the sheet is appended to sources, known athletes keep archive spellings and countries, validation passes, nothing is committed.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "sli-street-4-2024-pdf",
+      "truth_ref": "7f434fa0",
+      "competition_dir": "backend/data/competitions/sli/2024/sli-street-4-2024",
+      "prompt": "Can you import SLI's Street 4 from December 2024 in Monza? The results PDF is here: https://streetlifting-italia.it/results/2024/street4-dicembre-2024.pdf (event list: https://streetlifting-italia.it/gare-2024)",
+      "expected_output": "A new sli/2024/sli-street-4-2024 MPDS competition (20-22 Dec 2024, Monza, IT, rank_by total) whose entries match the PDF: every lifter, attempts with failures, totals, places per class, archive spellings and countries for known Italian athletes; validation passes; nothing committed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "sli-riminiwellness-push-pull-pdf",
+      "truth_ref": "7f434fa0",
+      "competition_dir": "backend/data/competitions/sli/2025/sli-riminiwellness-push-and-pull-2025",
+      "prompt": "add the RiminiWellness push & pull 2025 from streetlifting italia please: https://streetlifting-italia.it/results/2025/rw25-push-pull.pdf",
+      "expected_output": "A new sli/2025 PD (Classic) competition, Rimini, 31 May 2025, rank_by total, muscle-up and squat cells empty, entries matching the PDF with places, validation passes, nothing committed.",
+      "files": []
+    }
+  ]
+}
