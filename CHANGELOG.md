@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.92.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.91.0...v0.92.0) (2026-12-13)
+
+
+### Features
+
+* improve skill ([#1172](https://github.com/openstreetlifting/openstreetlifting/issues/1172)) ([ca5c2d0](https://github.com/openstreetlifting/openstreetlifting/commit/ca5c2d0d4a35b5a1118e4eb574e56c45338cb724))
+
+
+### Bug Fixes
+
+* **backend:** update FNSL athlete names, Instagram handles and importer logging ([#1175](https://github.com/openstreetlifting/openstreetlifting/issues/1175)) ([fed4a53](https://github.com/openstreetlifting/openstreetlifting/commit/fed4a533764a8fb2fb5c564d3c6b5eecee3c4597))
+* **data:** correct 4Lift 2026 Elite and Masters RIS rankings ([#1174](https://github.com/openstreetlifting/openstreetlifting/issues/1174)) ([05adf2c](https://github.com/openstreetlifting/openstreetlifting/commit/05adf2cbd72c8ade7b387e47c6bb6f5e986afe84))
+* **frontend:** hide empty sections on athlete profiles ([#1173](https://github.com/openstreetlifting/openstreetlifting/issues/1173)) ([62b7e2a](https://github.com/openstreetlifting/openstreetlifting/commit/62b7e2a66bf45242dc7cc4ac2e26925ff7ceb277))
+
 ## [0.91.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.90.0...v0.91.0) (2026-12-12)
 
 
