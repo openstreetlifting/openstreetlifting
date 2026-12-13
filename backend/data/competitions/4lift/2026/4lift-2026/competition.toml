@@ -1,5 +1,7 @@
 event = "MPDS"
-sources = ["https://www.helloasso.com/associations/annecy-street-event/evenements/4lift-2026-plateau-open"]
+sources = [
+  "https://www.helloasso.com/associations/annecy-street-event/evenements/4lift-2026-plateau-open",
+]
 
 [competition]
 name = "4Lift"
@@ -14,10 +16,10 @@ status = "completed"
 rank_by = "total"
 
 [competition.divisions."FNSL Elite"]
-rank_by = "total"
+rank_by = "ris"
 
 [competition.divisions."FNSL Masters"]
-rank_by = "total"
+rank_by = "ris"
 
 [competition.divisions.Open]
 rank_by = "total"
