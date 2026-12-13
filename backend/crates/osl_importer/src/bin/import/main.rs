@@ -33,7 +33,7 @@ async fn main() -> std::process::ExitCode {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(error) => {
             if std::env::var("LOG_FORMAT").as_deref() != Ok("json") {
-                eprintln!("{error:#}");
+                tracing::error!("{error:#}");
             }
             tracing::error!(fatal = true, error.type = "import_command", "Importer command terminated");
             std::process::ExitCode::FAILURE
@@ -439,7 +439,7 @@ async fn handle_competitions(
             Err(error) => {
                 failures += 1;
                 if std::env::var("LOG_FORMAT").as_deref() != Ok("json") {
-                    eprintln!("{error:#}");
+                    tracing::error!("{error:#}");
                 }
                 tracing::error!(
                     competition = directory.file_name().and_then(|name| name.to_str()).unwrap_or("unknown"),
@@ -517,7 +517,7 @@ fn read_competition(
     report.log_warnings(&canonical.competition.slug);
     if std::env::var("LOG_FORMAT").as_deref() != Ok("json") {
         for warning in &report.warnings {
-            eprintln!("{warning}");
+            tracing::debug!("{warning}");
         }
     }
     Ok((canonical, report.warnings.len()))
