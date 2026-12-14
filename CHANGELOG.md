@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.94.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.93.0...v0.94.0) (2026-12-14)
+
+
+### Features
+
+* **rankings:** flag disqualified results on ranking boards ([#1184](https://github.com/openstreetlifting/openstreetlifting/issues/1184)) ([c6d48fd](https://github.com/openstreetlifting/openstreetlifting/commit/c6d48fd4f4d37d7b80b9a7c6b62c519f93146f57))
+
+
+### Bug Fixes
+
+* **data:** add Instagram handle for Swann Nguyen ([cdcbf44](https://github.com/openstreetlifting/openstreetlifting/commit/cdcbf442c43c0c13a5e1434dfb1000e53874f6c5))
+* **data:** merge Swan Nguyen into Swann Nguyen ([0a42b71](https://github.com/openstreetlifting/openstreetlifting/commit/0a42b71edc56b177fbafc190bf8d7a080fe499e9))
+* **deps:** update frontend dependencies ([#1179](https://github.com/openstreetlifting/openstreetlifting/issues/1179)) ([c0e0c67](https://github.com/openstreetlifting/openstreetlifting/commit/c0e0c67eeb15f0ec4c6039ae18ee3b60d5f17a23))
+* only a bombed movement keeps a disqualified athlete's lifts ranked ([#1181](https://github.com/openstreetlifting/openstreetlifting/issues/1181)) ([38d8217](https://github.com/openstreetlifting/openstreetlifting/commit/38d821729406194ba56d5667fedc5f2f0fb0099f))
+* **rankings:** break every tie by lower bodyweight, then earlier date ([#1183](https://github.com/openstreetlifting/openstreetlifting/issues/1183)) ([1564aaa](https://github.com/openstreetlifting/openstreetlifting/commit/1564aaa044c2e223b8335f00b9ca67377f83bceb))
+
 ## [0.93.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.92.0...v0.93.0) (2026-12-13)
 
 
