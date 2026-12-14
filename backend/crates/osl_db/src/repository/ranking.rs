@@ -5,10 +5,10 @@ use uuid::Uuid;
 
 use super::ranking_query::{
     push_latest_total_class, push_metric_candidates, push_name_match, push_ranking_pool,
-    ranked_results, same_class,
+    ranked_order, ranked_results, same_class,
 };
 use crate::error::Result;
-use crate::params::{RankingBy, RankingFilter, RankingMovement};
+use crate::params::{RankingBy, RankingFilter};
 use crate::projections::ranking::{
     AthleteMetricStandingRow, AthleteNeighborRow, RankingFacets, RankingRow,
 };
@@ -49,18 +49,14 @@ impl<'a> RankingRepository<'a> {
     }
 
     async fn fetch_ranked_entries(&self, filter: &RankingFilter) -> Result<Vec<RankingRow>> {
-        let sort_column = filter.movement.as_column();
-
         let mut query = Self::movement_weights(Some(filter));
         push_ranking_pool(&mut query, filter);
 
         query.push(" , ranked_movements AS ( SELECT *, ROW_NUMBER() OVER (ORDER BY ");
-        query.push(sort_column);
-        query.push(" ");
-        query.push(filter.direction.as_sql());
-        if filter.movement == RankingMovement::Total {
-            query.push(", bodyweight ASC NULLS LAST");
-        }
+        query.push(ranked_order(
+            filter.movement.as_column(),
+            filter.direction.as_sql(),
+        ));
         query.push(", athlete_id, participant_id) as rank FROM ranking_pool ) ");
         query.push(" SELECT * FROM ranked_movements ");
         push_name_match(&mut query, filter);
@@ -122,9 +118,15 @@ impl<'a> RankingRepository<'a> {
             ),
             ranking_pool AS (
                 SELECT DISTINCT ON (metric, athlete_id)
-                    metric, athlete_id, country, value, weight_class_min, weight_class_max
+                    metric, athlete_id, country, value, bodyweight, start_date,
+                    weight_class_min, weight_class_max
                 FROM comparable
-                ORDER BY metric, athlete_id, value DESC, start_date DESC, participant_id
+                ORDER BY metric, athlete_id, ",
+        );
+        let order = ranked_order("value", "DESC");
+        query.push(&order);
+        query.push(
+            r", participant_id
             ),
             placed AS (
                 SELECT
@@ -134,9 +136,17 @@ impl<'a> RankingRepository<'a> {
                     value,
                     weight_class_min,
                     weight_class_max,
-                    ROW_NUMBER() OVER (PARTITION BY metric ORDER BY value DESC, athlete_id) AS global_place,
+                    ROW_NUMBER() OVER (PARTITION BY metric ORDER BY ",
+        );
+        query.push(&order);
+        query.push(
+            r", athlete_id) AS global_place,
                     COUNT(*) OVER (PARTITION BY metric) AS global_field,
-                    ROW_NUMBER() OVER (PARTITION BY metric, country ORDER BY value DESC, athlete_id) AS country_place,
+                    ROW_NUMBER() OVER (PARTITION BY metric, country ORDER BY ",
+        );
+        query.push(&order);
+        query.push(
+            r", athlete_id) AS country_place,
                     COUNT(*) OVER (PARTITION BY metric, country) AS country_field
                 FROM ranking_pool
             )
@@ -181,17 +191,31 @@ impl<'a> RankingRepository<'a> {
             ),
             ranking_pool AS (
                 SELECT DISTINCT ON (athlete_id) * FROM eligible
-                ORDER BY athlete_id, total DESC, start_date DESC, participant_id
+                ORDER BY athlete_id, ",
+        );
+        let order = ranked_order("total", "DESC");
+        query.push(&order);
+        query.push(
+            r", participant_id
             ),
             placed AS (
                 SELECT *,
-                    ROW_NUMBER() OVER (ORDER BY total DESC, athlete_id) AS global_place,
+                    ROW_NUMBER() OVER (ORDER BY ",
+        );
+        query.push(&order);
+        query.push(
+            r", athlete_id) AS global_place,
                     COUNT(*) OVER () AS global_field,
-                    ROW_NUMBER() OVER (PARTITION BY country ORDER BY total DESC, athlete_id) AS country_place,
+                    ROW_NUMBER() OVER (PARTITION BY country ORDER BY ",
+        );
+        query.push(&order);
+        query.push(
+            r", athlete_id) AS country_place,
                     COUNT(*) OVER (PARTITION BY country) AS country_field
                 FROM ranking_pool
             ),
-            target AS (SELECT * FROM placed WHERE athlete_id = ");
+            target AS (SELECT * FROM placed WHERE athlete_id = ",
+        );
         query.push_bind(athlete_id);
         query.push(
             r"),

@@ -156,14 +156,22 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
     query
 }
 
+/// The single ordering of results for one metric: `value` in `direction`, then
+/// the lighter lifter, then the earlier competition (FNSL rulebook, §7).
+///
+/// Boards, profile standings and rivals all rank with it, and use it to pick
+/// each athlete's representative result, so a profile's place always matches
+/// its board. Callers append their own final key (`athlete_id` for places,
+/// `participant_id` for the per-athlete pick). `value` and `direction` must be
+/// code constants: they are written into the SQL, not bound.
+pub(crate) fn ranked_order(value: &str, direction: &str) -> String {
+    format!("{value} {direction} NULLS LAST, bodyweight ASC NULLS LAST, start_date ASC NULLS LAST")
+}
+
 pub(crate) fn push_ranking_pool(query: &mut QueryBuilder<Postgres>, filter: &RankingFilter) {
     query.push(" ranking_pool AS ( SELECT DISTINCT ON (athlete_id) * FROM movement_weights ORDER BY athlete_id, ");
-    query.push(filter.movement.as_column());
-    query.push(" DESC NULLS LAST");
-    if filter.movement == RankingMovement::Total {
-        query.push(", bodyweight ASC NULLS LAST");
-    }
-    query.push(", start_date DESC, participant_id ) ");
+    query.push(ranked_order(filter.movement.as_column(), "DESC"));
+    query.push(", participant_id ) ");
 }
 
 pub(crate) fn push_name_match(query: &mut QueryBuilder<Postgres>, filter: &RankingFilter) {
@@ -183,6 +191,7 @@ pub(crate) fn push_metric_candidates(query: &mut QueryBuilder<Postgres>) {
                 SELECT movement_weights.athlete_id,
                        movement_weights.participant_id,
                        movement_weights.start_date,
+                       movement_weights.bodyweight,
                        movement_weights.country,
                        movement_weights.gender,
                        movement_weights.weight_class_id,

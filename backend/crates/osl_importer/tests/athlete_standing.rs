@@ -307,15 +307,29 @@ async fn matches_leaderboards_when_results_tie(pool: PgPool) {
         &pool,
         common::competition(
             "tied",
+            // Bodyweights run against import order, so the tie-break can't
+            // pass by falling back to athlete order.
             vec![men_80(vec![
-                lifting(athlete("Alice", "French"), ["40", "60", "80", "120"]),
+                weighing(
+                    lifting(athlete("Alice", "French"), ["40", "60", "80", "120"]),
+                    "79",
+                ),
                 from(
-                    lifting(athlete("Bella", "Italian"), ["40", "60", "80", "120"]),
+                    weighing(
+                        lifting(athlete("Bella", "Italian"), ["40", "60", "80", "120"]),
+                        "76",
+                    ),
                     "IT",
                 ),
-                lifting(athlete("Clara", "French"), ["40", "60", "80", "120"]),
+                weighing(
+                    lifting(athlete("Clara", "French"), ["40", "60", "80", "120"]),
+                    "78",
+                ),
                 from(
-                    lifting(athlete("Diana", "Italian"), ["40", "60", "80", "120"]),
+                    weighing(
+                        lifting(athlete("Diana", "Italian"), ["40", "60", "80", "120"]),
+                        "75",
+                    ),
                     "IT",
                 ),
             ])],
@@ -345,26 +359,43 @@ async fn matches_leaderboards_when_results_tie(pool: PgPool) {
                 limit: 50,
             };
             let (rows, field) = repo.get_global_ranking(&filter).await.unwrap();
-            let ids: Vec<_> = rows.iter().map(|row| row.athlete_id).collect();
-            let mut ordered_ids = ids.clone();
-            ordered_ids.sort();
-            assert_eq!(ids, ordered_ids, "ties use a stable athlete order");
+            let expected: Vec<&str> = ["Diana", "Bella", "Clara", "Alice"]
+                .into_iter()
+                .filter(|name| match country {
+                    Some("FR") => ["Clara", "Alice"].contains(name),
+                    Some(_) => ["Diana", "Bella"].contains(name),
+                    None => true,
+                })
+                .collect();
+            assert_eq!(
+                rows.iter()
+                    .map(|row| row.first_name.as_str())
+                    .collect::<Vec<_>>(),
+                expected,
+                "{movement:?} ties go to the lighter athlete"
+            );
             for row in rows {
-                let standings = repo
+                let live = repo
                     .get_athlete_metric_standings(row.athlete_id)
                     .await
                     .unwrap();
-                let standing = metric(&standings, movement);
-                let actual = if country.is_some() {
-                    (standing.country_place, standing.country_field)
-                } else {
-                    (standing.global_place, standing.global_field)
-                };
-                assert_eq!(
-                    actual,
-                    (row.rank, field),
-                    "{movement:?} card must match its board"
-                );
+                let stored = repo
+                    .get_athlete_metric_standings_stored(row.athlete_id)
+                    .await
+                    .unwrap();
+                for (source, standings) in [("live", live), ("stored", stored)] {
+                    let standing = metric(&standings, movement);
+                    let actual = if country.is_some() {
+                        (standing.country_place, standing.country_field)
+                    } else {
+                        (standing.global_place, standing.global_field)
+                    };
+                    assert_eq!(
+                        actual,
+                        (row.rank, field),
+                        "{movement:?} {source} card must match its board"
+                    );
+                }
             }
         }
     }
