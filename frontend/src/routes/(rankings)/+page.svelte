@@ -35,7 +35,12 @@
   import { formatDate, countryName, formatAthleteName } from '#lib/utils/index.js';
   import { CELL, FIGURE, NO_VALUE, SORTED_COLUMN, TEXT_CELL } from '#lib/constants/table.js';
   import { recordFor } from '#lib/utils/records.js';
-  import { RANKING_LIFTS, RANKING_SORTS, RANKING_GENDERS } from '#lib/constants/ranking.js';
+  import {
+    RANKING_LIFTS,
+    RANKING_SORTS,
+    RANKING_GENDERS,
+    isFullEvent,
+  } from '#lib/constants/ranking.js';
   import { RankingsTable } from '#lib/state/rankings-table.svelte.js';
   import { RANKING_FILTERS } from '#lib/constants/filters.js';
   import { rememberRankings } from '#lib/state/rankings-return.svelte.js';
@@ -299,13 +304,17 @@
                 </span>
               </td>
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-                {weights.format(entry.total, i18n.locale)}<RecordMark
-                  worldOnly
-                  mark={entry.total_record}
-                />
+                {#if isFullEvent(entry.event)}
+                  {weights.format(entry.total, i18n.locale)}<RecordMark
+                    worldOnly
+                    mark={entry.total_record}
+                  />
+                {:else}{NO_VALUE}{/if}
               </td>
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-                <RisScore value={entry.ris} source={entry.ris_source} />
+                {#if isFullEvent(entry.event)}
+                  <RisScore value={entry.ris} source={entry.ris_source} />
+                {:else}{NO_VALUE}{/if}
               </td>
               <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
                 <span style:color={liftTone('muscleup')}>
@@ -333,7 +342,13 @@
                   class="{TEXT_CELL.resultCompetition} underline hover:text-secondary"
                 >
                   {entry.competition.name}
-                </a>
+                </a>{#if entry.event && !isFullEvent(entry.event)}
+                  <span
+                    class="ml-1 text-secondary"
+                    title={i18n.t('Format: {event}', { event: entry.event })}
+                  >
+                    {entry.event}
+                  </span>{/if}
               </td>
               <td class="{TABLE_CELL} {CELL.data}" title={entry.federation.name}>
                 <a

@@ -290,6 +290,7 @@ export default {
   entries: 'partecipazioni',
   'Page {page} of {pages} · {count} {items}': 'Pagina {page} di {pages} · {count} {items}',
   '{athlete} on Instagram': '{athlete} su Instagram',
+  'Format: {event}': 'Formato: {event}',
   'in category {category}': 'nella categoria {category}',
   'Attempt {slot}: {weight} {unit}, {result}': 'Tentativo {slot}: {weight} {unit}, {result}',
   'Attempt {slot} not recorded': 'Tentativo {slot} non registrato',

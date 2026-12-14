@@ -239,6 +239,7 @@ export const messages = [
   'entries',
   'Page {page} of {pages} · {count} {items}',
   '{athlete} on Instagram',
+  'Format: {event}',
   'in category {category}',
   'Attempt {slot}: {weight} {unit}, {result}',
   'Attempt {slot} not recorded',

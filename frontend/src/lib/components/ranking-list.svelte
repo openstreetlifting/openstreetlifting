@@ -23,9 +23,9 @@
   } from '#lib/components/ui/index.js';
   import { resolve } from '$app/paths';
   import { formatAthleteName, formatDate } from '#lib/utils/index.js';
-  import { CELL, FIGURE, SORTED_COLUMN, TEXT_CELL } from '#lib/constants/table.js';
+  import { CELL, FIGURE, NO_VALUE, SORTED_COLUMN, TEXT_CELL } from '#lib/constants/table.js';
   import { recordFor } from '#lib/utils/records.js';
-  import { RANKING_LIFTS } from '#lib/constants/ranking.js';
+  import { RANKING_LIFTS, isFullEvent } from '#lib/constants/ranking.js';
 
   const i18n = useI18n();
   const weights = useWeightUnit();
@@ -98,13 +98,17 @@
           </span>
         </td>
         <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-          {weights.format(entry.total, i18n.locale)}<RecordMark
-            worldOnly
-            mark={entry.total_record}
-          />
+          {#if isFullEvent(entry.event)}
+            {weights.format(entry.total, i18n.locale)}<RecordMark
+              worldOnly
+              mark={entry.total_record}
+            />
+          {:else}{NO_VALUE}{/if}
         </td>
         <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
-          <RisScore value={entry.ris} source={entry.ris_source} />
+          {#if isFullEvent(entry.event)}
+            <RisScore value={entry.ris} source={entry.ris_source} />
+          {:else}{NO_VALUE}{/if}
         </td>
         <td class="{TABLE_CELL} {CELL.counted} {FIGURE}">
           <span style:color={liftTone('muscleup')}>
@@ -132,7 +136,13 @@
             class="{TEXT_CELL.resultCompetition} underline hover:text-secondary"
           >
             {entry.competition.name}
-          </a>
+          </a>{#if entry.event && !isFullEvent(entry.event)}
+            <span
+              class="ml-1 text-secondary"
+              title={i18n.t('Format: {event}', { event: entry.event })}
+            >
+              {entry.event}
+            </span>{/if}
         </td>
         {#if showFederation}
           <td class="{TABLE_CELL} {CELL.data}" title={entry.federation.name}>

@@ -288,6 +288,7 @@ export default {
   entries: 'startów',
   'Page {page} of {pages} · {count} {items}': 'Strona {page} z {pages} · {count} {items}',
   '{athlete} on Instagram': '{athlete} na Instagramie',
+  'Format: {event}': 'Format: {event}',
   'in category {category}': 'w kategorii {category}',
   'Attempt {slot}: {weight} {unit}, {result}': 'Podejście {slot}: {weight} {unit}, {result}',
   'Attempt {slot} not recorded': 'Nie zapisano podejścia {slot}',

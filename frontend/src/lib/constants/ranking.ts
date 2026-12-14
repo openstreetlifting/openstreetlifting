@@ -1,3 +1,10 @@
+export const FULL_EVENT = 'MPDS';
+
+/** Mirrors `osl_domain::is_full_event`: partial-event totals and RIS aren't comparable with MPDS ones. */
+export function isFullEvent(event: string | null | undefined): boolean {
+  return event === FULL_EVENT;
+}
+
 export const RANKING_LIFTS = [
   { value: 'muscleup', label: 'Muscle Up' },
   { value: 'pullup', label: 'Pull Up' },
