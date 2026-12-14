@@ -9,7 +9,7 @@ use osl_db::{
     projections::athlete::AthleteRecords,
     rows::{athlete::AthleteRow, competition::CompetitionRow},
 };
-use osl_domain::{CompetitionStatus, Gender};
+use osl_domain::{AthleteStatus, CompetitionStatus, Gender};
 use serde_json::{Value, json};
 use utoipa::OpenApi;
 use uuid::Uuid;
@@ -184,6 +184,8 @@ fn preserves_zero_and_null_ranking_values() {
             instagram_handle: None,
         },
         category: "Men -80kg".into(),
+        status: AthleteStatus::Competed,
+        status_reason: None,
         division: None,
         ris: None,
         ris_source: None,
@@ -208,6 +210,7 @@ fn preserves_zero_and_null_ranking_values() {
     };
     let body = serde_json::to_value(response).unwrap();
     for field in [
+        "status_reason",
         "division",
         "ris",
         "ris_source",
@@ -219,6 +222,7 @@ fn preserves_zero_and_null_ranking_values() {
         assert_eq!(body.get(field), Some(&Value::Null), "{field}");
     }
     assert_eq!(body["athlete"].get("instagram_handle"), Some(&Value::Null));
+    assert_eq!(body["status"], "competed");
     assert_eq!(body["total"], 0.0);
     assert_eq!(body["muscleup"], 0.0);
 }

@@ -2661,6 +2661,8 @@
           "rank",
           "athlete",
           "category",
+          "status",
+          "status_reason",
           "division",
           "ris",
           "ris_source",
@@ -2773,6 +2775,17 @@
             ],
             "format": "double",
             "description": "Squat in kilograms."
+          },
+          "status": {
+            "$ref": "#/components/schemas/AthleteStatus",
+            "description": "Participation status."
+          },
+          "status_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Published reason for the status."
           },
           "total": {
             "type": [
@@ -3372,6 +3385,8 @@
                 "rank",
                 "athlete",
                 "category",
+                "status",
+                "status_reason",
                 "division",
                 "ris",
                 "ris_source",
@@ -3484,6 +3499,17 @@
                   ],
                   "format": "double",
                   "description": "Squat in kilograms."
+                },
+                "status": {
+                  "$ref": "#/components/schemas/AthleteStatus",
+                  "description": "Participation status."
+                },
+                "status_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Published reason for the status."
                 },
                 "total": {
                   "type": [

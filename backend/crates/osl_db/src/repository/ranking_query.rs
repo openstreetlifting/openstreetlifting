@@ -103,6 +103,8 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
                     a.country,
                     a.gender,
                     cp.bodyweight,
+                    cp.status,
+                    cp.status_reason,
                     d.name as division,
                     cp.weight_class_id,
                     wc.min_kg as weight_class_min,
@@ -149,7 +151,8 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
     query.push(
         r"
                 GROUP BY cp.participant_id, a.athlete_id, a.first_name, a.last_name,
-                         a.slug, a.country, a.gender, cp.bodyweight, d.name, cp.weight_class_id,
+                         a.slug, a.country, a.gender, cp.bodyweight, cp.status, cp.status_reason,
+                         d.name, cp.weight_class_id,
                          wc.min_kg, wc.max_kg,
                          cp.ris_score, cp.ris_source,
                          c.competition_id, c.name, c.slug, c.start_date, c.event_code, f.name, f.abbreviation,

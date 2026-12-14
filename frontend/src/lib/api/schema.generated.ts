@@ -469,6 +469,8 @@ export interface components {
       ris: number | null;
       ris_source: components['schemas']['RisSource'] | null;
       squat: number | null;
+      status: components['schemas']['AthleteStatus'];
+      status_reason: string | null;
       total: number | null;
       total_record: components['schemas']['RecordMark'] | null;
     };
@@ -575,6 +577,8 @@ export interface components {
         ris: number | null;
         ris_source: components['schemas']['RisSource'] | null;
         squat: number | null;
+        status: components['schemas']['AthleteStatus'];
+        status_reason: string | null;
         total: number | null;
         total_record: components['schemas']['RecordMark'] | null;
       }[];
