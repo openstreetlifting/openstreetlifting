@@ -156,14 +156,8 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
     query
 }
 
-/// The single ordering of results for one metric: `value` in `direction`, then
-/// the lighter lifter, then the earlier competition (FNSL rulebook, §7).
-///
-/// Boards, profile standings and rivals all rank with it, and use it to pick
-/// each athlete's representative result, so a profile's place always matches
-/// its board. Callers append their own final key (`athlete_id` for places,
-/// `participant_id` for the per-athlete pick). `value` and `direction` must be
-/// code constants: they are written into the SQL, not bound.
+/// Ranks by `value`, then lighter bodyweight, then earlier date.
+/// Arguments are inlined into the SQL: pass constants only.
 pub(crate) fn ranked_order(value: &str, direction: &str) -> String {
     format!("{value} {direction} NULLS LAST, bodyweight ASC NULLS LAST, start_date ASC NULLS LAST")
 }
