@@ -1,9 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::AthleteStatus;
-
-/// Why an athlete was disqualified; `None` when unknown.
-/// Only `Bombed` keeps their other lifts.
+/// Why an athlete was disqualified.
 #[cfg_attr(feature = "utoipa", derive(utoipa::ToSchema))]
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
@@ -27,16 +24,6 @@ impl DisqualifiedFor {
     }
 }
 
-/// Competed, or disqualified for a bombed movement only.
-#[must_use]
-pub const fn keeps_lifts(status: AthleteStatus, cause: Option<DisqualifiedFor>) -> bool {
-    match status {
-        AthleteStatus::Competed => true,
-        AthleteStatus::Disqualified => matches!(cause, Some(DisqualifiedFor::Bombed)),
-        AthleteStatus::NoShow => false,
-    }
-}
-
 impl std::fmt::Display for DisqualifiedFor {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.as_str())
@@ -55,33 +42,5 @@ impl std::str::FromStr for DisqualifiedFor {
                 "unknown disqualification cause: {other} (expected bombed, bodyweight or conduct)"
             )),
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn only_a_bombed_movement_keeps_the_other_lifts() {
-        assert!(keeps_lifts(AthleteStatus::Competed, None));
-        assert!(keeps_lifts(
-            AthleteStatus::Disqualified,
-            Some(DisqualifiedFor::Bombed)
-        ));
-
-        assert!(!keeps_lifts(
-            AthleteStatus::Disqualified,
-            Some(DisqualifiedFor::Bodyweight)
-        ));
-        assert!(!keeps_lifts(
-            AthleteStatus::Disqualified,
-            Some(DisqualifiedFor::Conduct)
-        ));
-        assert!(
-            !keeps_lifts(AthleteStatus::Disqualified, None),
-            "an unrecorded cause leaves nothing"
-        );
-        assert!(!keeps_lifts(AthleteStatus::NoShow, None));
     }
 }

@@ -28,7 +28,7 @@ pub use athlete_status::AthleteStatus;
 pub use category::category_label;
 pub use competition_status::CompetitionStatus;
 pub use country::CountryCode;
-pub use disqualified_for::{DisqualifiedFor, keeps_lifts};
+pub use disqualified_for::DisqualifiedFor;
 pub use event::{FULL_EVENT, is_full_event};
 pub use gender::Gender;
 pub use movement::Movement;

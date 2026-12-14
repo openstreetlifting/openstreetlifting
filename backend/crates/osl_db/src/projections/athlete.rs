@@ -1,6 +1,5 @@
 use osl_domain::{
     AthleteStatus, DisqualifiedFor, Gender, Movement, RecordMark, RisSource, is_full_event,
-    keeps_lifts,
 };
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
@@ -10,6 +9,7 @@ use uuid::Uuid;
 
 use crate::projections::competition::AttemptSummary;
 use crate::rows::athlete::AthleteRow;
+use crate::standing::keeps_lifts;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AthleteLiftRow {
