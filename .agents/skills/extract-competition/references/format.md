@@ -54,7 +54,7 @@ Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,Reporte
 | `Place` | The place announced in the source results, for competed athletes of a completed competition; see [Place](#place) |
 | `Status` | `competed` (or empty), `disqualified`, `no_show` |
 | `StatusReason` | Source reason for a disqualification |
-| `DisqualifiedFor` | Cause of a disqualification: `bombed` (a movement with no successful lift), `bodyweight` (missed the weight class), `conduct`. Empty when the source gives no cause; never guess, since only `bombed` keeps the other lifts on the boards and in records |
+| `DisqualifiedFor` | `bombed`, `bodyweight` or `conduct`; empty when the source gives no cause |
 
 Keep existing provenance columns; `prepare` sets column order.
 
