@@ -54,7 +54,7 @@ Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,Reporte
 | `Place` | The place announced in the source results, for competed athletes of a completed competition; see [Place](#place) |
 | `Status` | `competed` (or empty), `disqualified`, `no_show` |
 | `StatusReason` | Source reason for a disqualification |
-| `DisqualifiedFor` | `bombed`, `bodyweight` or `conduct`; empty when the source gives no cause |
+| `DisqualifiedFor` | `bombed`, `bodyweight` or `conduct`; empty if the source doesn't give the cause |
 
 Keep existing provenance columns; `prepare` sets column order.
 
