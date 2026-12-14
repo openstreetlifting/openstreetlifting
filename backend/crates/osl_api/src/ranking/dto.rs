@@ -4,7 +4,7 @@ use chrono::NaiveDate;
 use osl_db::filter::Filters;
 use osl_db::params::{RankingBy, RankingFilter, RankingMovement};
 use osl_db::projections::ranking::RankingRow;
-use osl_domain::{Gender, Movement, RecordMark, RisSource, WeightClass};
+use osl_domain::{AthleteStatus, Gender, Movement, RecordMark, RisSource, WeightClass};
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
 use std::str::FromStr;
@@ -190,6 +190,11 @@ pub struct GlobalRankingEntry {
     pub athlete: AthleteInfo,
     /// Category, such as `Men -80kg`.
     pub category: String,
+    /// Participation status.
+    pub status: AthleteStatus,
+    /// Published reason for the status.
+    #[schema(required = true)]
+    pub status_reason: Option<String>,
     /// Division.
     #[schema(required = true)]
     pub division: Option<String>,
@@ -308,6 +313,8 @@ impl GlobalRankingEntry {
                 instagram_handle: row.instagram_handle,
             },
             category: WeightClass::label(row.weight_class_min, row.weight_class_max),
+            status: row.status,
+            status_reason: row.status_reason,
             division: row.division,
             ris: row.ris_score.map(decimal_to_f64),
             ris_source: row.ris_source,

@@ -3,7 +3,7 @@ use osl_db::params::{RankingFilter, RankingMovement, SortDirection};
 use osl_db::repository::{
     athlete::AthleteRepository, competition::CompetitionRepository, ranking::RankingRepository,
 };
-use osl_domain::{DisqualifiedFor, Movement};
+use osl_domain::{AthleteStatus, DisqualifiedFor, Movement};
 use osl_importer::canonical::models::AthleteData;
 use rust_decimal::Decimal;
 use sqlx::PgPool;
@@ -112,6 +112,55 @@ async fn omits_rank_when_disqualified(pool: PgPool) {
         places,
         vec![("Clean", Some(1)), ("Disqualified", None)],
         "the biggest squat was in a thrown-out result, so the win belongs to the lifter behind it"
+    );
+}
+
+#[sqlx::test(migrations = "../osl_db/migrations")]
+async fn marks_disqualified_results_on_boards(pool: PgPool) {
+    import(
+        &pool,
+        competition(
+            "test-competition",
+            vec![men_80(vec![disqualified(), clean()])],
+        ),
+    )
+    .await;
+
+    let filter = RankingFilter {
+        by: Filters::default(),
+        name: None,
+        movement: RankingMovement::Squat,
+        direction: SortDirection::Desc,
+        event: osl_domain::FULL_EVENT.to_string(),
+        offset: 0,
+        limit: 50,
+    };
+    let (rows, _) = RankingRepository::new(&pool)
+        .get_global_ranking(&filter)
+        .await
+        .unwrap();
+    let statuses: Vec<_> = rows
+        .iter()
+        .map(|row| {
+            (
+                row.last_name.as_str(),
+                row.status,
+                row.status_reason.as_deref(),
+            )
+        })
+        .collect();
+
+    assert_eq!(
+        statuses,
+        vec![
+            (
+                "Disqualified",
+                AthleteStatus::Disqualified,
+                Some("Bombed the muscle-up")
+            ),
+            ("Clean", AthleteStatus::Competed, None),
+        ],
+        "a board row says when its result was thrown out, and why"
     );
 }
 

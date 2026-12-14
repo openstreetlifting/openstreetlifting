@@ -5,8 +5,7 @@
   import { LAYOUT } from '#lib/constants/layout.js';
   import { RANKING_LIFTS } from '#lib/constants/ranking.js';
   import { liftTone } from '#lib/constants/lift.js';
-  import { CELL, FIGURE, NO_VALUE, STATUS_FLAG, TEXT_CELL } from '#lib/constants/table.js';
-  import { ATHLETE_STATUS_LABEL, athleteStatusTitle } from '#lib/constants/athlete-status.js';
+  import { CELL, FIGURE, NO_VALUE, TEXT_CELL } from '#lib/constants/table.js';
   import { TEXT } from '#lib/constants/typography.js';
   import { formatAthleteName, formatDate } from '#lib/utils/index.js';
   import { slugify } from '#lib/utils/slug.js';
@@ -20,6 +19,7 @@
     FROZEN_HEAD_CELL,
     ATHLETE_COLUMN,
     ATHLETE_CONTENT,
+    AthleteStatusFlag,
   } from '#lib/components/ui/index.js';
   import type { AthleteSearchHit } from '#lib/types/athlete.js';
 
@@ -68,13 +68,8 @@
                     {formatAthleteName(hit)}
                   </a>
                 </span>
-                {#if entry && entry.status !== 'competed'}
-                  <span
-                    class="shrink-0 text-micro font-medium tracking-wide uppercase {STATUS_FLAG}"
-                    title={athleteStatusTitle(entry.status, entry.status_reason, i18n.locale)}
-                  >
-                    {ATHLETE_STATUS_LABEL[entry.status]}
-                  </span>
+                {#if entry}
+                  <AthleteStatusFlag status={entry.status} reason={entry.status_reason} />
                 {/if}
               </span>
             </td>

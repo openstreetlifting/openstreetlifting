@@ -32,17 +32,16 @@
     ATHLETE_COLUMN_FILL,
     ATHLETE_CONTENT_FILL,
     RankHeader,
+    AthleteStatusFlag,
   } from '#lib/components/ui/index.js';
   import {
     ATTEMPT_ROW,
     BEST_ROW,
     CELL,
-    STATUS_FLAG,
     SORTED_COLUMN,
     NO_VALUE,
     NO_RESULT,
   } from '#lib/constants/table.js';
-  import { ATHLETE_STATUS_LABEL, athleteStatusTitle } from '#lib/constants/athlete-status.js';
   import { useI18n } from '#lib/i18n/index.js';
   import { useWeightUnit } from '#lib/state/weight-unit.svelte.js';
   import { formatAthleteName } from '#lib/utils/index.js';
@@ -185,18 +184,7 @@
                 {formatAthleteName(participant.athlete)}
               </a>
             </span>
-            {#if !competed}
-              <span
-                class="shrink-0 text-micro font-medium tracking-wide uppercase {STATUS_FLAG}"
-                title={athleteStatusTitle(
-                  participant.status,
-                  participant.status_reason,
-                  i18n.locale
-                )}
-              >
-                {ATHLETE_STATUS_LABEL[participant.status]}
-              </span>
-            {/if}
+            <AthleteStatusFlag status={participant.status} reason={participant.status_reason} />
           </span>
         </td>
         <td class="{TABLE_CELL} {CELL.counted}">

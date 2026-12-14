@@ -1,5 +1,5 @@
 use chrono::NaiveDate;
-use osl_domain::{Gender, RisSource};
+use osl_domain::{AthleteStatus, Gender, RisSource};
 use rust_decimal::Decimal;
 use sqlx::FromRow;
 use uuid::Uuid;
@@ -18,6 +18,8 @@ pub struct RankingRow {
     pub gender: Gender,
     pub instagram_handle: Option<String>,
     pub bodyweight: Option<Decimal>,
+    pub status: AthleteStatus,
+    pub status_reason: Option<String>,
     pub division: Option<String>,
     pub weight_class_min: Option<Decimal>,
     pub weight_class_max: Option<Decimal>,
