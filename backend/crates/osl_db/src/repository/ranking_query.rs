@@ -6,6 +6,7 @@ use uuid::Uuid;
 use super::name_search::push_name_terms_match;
 use crate::filter::Predicate;
 use crate::params::{RankingBy, RankingFilter, RankingMovement};
+use crate::standing::KEEPS_LIFTS;
 
 impl Predicate for RankingBy {
     fn push(&self, query: &mut QueryBuilder<Postgres>) {
@@ -73,9 +74,9 @@ pub(crate) fn ranked_results(
             INNER JOIN competitions c ON cp.competition_id = c.competition_id
             INNER JOIN federations f ON c.federation_id = f.federation_id
             LEFT JOIN weight_classes wc ON wc.weight_class_id = cp.weight_class_id
-            WHERE cp.status IN ('competed', 'disqualified')
-        ",
+            WHERE ",
     );
+    query.push(KEEPS_LIFTS);
     push_ranked_on_metric(&mut query, filter);
     filter.by.without(own).push_and(&mut query);
     query
@@ -131,7 +132,11 @@ pub(crate) fn movement_weights(filter: Option<&RankingFilter>) -> QueryBuilder<P
                 LEFT JOIN athlete_socials ats
                     ON ats.athlete_id = a.athlete_id
                    AND ats.social_id = (SELECT social_id FROM socials WHERE name = 'instagram')
-                WHERE cp.status IN ('competed', 'disqualified')
+                WHERE ",
+    );
+    query.push(KEEPS_LIFTS);
+    query.push(
+        r"
                   AND (l.lift_id IS NOT NULL OR cp.total IS NOT NULL OR cp.ris_score IS NOT NULL)
             ",
     );

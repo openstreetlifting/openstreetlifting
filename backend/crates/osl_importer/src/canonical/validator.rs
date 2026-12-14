@@ -2,7 +2,8 @@ use super::models::CanonicalFormat;
 use super::place;
 use crate::{ImporterError, Result};
 use osl_domain::{
-    AthleteStatus, CompetitionStatus, NormalizedAthleteName, check_name, check_native_name, slugify,
+    AthleteStatus, CompetitionStatus, DisqualifiedFor, NormalizedAthleteName, check_name,
+    check_native_name, slugify,
 };
 use rust_decimal::Decimal;
 use std::collections::{HashMap, HashSet};
@@ -363,6 +364,34 @@ impl CanonicalValidator {
                     ));
                 }
 
+                if athlete.disqualified_for.is_some()
+                    && athlete.status != AthleteStatus::Disqualified
+                {
+                    report.errors.push(format!(
+                        "Athlete '{label}' is {} but carries a DisqualifiedFor cause. Only a \
+                         disqualified athlete has one",
+                        athlete.status
+                    ));
+                }
+
+                // Bombed keeps the athlete's other lifts on the boards, so the
+                // attempts have to show the movement that ended the total. A DQ
+                // whose lifts all succeeded was ruled out for something else.
+                if athlete.disqualified_for == Some(DisqualifiedFor::Bombed)
+                    && canonical.movements.iter().all(|movement| {
+                        athlete
+                            .lifts
+                            .iter()
+                            .any(|lift| lift.movement == *movement && lift.best().is_some())
+                    })
+                {
+                    report.errors.push(format!(
+                        "Athlete '{label}' is disqualified for bombed, but has a successful \
+                         lift in every movement. Use bodyweight or conduct, or leave \
+                         DisqualifiedFor empty when the source gives no cause"
+                    ));
+                }
+
                 if let Some(disambiguation) = athlete.disambiguation
                     && disambiguation < 1
                 {
@@ -544,6 +573,7 @@ mod tests {
             status: AthleteStatus::Competed,
             place: None,
             status_reason: None,
+            disqualified_for: None,
             lifts: vec![LiftData {
                 movement: Movement::Squat,
                 attempts: Some(vec![AttemptData {
@@ -954,5 +984,63 @@ mod tests {
             is_successful: false,
         }]);
         assert!(CanonicalValidator::validate(&canonical).is_ok());
+    }
+
+    fn disqualified(canonical: &mut CanonicalFormat, cause: Option<DisqualifiedFor>) {
+        let athlete = &mut canonical.categories[0].athletes[0];
+        athlete.status = AthleteStatus::Disqualified;
+        athlete.disqualified_for = cause;
+        athlete.total = None;
+        athlete.place = None;
+    }
+
+    #[test]
+    fn accepts_a_bombed_cause_when_a_movement_was_bombed() {
+        let mut canonical = completed();
+        disqualified(&mut canonical, Some(DisqualifiedFor::Bombed));
+        canonical.categories[0].athletes[0].lifts[0].attempts = Some(vec![AttemptData {
+            attempt_number: 1,
+            weight: Decimal::from(100),
+            is_successful: false,
+        }]);
+        assert!(CanonicalValidator::validate(&canonical).is_ok());
+    }
+
+    #[test]
+    fn rejects_a_bombed_cause_when_every_lift_succeeded() {
+        let mut canonical = completed();
+        disqualified(&mut canonical, Some(DisqualifiedFor::Bombed));
+        let report = CanonicalValidator::validate(&canonical).unwrap_err();
+        assert!(
+            format!("{report:?}").contains("disqualified for bombed"),
+            "{report:?}"
+        );
+    }
+
+    #[test]
+    fn accepts_a_whole_result_cause_when_every_lift_succeeded() {
+        for cause in [
+            Some(DisqualifiedFor::Bodyweight),
+            Some(DisqualifiedFor::Conduct),
+            None,
+        ] {
+            let mut canonical = completed();
+            disqualified(&mut canonical, cause);
+            assert!(
+                CanonicalValidator::validate(&canonical).is_ok(),
+                "{cause:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn rejects_a_cause_on_a_competed_athlete() {
+        let mut canonical = completed();
+        canonical.categories[0].athletes[0].disqualified_for = Some(DisqualifiedFor::Bodyweight);
+        let report = CanonicalValidator::validate(&canonical).unwrap_err();
+        assert!(
+            format!("{report:?}").contains("DisqualifiedFor"),
+            "{report:?}"
+        );
     }
 }

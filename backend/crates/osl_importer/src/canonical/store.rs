@@ -3,8 +3,8 @@ use std::path::{Path, PathBuf};
 use std::str::FromStr;
 
 use osl_domain::{
-    Age, AthleteStatus, CountryCode, Edition, Gender, Movement, Place, WeightClass,
-    WeightClassSlug, event, slugify,
+    Age, AthleteStatus, CountryCode, DisqualifiedFor, Edition, Gender, Movement, Place,
+    WeightClass, WeightClassSlug, event, slugify,
 };
 use rust_decimal::Decimal;
 
@@ -322,6 +322,10 @@ fn read_entry(
             .transpose()?,
         status,
         status_reason: optional(columns, record, entries::STATUS_REASON),
+        disqualified_for: optional(columns, record, entries::DISQUALIFIED_FOR)
+            .map(|raw| DisqualifiedFor::from_str(&raw))
+            .transpose()
+            .map_err(|e| format!("{}: {e}", entries::DISQUALIFIED_FOR))?,
         lifts: read_lifts(columns, record, movements)?,
     };
 
@@ -400,6 +404,11 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
             .categories
             .iter()
             .any(|category| category.bounds() != (None, None)),
+        disqualification_causes: canonical
+            .categories
+            .iter()
+            .flat_map(|category| &category.athletes)
+            .any(|athlete| athlete.disqualified_for.is_some()),
         native_names: canonical
             .categories
             .iter()
@@ -468,6 +477,13 @@ fn render_entries(canonical: &CanonicalFormat) -> Result<String> {
                 athlete.status_reason.clone().unwrap_or_default(),
             ]);
 
+            if layout.disqualification_causes {
+                row.push(
+                    athlete
+                        .disqualified_for
+                        .map_or_default(|cause| cause.as_str().to_string()),
+                );
+            }
             if layout.native_names {
                 row.push(athlete.native_name.clone().unwrap_or_default());
             }

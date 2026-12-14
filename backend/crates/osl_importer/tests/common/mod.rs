@@ -2,8 +2,8 @@
 
 use chrono::NaiveDate;
 use osl_domain::{
-    AthleteStatus, CompetitionStatus, CountryCode, Edition, Gender, Movement, Place, RankBy,
-    WeightClassSlug, ris,
+    AthleteStatus, CompetitionStatus, CountryCode, DisqualifiedFor, Edition, Gender, Movement,
+    Place, RankBy, WeightClassSlug, ris,
 };
 use osl_importer::canonical::models::{
     AthleteData, AttemptData, CanonicalFormat, CategoryData, CompetitionData, FederationData,
@@ -108,6 +108,7 @@ pub fn athlete(first: &str, last: &str) -> AthleteData {
         status: AthleteStatus::Competed,
         place: None,
         status_reason: None,
+        disqualified_for: None,
         lifts: Vec::new(),
     }
 }
@@ -131,6 +132,13 @@ pub fn scored(mut athlete: AthleteData, ris: &str) -> AthleteData {
 pub fn disqualified(mut athlete: AthleteData, reason: Option<&str>) -> AthleteData {
     athlete.status = AthleteStatus::Disqualified;
     athlete.status_reason = reason.map(std::string::ToString::to_string);
+    athlete
+}
+
+/// Disqualifies the athlete for a stated cause, keeping any reason note.
+pub const fn disqualified_for(mut athlete: AthleteData, cause: DisqualifiedFor) -> AthleteData {
+    athlete.status = AthleteStatus::Disqualified;
+    athlete.disqualified_for = Some(cause);
     athlete
 }
 

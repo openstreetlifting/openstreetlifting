@@ -156,6 +156,7 @@ Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,P
 | `Division`                                                            | Optional; first column, when separate divisions are needed. |
 | `WeightClassKg`                                                       | Optional; after `Sex`, for competitions with weight classes. |
 | `FirstName`, `Disambiguation`, `StatusReason`                         | Optional; `prepare` restores them, keeping existing values. |
+| `DisqualifiedFor`                                                     | Optional; after `StatusReason`, when any athlete has a cause. |
 | `NativeName`, `CategorySex`, `BodyweightSource`, `ReportedRisEdition`, `ReportedScore` | Optional.                                |
 | All other base headers, including `TotalKg` and `Place`               | Required, even when their cells are empty.                |
 
@@ -185,6 +186,7 @@ outside the event. Unknown or misspelled headers are rejected.
 | `Place`              | The place the organiser announced in the contest. See [Place](#place).           |
 | `Status`             | `competed`, `disqualified` or `no_show`. Empty means `competed`.                 |
 | `StatusReason`       | A short explanation for `disqualified` or `no_show`. Leave empty for `competed`. |
+| `DisqualifiedFor`    | Why a `disqualified` athlete was disqualified; see [Status rules](#status-rules). |
 
 ### Place
 
@@ -269,14 +271,35 @@ using the same notation.
 
 ### Status rules
 
-| `Status`       | Lifts                        | `TotalKg` | `ReportedRis`  | Ranked |
-| -------------- | ---------------------------- | --------- | -------------- | ------ |
-| `competed`     | Allowed                      | Allowed   | Allowed        | Yes    |
-| `disqualified` | Allowed; must be consistent  | Empty     | Allowed        | No     |
-| `no_show`      | Empty                        | Empty     | Empty or `0`   | No     |
+| `Status`       | Lifts                        | `TotalKg` | `ReportedRis`  | Ranked on total and RIS |
+| -------------- | ---------------------------- | --------- | -------------- | ----------------------- |
+| `competed`     | Allowed                      | Allowed   | Allowed        | Yes                     |
+| `disqualified` | Allowed; must be consistent  | Empty     | Allowed        | No                      |
+| `no_show`      | Empty                        | Empty     | Empty or `0`   | No                      |
 
 Mark an athlete who missed every attempt at a movement as `disqualified`, with a
 reason such as `Bombed the squat`.
+
+`DisqualifiedFor` says why, and decides whether the successful lifts still count
+on the single-movement boards (muscle-up, pull-up, dips, squat) and for records:
+
+| `DisqualifiedFor` | Meaning                                                   | Movement boards and records |
+| ----------------- | --------------------------------------------------------- | --------------------------- |
+| `bombed`          | Missed every attempt at one or more movements.            | The successful lifts count. |
+| `bodyweight`      | Missed the weight class at the weigh-in.                  | Nothing counts.             |
+| `conduct`         | Ruled out for behaviour or another breach of the rules.   | Nothing counts.             |
+| Empty             | The source gives no cause.                                | Nothing counts.             |
+
+- Use `bombed` only when the attempts show a movement with no successful lift.
+  A `bombed` athlete with a successful lift in every movement is rejected.
+- Leave it empty rather than guess: the archive does not credit a lift it
+  cannot vouch for. Put the source's wording in `StatusReason`.
+- It is only allowed on `disqualified` athletes.
+
+This follows USA Streetlifting's rulebook (v7, 2026): a bombed athlete "may
+still compete in any remaining movements and set individual lift records"
+(2.3 E), while one outside their weight class "will not be included in the
+overall rankings or records list" (2.4 H).
 
 ### Totals and preparation
 

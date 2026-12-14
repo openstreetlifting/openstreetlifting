@@ -30,6 +30,7 @@ macro_rules! text_enum {
 text_enum!(
     crate::AthleteStatus,
     crate::CompetitionStatus,
+    crate::DisqualifiedFor,
     crate::Gender,
     crate::Movement,
     crate::RecordLift,

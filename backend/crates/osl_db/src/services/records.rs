@@ -2,17 +2,21 @@ use sqlx::{Postgres, QueryBuilder, Transaction};
 
 use crate::error::Result;
 
-const RESULTS: &str = r"
+use crate::standing::KEEPS_LIFTS;
+
+const ENTRANTS: &str = r"
     WITH entrants AS (
         SELECT a.gender, cp.weight_class_id, wc.slug AS weight_class_slug,
-               cp.athlete_id, cp.competition_id, cp.participant_id, cp.total,
+               cp.athlete_id, cp.competition_id, cp.participant_id, cp.total, cp.status,
                c.start_date AS date, c.event_code,
                a.last_name, a.first_name
         FROM competition_participants cp
         JOIN athletes a USING (athlete_id)
         JOIN competitions c ON c.competition_id = cp.competition_id
         LEFT JOIN weight_classes wc ON wc.weight_class_id = cp.weight_class_id
-        WHERE cp.status = 'competed'
+        WHERE ";
+
+const RESULTS: &str = r"
           AND cp.category_gender IS NULL
           AND (wc.gender IS NULL OR wc.gender = a.gender)
     ),
@@ -29,6 +33,7 @@ const RESULTS: &str = r"
                e.total, e.date, e.last_name, e.first_name
         FROM entrants e
         WHERE e.total IS NOT NULL
+          AND e.status = 'competed'
           AND e.event_code = 'MPDS'
     )
 ";
@@ -93,7 +98,9 @@ pub async fn refresh(tx: &mut Transaction<'_, Postgres>) -> Result<()> {
         .execute(&mut **tx)
         .await?;
     for statement in [RESULTS_INSERT, PROGRESSIONS] {
-        let mut query = QueryBuilder::<Postgres>::new(RESULTS);
+        let mut query = QueryBuilder::<Postgres>::new(ENTRANTS);
+        query.push(KEEPS_LIFTS);
+        query.push(RESULTS);
         query.push(statement);
         query.build().execute(&mut **tx).await?;
     }

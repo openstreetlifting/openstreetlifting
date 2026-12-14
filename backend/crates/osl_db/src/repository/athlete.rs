@@ -1,4 +1,4 @@
-use osl_domain::{AthleteStatus, Gender, Movement, RecordMark, RisSource};
+use osl_domain::{AthleteStatus, DisqualifiedFor, Gender, Movement, RecordMark, RisSource};
 use rust_decimal::Decimal;
 use sqlx::PgPool;
 use uuid::Uuid;
@@ -309,6 +309,7 @@ impl<'a> AthleteRepository<'a> {
                 cp.ris_score,
                 cp.ris_source as "ris_source: RisSource",
                 cp.status as "status: AthleteStatus",
+                cp.disqualified_for as "disqualified_for: DisqualifiedFor",
                 c.event_code,
                 COALESCE(
                     jsonb_agg(
@@ -350,7 +351,7 @@ impl<'a> AthleteRepository<'a> {
             WHERE cp.athlete_id = $1
             GROUP BY c.competition_id, c.name, c.slug, c.start_date, c.event_code, d.name,
                      COALESCE(cp.category_gender, wc.gender, a.gender), wc.min_kg, wc.max_kg, cp.place,
-                     cp.ris_score, cp.ris_source, cp.status, cp.total, total_mark.mark
+                     cp.ris_score, cp.ris_source, cp.status, cp.disqualified_for, cp.total, total_mark.mark
             ORDER BY c.start_date DESC NULLS LAST
             "#,
             athlete_id
@@ -375,6 +376,7 @@ impl<'a> AthleteRepository<'a> {
                 ris_score: row.ris_score,
                 ris_source: row.ris_source,
                 status: row.status,
+                disqualified_for: row.disqualified_for,
                 event_code: row.event_code,
                 lifts: row.lifts.0,
             })

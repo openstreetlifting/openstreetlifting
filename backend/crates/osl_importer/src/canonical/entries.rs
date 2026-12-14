@@ -22,14 +22,16 @@ pub const TOTAL: &str = "TotalKg";
 pub const PLACE: &str = "Place";
 pub const STATUS: &str = "Status";
 pub const STATUS_REASON: &str = "StatusReason";
+pub const DISQUALIFIED_FOR: &str = "DisqualifiedFor";
 pub const NATIVE_NAME: &str = "NativeName";
 pub const AGE: &str = "Age";
 
-pub const OPTIONAL_COLUMNS: [&str; 11] = [
+pub const OPTIONAL_COLUMNS: [&str; 12] = [
     CATEGORY_SEX,
     FIRST_NAME,
     DISAMBIGUATION,
     STATUS_REASON,
+    DISQUALIFIED_FOR,
     DIVISION,
     WEIGHT_CLASS,
     NATIVE_NAME,
@@ -71,6 +73,7 @@ pub struct Layout {
     pub mixed: bool,
     pub divisioned: bool,
     pub classed: bool,
+    pub disqualification_causes: bool,
     pub native_names: bool,
     pub bodyweight_sources: bool,
     pub reported_ris_editions: bool,
@@ -96,6 +99,11 @@ pub fn headers(layout: Layout) -> Vec<String> {
         }
     }
 
+    // Right after StatusReason, the last identity column, so the cause sits
+    // beside the note that explains it.
+    if layout.disqualification_causes {
+        headers.push(DISQUALIFIED_FOR.to_string());
+    }
     if layout.native_names {
         headers.push(NATIVE_NAME.to_string());
     }
@@ -218,6 +226,7 @@ impl Columns {
             mixed: true,
             divisioned: true,
             classed: true,
+            disqualification_causes: true,
             native_names: true,
             bodyweight_sources: true,
             reported_ris_editions: true,
@@ -344,6 +353,18 @@ mod tests {
     }
 
     #[test]
+    fn places_the_disqualification_cause_after_its_note() {
+        let headers = headers(Layout {
+            disqualification_causes: true,
+            native_names: true,
+            ..Layout::default()
+        });
+        let reason = headers.iter().position(|c| c == STATUS_REASON).unwrap();
+        assert_eq!(headers[reason + 1], DISQUALIFIED_FOR);
+        assert!(Columns::read(&csv::StringRecord::from(headers)).is_ok());
+    }
+
+    #[test]
     fn places_weight_class_after_sex() {
         let headers = headers(Layout {
             classed: true,
@@ -425,8 +446,12 @@ mod tests {
             (FIRST_NAME, "Firstname"),
             (DISAMBIGUATION, "Disambiguaton"),
             (STATUS_REASON, "StatusReasn"),
+            (DISQUALIFIED_FOR, "DisqualifiedFro"),
         ] {
-            let mut fields = headers(Layout::default());
+            let mut fields = headers(Layout {
+                disqualification_causes: true,
+                ..Layout::default()
+            });
             *fields.iter_mut().find(|field| *field == column).unwrap() = typo.to_string();
             let error = Columns::read(&csv::StringRecord::from(fields)).unwrap_err();
             assert!(error.contains("unknown column"), "{error}");

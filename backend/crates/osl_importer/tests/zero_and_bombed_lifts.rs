@@ -1,14 +1,14 @@
 use osl_db::filter::Filters;
 use osl_db::params::{RankingFilter, RankingMovement, SortDirection};
 use osl_db::repository::ranking::RankingRepository;
-use osl_domain::Movement;
+use osl_domain::{DisqualifiedFor, Movement};
 use osl_importer::canonical::models::{AthleteData, CanonicalFormat};
 use rust_decimal::Decimal;
 use sqlx::PgPool;
 
 mod common;
 
-use common::{attempts, import, men_80};
+use common::{attempts, disqualified_for, import, men_80};
 
 fn athlete(first: &str, last: &str, lifts: Vec<(Movement, Vec<(&str, bool)>)>) -> AthleteData {
     lifts
@@ -53,7 +53,7 @@ fn bodyweight_lifter() -> AthleteData {
 }
 
 fn bomber() -> AthleteData {
-    common::disqualified(
+    let bomber = common::disqualified(
         athlete(
             "Tom",
             "Bombed",
@@ -77,7 +77,8 @@ fn bomber() -> AthleteData {
             ],
         ),
         Some("Bombed dips and squat"),
-    )
+    );
+    disqualified_for(bomber, DisqualifiedFor::Bombed)
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]

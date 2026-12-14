@@ -1,4 +1,6 @@
-use osl_domain::{AthleteStatus, Gender, Movement, RecordMark, RisSource, is_full_event};
+use osl_domain::{
+    AthleteStatus, DisqualifiedFor, Gender, Movement, RecordMark, RisSource, is_full_event,
+};
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
@@ -7,6 +9,7 @@ use uuid::Uuid;
 
 use crate::projections::competition::AttemptSummary;
 use crate::rows::athlete::AthleteRow;
+use crate::standing::keeps_lifts;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AthleteLiftRow {
@@ -32,6 +35,7 @@ pub struct AthleteCompetitionRow {
     pub ris_score: Option<Decimal>,
     pub ris_source: Option<RisSource>,
     pub status: AthleteStatus,
+    pub disqualified_for: Option<DisqualifiedFor>,
     pub event_code: Option<String>,
     pub lifts: Vec<AthleteLiftRow>,
 }
@@ -79,7 +83,9 @@ impl AthleteRecords {
             .filter_map(|movement| {
                 history
                     .iter()
-                    .filter(|competition| competition.status.competed())
+                    .filter(|competition| {
+                        keeps_lifts(competition.status, competition.disqualified_for)
+                    })
                     .filter_map(|competition| {
                         let lift = competition
                             .lifts
