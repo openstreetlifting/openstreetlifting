@@ -2,7 +2,7 @@ use sqlx::{Postgres, QueryBuilder, Transaction};
 
 use crate::error::Result;
 
-use crate::standing::LIFTS_STAND;
+use crate::standing::KEEPS_LIFTS;
 
 const ENTRANTS: &str = r"
     WITH entrants AS (
@@ -99,7 +99,7 @@ pub async fn refresh(tx: &mut Transaction<'_, Postgres>) -> Result<()> {
         .await?;
     for statement in [RESULTS_INSERT, PROGRESSIONS] {
         let mut query = QueryBuilder::<Postgres>::new(ENTRANTS);
-        query.push(LIFTS_STAND);
+        query.push(KEEPS_LIFTS);
         query.push(RESULTS);
         query.push(statement);
         query.build().execute(&mut **tx).await?;

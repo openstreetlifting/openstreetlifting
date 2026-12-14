@@ -1,6 +1,6 @@
 use osl_domain::{
     AthleteStatus, DisqualifiedFor, Gender, Movement, RecordMark, RisSource, is_full_event,
-    lifts_stand,
+    keeps_lifts,
 };
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
@@ -84,7 +84,7 @@ impl AthleteRecords {
                 history
                     .iter()
                     .filter(|competition| {
-                        lifts_stand(competition.status, competition.disqualified_for)
+                        keeps_lifts(competition.status, competition.disqualified_for)
                     })
                     .filter_map(|competition| {
                         let lift = competition

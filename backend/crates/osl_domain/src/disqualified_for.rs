@@ -2,14 +2,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::AthleteStatus;
 
-/// Why a disqualified athlete was disqualified: `bombed`, `bodyweight` or
-/// `conduct`. Unknown when absent.
-///
-/// The cause decides what is left of the result. Bombing a movement ends the
-/// total, but every other lift was judged valid, so it still ranks and can set
-/// a record. Missing the weight class or a conduct ruling takes the whole
-/// result out, and so does a cause nobody recorded: the archive does not
-/// credit a lift it cannot vouch for.
+/// Why an athlete was disqualified; `None` when unknown.
+/// Only `Bombed` keeps their other lifts.
 #[cfg_attr(feature = "utoipa", derive(utoipa::ToSchema))]
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
@@ -33,11 +27,9 @@ impl DisqualifiedFor {
     }
 }
 
-/// Whether an entry's successful lifts stand on single-movement boards and in
-/// records: a competed entry, or one disqualified only for bombing a movement.
-/// `osl_db`'s `LIFTS_STAND` states the same rule in SQL.
+/// Competed, or disqualified for a bombed movement only.
 #[must_use]
-pub const fn lifts_stand(status: AthleteStatus, cause: Option<DisqualifiedFor>) -> bool {
+pub const fn keeps_lifts(status: AthleteStatus, cause: Option<DisqualifiedFor>) -> bool {
     match status {
         AthleteStatus::Competed => true,
         AthleteStatus::Disqualified => matches!(cause, Some(DisqualifiedFor::Bombed)),
@@ -71,25 +63,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn only_a_bombed_movement_leaves_the_other_lifts_standing() {
-        assert!(lifts_stand(AthleteStatus::Competed, None));
-        assert!(lifts_stand(
+    fn only_a_bombed_movement_keeps_the_other_lifts() {
+        assert!(keeps_lifts(AthleteStatus::Competed, None));
+        assert!(keeps_lifts(
             AthleteStatus::Disqualified,
             Some(DisqualifiedFor::Bombed)
         ));
 
-        assert!(!lifts_stand(
+        assert!(!keeps_lifts(
             AthleteStatus::Disqualified,
             Some(DisqualifiedFor::Bodyweight)
         ));
-        assert!(!lifts_stand(
+        assert!(!keeps_lifts(
             AthleteStatus::Disqualified,
             Some(DisqualifiedFor::Conduct)
         ));
         assert!(
-            !lifts_stand(AthleteStatus::Disqualified, None),
+            !keeps_lifts(AthleteStatus::Disqualified, None),
             "an unrecorded cause leaves nothing"
         );
-        assert!(!lifts_stand(AthleteStatus::NoShow, None));
+        assert!(!keeps_lifts(AthleteStatus::NoShow, None));
     }
 }
