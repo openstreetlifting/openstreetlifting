@@ -64,6 +64,75 @@ async fn breaks_total_ties_by_lower_bodyweight(pool: PgPool) {
     }
 }
 
+#[sqlx::test(migrations = "../osl_db/migrations")]
+async fn breaks_every_tie_by_bodyweight_then_date(pool: PgPool) {
+    // Athlete ids run opposite to the expected order, so falling back to
+    // athlete order instead of the tie-break would fail every assertion.
+    for (id, first, last) in [
+        (1, "Ada", "Heavier"),
+        (2, "Alan", "Later"),
+        (3, "Grace", "Lighter"),
+    ] {
+        sqlx::query(
+            "INSERT INTO athletes (athlete_id, first_name, last_name, gender, country, slug, match_key)
+             VALUES ($1, $2, $3, 'M', 'FR', $4, $5)",
+        )
+        .bind(uuid::Uuid::from_u128(id))
+        .bind(first)
+        .bind(last)
+        .bind(format!("{}-{}", first.to_lowercase(), last.to_lowercase()))
+        .bind(osl_domain::NormalizedAthleteName::new(first, last).match_name())
+        .execute(&pool)
+        .await
+        .unwrap();
+    }
+
+    import(
+        &pool,
+        competition(
+            "earlier-meet",
+            ALL_FOUR,
+            vec![
+                common::weighing(mpds_athlete("Ada", "Heavier", "50"), "79"),
+                common::weighing(mpds_athlete("Grace", "Lighter", "50"), "75"),
+            ],
+        ),
+    )
+    .await;
+    let mut later = competition(
+        "later-meet",
+        ALL_FOUR,
+        vec![common::weighing(mpds_athlete("Alan", "Later", "50"), "75")],
+    );
+    later.competition.start_date = chrono::NaiveDate::from_ymd_opt(2026, 6, 1).unwrap();
+    later.competition.end_date = later.competition.start_date;
+    import(&pool, later).await;
+
+    for movement in [
+        RankingMovement::Muscleup,
+        RankingMovement::Pullup,
+        RankingMovement::Dips,
+        RankingMovement::Squat,
+        RankingMovement::Total,
+    ] {
+        for direction in [SortDirection::Desc, SortDirection::Asc] {
+            let mut sorted = filter(movement);
+            sorted.direction = direction;
+            let (rows, _) = RankingRepository::new(&pool)
+                .get_global_ranking(&sorted)
+                .await
+                .unwrap();
+            assert_eq!(
+                rows.iter()
+                    .map(|row| row.last_name.as_str())
+                    .collect::<Vec<_>>(),
+                vec!["Lighter", "Later", "Heavier"],
+                "{movement:?} {direction:?}: lighter first, then the earlier meet"
+            );
+        }
+    }
+}
+
 fn mpds_athlete(first: &str, last: &str, muscleup: &str) -> AthleteData {
     lifting(common::athlete(first, last), [muscleup, "90", "100", "150"])
 }

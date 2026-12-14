@@ -1,5 +1,5 @@
 use crate::repository::ranking_query::{
-    push_latest_total_classes, push_metric_candidates, same_class,
+    push_latest_total_classes, push_metric_candidates, ranked_order, same_class,
 };
 use sqlx::{Postgres, QueryBuilder};
 
@@ -34,11 +34,12 @@ pub(super) fn push_metric_pool(query: &mut QueryBuilder<Postgres>) {
             ),
             pool AS (
                 SELECT DISTINCT ON (metric, class_group, athlete_id)
-                    metric, class_group, athlete_id, country, value,
+                    metric, class_group, athlete_id, country, value, bodyweight, start_date,
                     weight_class_min, weight_class_max
                 FROM (
                     SELECT candidate.metric, candidate.athlete_id, candidate.country,
-                           candidate.value, candidate.start_date, candidate.participant_id,
+                           candidate.value, candidate.bodyweight, candidate.start_date,
+                           candidate.participant_id,
                            candidate.weight_class_id,
                            candidate.weight_class_min, candidate.weight_class_max,
                            CASE
@@ -49,13 +50,26 @@ pub(super) fn push_metric_pool(query: &mut QueryBuilder<Postgres>) {
                     FROM metric_candidates candidate
                     WHERE candidate.metric = 'ris' OR candidate.weight_class_id IS NOT NULL
                 ) scoped
-                ORDER BY metric, class_group, athlete_id, value DESC, start_date DESC, participant_id
+                ORDER BY metric, class_group, athlete_id, ",
+    );
+    let order = ranked_order("value", "DESC");
+    query.push(&order);
+    query.push(
+        r", participant_id
             ),
             placed AS (
                 SELECT metric, class_group, athlete_id, country, value,
-                       ROW_NUMBER() OVER (PARTITION BY metric, class_group ORDER BY value DESC, athlete_id) AS global_place,
+                       ROW_NUMBER() OVER (PARTITION BY metric, class_group ORDER BY ",
+    );
+    query.push(&order);
+    query.push(
+        r", athlete_id) AS global_place,
                        COUNT(*) OVER (PARTITION BY metric, class_group) AS global_field,
-                       ROW_NUMBER() OVER (PARTITION BY metric, class_group, country ORDER BY value DESC, athlete_id) AS country_place,
+                       ROW_NUMBER() OVER (PARTITION BY metric, class_group, country ORDER BY ",
+    );
+    query.push(&order);
+    query.push(
+        r", athlete_id) AS country_place,
                        COUNT(*) OVER (PARTITION BY metric, class_group, country) AS country_field
                 FROM pool
             )
@@ -92,13 +106,26 @@ pub(super) fn push_rivals(query: &mut QueryBuilder<Postgres>) {
             ),
             ranking_pool AS (
                 SELECT DISTINCT ON (athlete_id) * FROM eligible
-                ORDER BY athlete_id, total DESC, start_date DESC, participant_id
+                ORDER BY athlete_id, ",
+    );
+    let order = ranked_order("total", "DESC");
+    query.push(&order);
+    query.push(
+        r", participant_id
             ),
             placed AS (
                 SELECT *,
-                    ROW_NUMBER() OVER (PARTITION BY gender, weight_class_min, weight_class_max ORDER BY total DESC, athlete_id) AS global_place,
+                    ROW_NUMBER() OVER (PARTITION BY gender, weight_class_min, weight_class_max ORDER BY ",
+    );
+    query.push(&order);
+    query.push(
+        r", athlete_id) AS global_place,
                     COUNT(*) OVER (PARTITION BY gender, weight_class_min, weight_class_max) AS global_field,
-                    ROW_NUMBER() OVER (PARTITION BY gender, weight_class_min, weight_class_max, country ORDER BY total DESC, athlete_id) AS country_place,
+                    ROW_NUMBER() OVER (PARTITION BY gender, weight_class_min, weight_class_max, country ORDER BY ",
+    );
+    query.push(&order);
+    query.push(
+        r", athlete_id) AS country_place,
                     COUNT(*) OVER (PARTITION BY gender, weight_class_min, weight_class_max, country) AS country_field
                 FROM ranking_pool
             )
