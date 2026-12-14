@@ -54,6 +54,7 @@ Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,Reporte
 | `Place` | The place announced in the source results, for competed athletes of a completed competition; see [Place](#place) |
 | `Status` | `competed` (or empty), `disqualified`, `no_show` |
 | `StatusReason` | Source reason for a disqualification |
+| `DisqualifiedFor` | Cause of a disqualification: `bombed` (a movement with no successful lift), `bodyweight` (missed the weight class), `conduct`. Empty when the source gives no cause; never guess, since only `bombed` keeps the other lifts on the boards and in records |
 
 Keep existing provenance columns; `prepare` sets column order.
 
@@ -95,7 +96,8 @@ Conflicting countries for one athlete block import; when the archive itself is s
 - Red or crossed-out attempts are failures (`x`). A bodyweight-only `0` on M, P, or D is a real attempt when the federation allows it. FNSL does not allow a successful zero dip: when it indicates no valid dip, mark the athlete disqualified and leave `BestDipsKg` and `TotalKg` empty; keep any evidenced failed attempts.
 - **No-show**: a zero squat with no bodyweight and no real lifts, often zeros everywhere. `Status=no_show`, attempt cells empty, no total or positive RIS. Ask when it could be failed attempts instead.
 - **Unranked by the organiser**: an athlete with lifts whom the source gives no total (blank or 0) and no place, for example after a band-assisted or 0 kg lift the federation does not count, or a skipped movement: `Status=disqualified`, the organiser's reason in `StatusReason` (`No muscle-up counted`, `Skipped the muscle-up and dips`), attempts kept as written, no total. The organiser decided the athlete has no result, so the archive must not give them one.
-- **Bomb-out**: every attempt in a contested movement failed. Keep the attempts, `Status=disqualified`, leave that best and `TotalKg` empty, keep any published RIS.
+- **Bomb-out**: every attempt in a contested movement failed. Keep the attempts, `Status=disqualified`, `DisqualifiedFor=bombed`, leave that best and `TotalKg` empty, keep any published RIS.
+- **Missed weight or ruled out**: an athlete outside their weight class, or disqualified for conduct, keeps their attempts as written with `Status=disqualified` and `DisqualifiedFor=bodyweight` or `conduct`, even when every lift succeeded.
 - `prepare` derives `Best*` from attempts. Write a best by hand only when the source gives bests without attempts.
 - Record a published `TotalKg` alongside known attempts. A value is a total only when the source or user says so.
 

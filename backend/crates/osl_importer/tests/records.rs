@@ -2,14 +2,16 @@ use chrono::NaiveDate;
 use osl_db::params::{RecordBy, RecordClass, RecordsFilter};
 use osl_db::projections::records::RecordRow;
 use osl_db::repository::records::RecordsRepository;
-use osl_domain::{Gender, Movement, RecordLift, WeightClassSlug};
+use osl_domain::{DisqualifiedFor, Gender, Movement, RecordLift, WeightClassSlug};
 use osl_importer::canonical::models::{AthleteData, CanonicalFormat, CategoryData};
 use rust_decimal::Decimal;
 use sqlx::PgPool;
 
 mod common;
 
-use common::{athlete, attempts, category, disqualified, from, import, lifting, men_80};
+use common::{
+    athlete, attempts, category, disqualified, disqualified_for, from, import, lifting, men_80,
+};
 
 fn on(slug: &str, date: &str, categories: Vec<CategoryData>) -> CanonicalFormat {
     let mut canonical = common::competition(slug, categories);
@@ -167,14 +169,49 @@ async fn the_earlier_lift_wins_a_tie(pool: PgPool) {
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]
-async fn ignores_disqualified_athletes(pool: PgPool) {
+async fn ignores_results_thrown_out_as_a_whole(pool: PgPool) {
+    for cause in [
+        Some(DisqualifiedFor::Bodyweight),
+        Some(DisqualifiedFor::Conduct),
+        None,
+    ] {
+        let ruled_out = disqualified(muscleup(athlete("Out", "Ruled"), "70"), None);
+        let ruled_out = match cause {
+            Some(cause) => disqualified_for(ruled_out, cause),
+            None => ruled_out,
+        };
+        import(
+            &pool,
+            on(
+                "meet",
+                "2026-01-01",
+                vec![men_80(vec![
+                    ruled_out,
+                    muscleup(athlete("Clean", "Lift"), "30"),
+                ])],
+            ),
+        )
+        .await;
+
+        let rows = records(&pool, &filter(Some(class("M-80")))).await;
+        assert_eq!(holders(&rows), vec![("Lift", "30".into())], "{cause:?}");
+    }
+}
+
+#[sqlx::test(migrations = "../osl_db/migrations")]
+async fn keeps_a_record_set_before_bombing_another_movement(pool: PgPool) {
+    let bomber = attempts(
+        muscleup(athlete("Out", "Bombed"), "70"),
+        Movement::Squat,
+        &[("200", false), ("200", false), ("200", false)],
+    );
     import(
         &pool,
         on(
             "meet",
             "2026-01-01",
             vec![men_80(vec![
-                disqualified(muscleup(athlete("Out", "Ruled"), "70"), None),
+                disqualified_for(disqualified(bomber, None), DisqualifiedFor::Bombed),
                 muscleup(athlete("Clean", "Lift"), "30"),
             ])],
         ),
@@ -182,7 +219,11 @@ async fn ignores_disqualified_athletes(pool: PgPool) {
     .await;
 
     let rows = records(&pool, &filter(Some(class("M-80")))).await;
-    assert_eq!(holders(&rows), vec![("Lift", "30".into())]);
+    assert_eq!(
+        holders(&rows),
+        vec![("Bombed", "70".into()), ("Lift", "30".into())],
+        "a bombed squat ends the total, not the muscle-up made before it"
+    );
 }
 
 #[sqlx::test(migrations = "../osl_db/migrations")]

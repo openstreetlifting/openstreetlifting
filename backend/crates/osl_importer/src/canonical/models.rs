@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 
 use chrono::NaiveDate;
 use osl_domain::{
-    Age, AthleteStatus, CompetitionStatus, CountryCode, Edition, Gender, Movement, Place,
-    WeightClassSlug, category_label, display_name,
+    Age, AthleteStatus, CompetitionStatus, CountryCode, DisqualifiedFor, Edition, Gender, Movement,
+    Place, WeightClassSlug, category_label, display_name,
 };
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
@@ -119,6 +119,9 @@ pub struct AthleteData {
     pub place: Option<Place>,
     pub status: AthleteStatus,
     pub status_reason: Option<String>,
+    /// Why a disqualified athlete was disqualified; `None` when the source
+    /// does not say. Only `Bombed` leaves the other lifts standing.
+    pub disqualified_for: Option<DisqualifiedFor>,
     pub lifts: Vec<LiftData>,
 }
 

@@ -467,13 +467,15 @@ impl<'a> CanonicalTransformer<'a> {
             r#"
             INSERT INTO competition_participants
                 (competition_id, weight_class_id, division_id, athlete_id, bodyweight, status, status_reason, ris_score, ris_source,
-                 bodyweight_source, reported_ris_score, reported_ris_edition, total, country, category_gender, age, rank_by, place, reported_score)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CASE WHEN $8::numeric IS NULL THEN NULL ELSE 'reported' END, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
+                 bodyweight_source, reported_ris_score, reported_ris_edition, total, country, category_gender, age, rank_by, place, reported_score,
+                 disqualified_for)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CASE WHEN $8::numeric IS NULL THEN NULL ELSE 'reported' END, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
             ON CONFLICT (competition_id, weight_class_id, division_id, athlete_id, category_gender)
             DO UPDATE SET
                 bodyweight = EXCLUDED.bodyweight,
                 status = EXCLUDED.status,
                 status_reason = EXCLUDED.status_reason,
+                disqualified_for = EXCLUDED.disqualified_for,
                 ris_score = EXCLUDED.ris_score,
                 ris_source = EXCLUDED.ris_source,
                 ris_edition = NULL,
@@ -505,7 +507,8 @@ impl<'a> CanonicalTransformer<'a> {
             athlete.age.map(|age| i16::from(age.get())),
             contest.rank_by.map(osl_domain::RankBy::as_str),
             athlete.place.map(|place| i16::from(place.get())),
-            athlete.reported_score
+            athlete.reported_score,
+            athlete.disqualified_for.map(|cause| cause.as_str())
         )
         .fetch_one(&mut **tx)
         .await?;

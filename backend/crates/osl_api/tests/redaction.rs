@@ -41,6 +41,7 @@ fn entry(first: &str, last: &str, native: Option<&str>) -> AthleteData {
         status: AthleteStatus::Competed,
         place: osl_domain::Place::new(1),
         status_reason: None,
+        disqualified_for: None,
         lifts: Movement::ALL
             .into_iter()
             .zip(["45", "65", "75", "130"])

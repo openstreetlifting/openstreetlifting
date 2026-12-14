@@ -8,6 +8,7 @@ pub mod projections;
 pub mod repository;
 pub mod rows;
 pub mod services;
+mod standing;
 
 use error::Result;
 

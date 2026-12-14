@@ -1,4 +1,4 @@
-use osl_domain::{AthleteStatus, CompetitionStatus, Gender, Movement, RisSource};
+use osl_domain::{AthleteStatus, CompetitionStatus, DisqualifiedFor, Gender, Movement, RisSource};
 
 fn wire(value: impl serde::Serialize) -> String {
     serde_json::to_string(&value).unwrap()
@@ -13,6 +13,10 @@ fn preserves_wire_spellings() {
     assert_eq!(wire(AthleteStatus::Competed), "\"competed\"");
     assert_eq!(wire(AthleteStatus::Disqualified), "\"disqualified\"");
     assert_eq!(wire(AthleteStatus::NoShow), "\"no_show\"");
+
+    assert_eq!(wire(DisqualifiedFor::Bombed), "\"bombed\"");
+    assert_eq!(wire(DisqualifiedFor::Bodyweight), "\"bodyweight\"");
+    assert_eq!(wire(DisqualifiedFor::Conduct), "\"conduct\"");
 
     assert_eq!(wire(CompetitionStatus::Draft), "\"draft\"");
     assert_eq!(wire(CompetitionStatus::Upcoming), "\"upcoming\"");
@@ -55,6 +59,18 @@ fn matches_database_spellings() {
         osl_domain::CompetitionStatus::Cancelled,
     ] {
         assert_eq!(wire(status), format!("\"{}\"", status.as_str()));
+    }
+
+    for cause in [
+        osl_domain::DisqualifiedFor::Bombed,
+        osl_domain::DisqualifiedFor::Bodyweight,
+        osl_domain::DisqualifiedFor::Conduct,
+    ] {
+        assert_eq!(wire(cause), format!("\"{}\"", cause.as_str()));
+        assert_eq!(
+            cause.as_str().parse::<osl_domain::DisqualifiedFor>(),
+            Ok(cause)
+        );
     }
 
     for source in [
