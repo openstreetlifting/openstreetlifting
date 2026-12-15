@@ -11,7 +11,7 @@
   import { page, navigating } from '$app/state';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { afterNavigate, refreshAll } from '$app/navigation';
-  import { countryName } from '#lib/utils/index.js';
+  import { byLabel, countryName } from '#lib/utils/index.js';
   import { RANKING_SORTS, RANKING_GENDERS } from '#lib/constants/ranking.js';
   import { RankingsTable } from '#lib/state/rankings-table.svelte.js';
   import { RANKING_FILTERS } from '#lib/constants/filters.js';
@@ -23,6 +23,14 @@
   const weights = useWeightUnit();
 
   let { data }: { data: PageData } = $props();
+
+  const countries = $derived(
+    byLabel(data.countries, (code) => countryName(code, i18n.locale), i18n.locale)
+  );
+  const federations = $derived(byLabel(data.federations, (name) => name, i18n.locale));
+  const series = $derived(
+    byLabel(data.series, (option) => `${option.federation} · ${option.name}`, i18n.locale)
+  );
 
   const table = new RankingsTable({
     basePath: '/',
@@ -125,7 +133,7 @@
         onchange={() => table.handleFilterChange()}
       >
         <option value={null}>{i18n.t('All Countries')}</option>
-        {#each data.countries as countryOption (countryOption)}
+        {#each countries as countryOption (countryOption)}
           <option value={countryOption}>{countryName(countryOption, i18n.locale)}</option>
         {/each}
       </SelectField>
@@ -135,7 +143,7 @@
         onchange={() => table.handleFilterChange()}
       >
         <option value={null}>{i18n.t('All Federations')}</option>
-        {#each data.federations as federationOption (federationOption)}
+        {#each federations as federationOption (federationOption)}
           <option value={federationOption}>{federationOption}</option>
         {/each}
       </SelectField>
@@ -145,7 +153,7 @@
         onchange={() => table.handleFilterChange()}
       >
         <option value={null}>{i18n.t('All Series')}</option>
-        {#each data.series as seriesOption (seriesOption.series)}
+        {#each series as seriesOption (seriesOption.series)}
           <option value={seriesOption.series}>
             {seriesOption.federation} · {seriesOption.name}
           </option>
