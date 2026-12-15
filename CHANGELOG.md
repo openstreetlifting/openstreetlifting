@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.94.1](https://github.com/openstreetlifting/openstreetlifting/compare/v0.94.0...v0.94.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **data:** add Instagram handle for Adèle Guglielmetti ([75de26b](https://github.com/openstreetlifting/openstreetlifting/commit/75de26b33d593e8356d0eaac1c91c19260ff923b))
+* **data:** add Instagram handle for Imane Moussaïd ([6dcdec3](https://github.com/openstreetlifting/openstreetlifting/commit/6dcdec3a32243761a4596f596b0b93a90fe2210d))
+
 ## [0.94.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.93.0...v0.94.0) (2026-12-14)
 
 
