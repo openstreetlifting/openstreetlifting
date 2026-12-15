@@ -16,7 +16,7 @@
   import { untrack } from 'svelte';
   import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { page as currentPage, navigating } from '$app/state';
-  import { countryName, formatDate, formatLocation } from '#lib/utils/index.js';
+  import { byLabel, countryName, formatDate, formatLocation } from '#lib/utils/index.js';
   import { TEXT, CONTROL } from '#lib/constants/typography.js';
   import { EDGE_TO_EDGE } from '#lib/constants/table.js';
   import Seo from '#lib/components/seo.svelte';
@@ -25,6 +25,11 @@
   const i18n = useI18n();
 
   let { data }: { data: PageData } = $props();
+
+  const countries = $derived(
+    byLabel(data.facets.countries, (code) => countryName(code, i18n.locale), i18n.locale)
+  );
+  const federations = $derived(byLabel(data.facets.federations, (name) => name, i18n.locale));
 
   const competitions = $derived(data.competitions);
   const pagination = $derived(data.pagination);
@@ -212,7 +217,7 @@
         onchange={() => apply()}
       >
         <option value={null}>{i18n.t('All Federations')}</option>
-        {#each data.facets.federations as option (option)}
+        {#each federations as option (option)}
           <option value={option}>{option}</option>
         {/each}
       </SelectField>
@@ -239,7 +244,7 @@
         onchange={() => apply()}
       >
         <option value={null}>{i18n.t('All Countries')}</option>
-        {#each data.facets.countries as option (option)}
+        {#each countries as option (option)}
           <option value={option}>{countryName(option, i18n.locale)}</option>
         {/each}
       </SelectField>

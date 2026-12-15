@@ -10,3 +10,4 @@ export {
   formatScore,
 } from './format.js';
 export { slugify, federationPath, rankingsCountryHref } from './slug.js';
+export { byLabel } from './sort.js';

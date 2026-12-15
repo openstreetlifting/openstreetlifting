@@ -17,7 +17,7 @@
   import { CloseIcon } from '#lib/components/icons/index.js';
   import Seo from '#lib/components/seo.svelte';
   import { absolute } from '#lib/seo/index.js';
-  import { countryName, formatAthleteName, formatDate } from '#lib/utils/index.js';
+  import { byLabel, countryName, formatAthleteName, formatDate } from '#lib/utils/index.js';
   import { resolve } from '$app/paths';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -39,6 +39,14 @@
   const weights = useWeightUnit();
 
   let { data }: { data: PageData } = $props();
+
+  const countries = $derived(
+    byLabel(data.facets.countries, (code) => countryName(code, i18n.locale), i18n.locale)
+  );
+  const federations = $derived(byLabel(data.facets.federations, (name) => name, i18n.locale));
+  const series = $derived(
+    byLabel(data.facets.series, (option) => `${option.federation} · ${option.name}`, i18n.locale)
+  );
 
   const filters = new UrlFilters(
     RECORD_FILTERS,
@@ -116,7 +124,7 @@
       onchange={() => apply()}
     >
       <option value={null}>{i18n.t('All Countries')}</option>
-      {#each data.facets.countries as code (code)}
+      {#each countries as code (code)}
         <option value={code}>{countryName(code, i18n.locale)}</option>
       {/each}
     </SelectField>
@@ -127,7 +135,7 @@
       onchange={() => apply()}
     >
       <option value={null}>{i18n.t('All Federations')}</option>
-      {#each data.facets.federations as name (name)}
+      {#each federations as name (name)}
         <option value={name}>{name}</option>
       {/each}
     </SelectField>
@@ -138,7 +146,7 @@
       onchange={() => apply()}
     >
       <option value={null}>{i18n.t('All Series')}</option>
-      {#each data.facets.series as option (option.series)}
+      {#each series as option (option.series)}
         <option value={option.series}>{option.federation} · {option.name}</option>
       {/each}
       {#if staleSeries}<option value={staleSeries}>{staleSeries}</option>{/if}
