@@ -1,0 +1,11 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Petr,Prostikhin,,RU,66.1,,97.5,1,competed,,,,,,35,40,45,45,35,45,52.5,52.5,,,,
+Juniors,M,75,Artem,Lazarev,,RU,74.8,,147.5,1,competed,,,,,,57.5,65,0,65,70,80,82.5,82.5,,,,
+Juniors,M,75,Aleksandr,Lukiyanchuk,,RU,74,,122.5,2,competed,,,,,,45,0,52.5,52.5,55,65,70,70,,,,
+Juniors,M,75,Boris,Karpenko,,RU,73.6,,115,3,competed,,,,,,30,45,50,50,40,55,65,65,,,,
+Juniors,M,100,Dmitriy,Sapozhnikov,,RU,98,,137.5,1,competed,,,,,,50,55,0,55,65,75,82.5,82.5,,,,
+Open,M,82.5,Yuriy,Rochev,,RU,76,,148.75,1,competed,,,,,,60,65,0,65,60,75,83.75,83.75,,,,
+Open,M,82.5,Mikhail,Mashkov,,RU,77,,120,2,competed,,,,,,30,40,50,50,45,65,70,70,,,,
+Sub-Juniors,M,60,Daniil,Zhukov,,RU,59.2,,72.5,1,competed,,,,,,25,32.5,0,32.5,27.5,40,0,40,,,,
+Sub-Juniors,M,67.5,Artem,Palev,,RU,67.5,,132.5,1,competed,,,,,,40,42.5,47.5,47.5,55,70,85,85,,,,
+Sub-Juniors,M,75,Kirill,Kovrov,,RU,68,,127.5,1,competed,,,,,,40,42.5,47.5,47.5,70,80,0,80,,,,

@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Open Regional Tournament for Defender of the Fatherland Day"
+start_date = "2020-02-22"
+city = "Krasnodar"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

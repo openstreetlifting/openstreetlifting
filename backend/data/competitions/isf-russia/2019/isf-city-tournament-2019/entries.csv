@@ -1,0 +1,11 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,56,Almat,Rakhimov,,RU,55.8,,117.5,1,competed,,,,,,45,50,52.5,52.5,45,55,65,65,,,,
+Open,M,56,Anatoliy,Rusanov,,RU,53.8,,65,2,competed,,,,,,20,22.5,25,25,30,35,40,40,,,,
+Open,M,56,Andrey,Kiselev,,RU,54,,40,3,competed,,,,,,15,20,,20,15,20,,20,,,,
+Open,M,75,Ilyas,Abelkenov,1,RU,75,,135,1,competed,,,,,,47.5,50,,50,80,82.5,85,85,,,,
+Open,M,75,Artem,Kovrigin,,RU,74.6,,122.5,2,competed,,,,,,45,50,55,55,60,67.5,,67.5,,,,
+Open,M,75,Daniil,Grudanov,,RU,69,,120,3,competed,,,,,,40,45,50,50,40,55,70,70,,,,
+Open,M,75,Anton,Nadeev,,RU,68.2,,112.5,4,competed,,,,,,45,47.5,,47.5,60,65,,65,,,,
+Open,M,75,Igor,Kozlov,,RU,70,,95,5,competed,,,,,,25,35,,35,50,55,60,60,,,,
+Open,M,75,Aleksandr,Melentev,,RU,68.6,,82.5,6,competed,,,,,,30,32.5,,32.5,30,40,50,50,,,,
+Open,M,75,Dmitriy,Bogdanov,,RU,69.8,,80,7,competed,,,,,,28,37.5,,37.5,35,37.5,42.5,42.5,,,,

@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,F,56,Diana,Azanova,,RU,53.1,,40,1,competed,,,,,,,,,,30,35,40,40,,,,
+Juniors,M,100,Vitaliy,Baev,,RU,90.4,,45,1,competed,,,,,,,,,,30,40,45,45,,,,
+Masters,M,82.5,Vladimir,Ignatev,,RU,81.8,,45,1,competed,,,,,,,,,,45,,,45,,,,
+Open,M,82.5,Aydar,Akhmadeev,,RU,76.1,,80,1,competed,,,,,,,,,,80,,,80,,,,
+Open,M,82.5,Vladimir,Ignatev,,RU,81.8,,45,2,competed,,,,,,,,,,45,,,45,,,,
+Sub-Juniors,M,67.5,Ivan,Mariev,,RU,65.9,,70,1,competed,,,,,,,,,,60,65,70,70,,,,
+Sub-Juniors,M,67.5,Danila,Korotkov,,RU,62.2,,60,2,competed,,,,,,,,,,60,,,60,,,,
+Sub-Juniors,M,75,Nikita,Smirnov,,RU,75,,50,1,competed,,,,,,,,,,40,45,50,50,,,,
+Sub-Juniors,M,90,Vasiliy,Venediktov,,RU,83.5,,75,1,competed,,,,,,,,,,75,,,75,,,,

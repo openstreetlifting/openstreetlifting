@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,F,56,Valeriya,Nazarova,,RU,54.75,,37.5,1,competed,,,,,,,,,,37.5,42.5x,42.5x,37.5,,,,
+Open,M,67.5,Daniyar,Mustafin,,RU,66.95,,90,1,competed,,,,,,,,,,80,90,100x,90,,,,
+Open,M,82.5,Konstantin,Koydan,,RU,81.3,,100,1,competed,,,,,,,,,,95,100,102.5x,100,,,,
+Open,M,100,Dmitriy,Marasanov,,RU,93.4,,75,1,competed,,,,,,,,,,50,65,75,75,,,,

@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Vladislav,Pavlushkov,,RU,63.1,,122.5,1,competed,,,,,,40,52.5,57.5,57.5,45,60,65,65,,,,
+Open,M,56,Ilya Ilich,Nidvoryagin,,RU,55,,132.5,1,competed,,,,,,47.5,50,55,55,65,72.5,77.5,77.5,,,,
+Open,M,67.5,Aleksandr,Repin,,RU,64.9,,105,1,competed,,,,,,25,35,40x,35,55,60,70,70,,,,
+Open,M,75,Denis,Kuznetsov,2,RU,72.1,,105,1,competed,,,,,,40,45,50x,45,50,55,60,60,,,,
+Open,M,82.5,Artem,Burakov,,RU,79.1,,175,1,competed,,,,,,60,70,75x,70,90,105,115x,105,,,,
+Open,M,82.5,Vladislav,Artyugin,,RU,78.2,,122.5,2,competed,,,,,,40,60x,60x,40,55,70,82.5,82.5,,,,
+Open,M,90,Ilya,Vinogradov,,RU,85.1,,182.5,1,competed,,,,,,60,65,67.5,67.5,100,115,120x,115,,,,
+Open,M,90,Roman,Gaynullin,,RU,84.1,,145,2,competed,,,,,,45,55,65x,55,75,90,100x,90,,,,
+Sub-Juniors,M,56,Ilya,Kupryushin,,RU,53.5,,92.5,1,competed,,,,,,30,37.5,40x,37.5,40,50,55,55,,,,

@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Perm Krai Open Cup"
+start_date = "2022-08-21"
+city = "Perm"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,14 +1,15 @@
 event = "PD"
 sources = [
-    "https://streetlifting-italia.it/results/2023/isf-uomini-2023.pdf",
+    "https://streetlifting.pro/en/data/",
     "https://streetlifting-italia.it/results/2023/isf-donne-2023.pdf",
-    "https://streetlifting-italia.it/gare-2023",
+    "https://streetlifting-italia.it/results/2023/isf-uomini-2023.pdf",
 ]
 
 [competition]
 name = "World Championship"
-start_date = "2023-11-15"
-end_date = "2023-11-17"
+start_date = "2023-12-16"
+end_date = "2023-12-17"
+city = "Monza"
 country = "IT"
 status = "completed"
 rank_by = "total"

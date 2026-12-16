@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Krasnodar Krai Open Championship (Stage 2)"
+start_date = "2021-09-11"
+city = "Krasnodar"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

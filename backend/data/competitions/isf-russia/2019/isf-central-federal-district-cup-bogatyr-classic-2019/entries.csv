@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,60,Arseniy,Kim,,RU,58.5,,150,1,competed,,,,,,,,,65,,,,85,,,,
+Open,M,60,Andrey,Valter,,RU,57.9,,135,2,competed,,,,,,,,,50,,,,85,,,,
+Open,M,75,Kirill,Zyablov,,RU,74.5,,180,1,competed,,,,,,,,,90,,,,90,,,,
+Open,M,75,Roman,Dorogan,,RU,72.6,,170,2,competed,,,,,,,,,80,,,,90,,,,
+Open,M,82.5,Yuriy,Pudan,,RU,78.4,,180,1,competed,,,,,,,,,75,,,,105,,,,
+Open,M,82.5,Artem,Malitskiy,,RU,78.9,,170,2,competed,,,,,,,,,70,,,,100,,,,
+Open,M,82.5,Denis,Zubritskiy,,RU,76.1,,110,3,competed,,,,,,,,,45,,,,65,,,,
+Open,M,90,Fedor,Grudkin,,RU,89.3,,155,1,competed,,,,,,,,,60,,,,95,,,,

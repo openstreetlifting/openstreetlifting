@@ -1,0 +1,18 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Saint Petersburg Cup «Northern Capital»"
+start_date = "2019-03-23"
+end_date = "2019-03-24"
+city = "Saint Petersburg"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

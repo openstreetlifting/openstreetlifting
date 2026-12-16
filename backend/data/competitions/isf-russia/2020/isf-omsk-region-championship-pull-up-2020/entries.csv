@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,56,Nikolay,Davydov,,RU,53.5,,52.5,1,competed,,,,,,45,50,52.5,52.5,,,,,,,,
+Open,M,56,Mikhail,Vdovin,,RU,56,,45,2,competed,,,,,,45,50x,50x,45,,,,,,,,
+Open,M,60,Igor,Pisarev,,RU,58.7,,50,1,competed,,,,,,50x,50,,50,,,,,,,,
+Open,M,60,Nikita,Oleynik,1,KZ,59,,50,2,competed,,,,,,40,45,50,50,,,,,,,,
+Open,M,67.5,Aleksey,Ryaboklyach,,RU,66,,57.5,1,competed,,,,,,52.5,57.5,60x,57.5,,,,,,,,
+Open,M,67.5,Vadim,Fedorenko,,RU,66.6,,,,disqualified,Bombed the pull-up,,,,,40x,40x,40x,,,,,,,,,
+Open,M,75,Vadim,Zykov,,RU,72.1,,65,1,competed,,,,,,65,67.5x,67.5x,65,,,,,,,,

@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,67,Tombulat,Keligov,,RU,67,,80,1,competed,,,,,,,,,,75,80,85x,80,,,,
+Open,M,75,Salamkhan,Doskiev,,RU,74,,90,1,competed,,,,,,,,,,80,85,90,90,,,,
+Open,M,75,Shamil,Batyrmurzaev,,RU,75,,80,2,competed,,,,,,,,,,65,75,80,80,,,,
+Open,M,75,Adam,Kurskiev,,RU,72,,70,3,competed,,,,,,,,,,65,70,80x,70,,,,
+Open,M,82.5,Batyr,Bersnukaev,,RU,82,,90,1,competed,,,,,,,,,,75,85,90,90,,,,
+Open,M,82.5,Rustam,Idrizov,,RU,80,,85,2,competed,,,,,,,,,,55,70,85,85,,,,
+Open,M,100,Israil,Esmurziev,,RU,98,,85,1,competed,,,,,,,,,,70,80,85,85,,,,

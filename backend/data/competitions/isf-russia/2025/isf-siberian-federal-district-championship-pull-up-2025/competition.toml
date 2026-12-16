@@ -1,0 +1,18 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 4513 (powertable.ru)",
+]
+
+[competition]
+name = "Siberian Federal District Championship"
+start_date = "2025-11-02"
+end_date = "2025-11-03"
+city = "Omsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

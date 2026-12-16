@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable full protocol, competition 245 (powertable.ru)",
+]
+
+[competition]
+name = "Russian Online Championship (stage 1)"
+start_date = "2021-04-24"
+end_date = "2021-04-25"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

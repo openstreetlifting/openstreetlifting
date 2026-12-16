@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,56,Dmitriy,Volkov,,RU,48,,40,1,competed,,,,,,,,,,30,35,40,40,,,,
+Open,M,56,Yuriy,Yamenko,,RU,54.65,,40,2,competed,,,,,,,,,,27.5,35,40,40,,,,
+Open,M,60,Arseniy,Danilov,,RU,59.8,,45,1,competed,,,,,,,,,,30,40,45,45,,,,
+Open,M,67.5,Nazir,Turobov,,RU,65.4,,95,1,competed,,,,,,,,,,80,92.5,95,95,,,,
+Open,M,82.5,Nikolay,Sorokin,,RU,77.7,,110,1,competed,,,,,,,,,,95,110,120x,110,,,,
+Open,M,82.5,Vladimir,Ryabev,,RU,80.45,,110,2,competed,,,,,,,,,,95,105,110,110,,,,
+Open,M,82.5,Daniil,Nefedov,,RU,80.85,,95,3,competed,,,,,,,,,,85,95,100x,95,,,,
+Sub-Juniors,M,56,Timur,Akhriev,,RU,55.45,,35,1,competed,,,,,,,,,,32.5x,32.5,35,35,,,,
+Sub-Juniors,M,90,Arseniy,Pechenkin,,RU,87.25,,50,1,competed,,,,,,,,,,45,50,60x,50,,,,

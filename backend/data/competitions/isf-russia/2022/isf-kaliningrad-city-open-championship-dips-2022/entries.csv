@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters,M,52+,Igor,Popov,,RU,74.8,,80,1,competed,,,,,,,,,,60,70,80,80,,,,
+Masters,M,52+,Aleksey,Sitnikov,,RU,72.2,,65,2,competed,,,,,,,,,,55,60,65,65,,,,
+Open,M,52,Stanislav,Biryukov,,RU,62.65,,70,1,competed,,,,,,,,,,60,70,0,70,,,,
+Open,M,52,Sergey,Morozov,,RU,55.95,,45,2,competed,,,,,,,,,,40,42.5,45,45,,,,
+Open,M,67.5+,Pavel,Shmuradko,,RU,102.2,,110,1,competed,,,,,,,,,,100,110,0,110,,,,
+Open,M,67.5+,Vladimir,Prokofev,,RU,82.35,,80,2,competed,,,,,,,,,,65,70,80,80,,,,
+Open,M,67.5+,Vladislav,Erokhin,,RU,97.05,,80,3,competed,,,,,,,,,,70,80,0,80,,,,
+Sub-Juniors,M,52+,Dmitriy,Klipik,,RU,68.5,,70,1,competed,,,,,,,,,,50,60,70,70,,,,
+Sub-Juniors,M,52+,Roman,Kosolapov,,RU,69.25,,55,2,competed,,,,,,,,,,20,40,55,55,,,,

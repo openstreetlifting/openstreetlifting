@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Denis,Grigorev,2,RU,64.2,,90,1,competed,,,,,,,,,,75,90,100x,90,,,,
+Juniors,M,82.5,Dmitriy,Minin,,RU,82.3,,100,1,competed,,,,,,,,,,100,110x,110x,100,,,,
+Juniors,M,82.5,Aleksey Ilich,Zlov,,RU,79,,80,2,competed,,,,,,,,,,50,60,80,80,,,,
+Juniors,M,90,Zakhar,Khodykin,,RU,89.9,,125,1,competed,,,,,,,,,,115,125,130x,125,,,,

@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters M2,F,52,Viktoriya,Perminova,,RU,48.2,,17.5,1,competed,,,,,,5,7.5x,7.5x,5,10,12.5,15x,12.5,,,,
+Masters M2,M,67.5,Ruslan,Perminov,,RU,65.3,,80,1,competed,,,,,,30,32.5,35x,32.5,40,45,47.5,47.5,,,,
+Masters M3,F,67.5,Ekaterina,Minyazova,,RU,63.3,,17.5,1,competed,,,,,,2.5,5,7.5x,5,10,12.5,15x,12.5,,,,
+Open,M,56,Ilya Ilich,Nidvoryagin,,RU,54.3,,127.5,1,competed,,,,,,50,52.5,55,55,60,67.5,72.5,72.5,,,,
+Open,M,75,Nikita,Zykin,,RU,72.7,,125,1,competed,,,,,,45,47.5,50,50,75x,75x,75,75,,,,
+Open,M,90,Artem,Burakov,,RU,83.3,,185,1,competed,,,,,,65,70,72.5x,70,110,115,120x,115,,,,
+Open,M,90,Ilya,Vinogradov,,RU,84.8,,180,2,competed,,,,,,60,65,70,70,100,110,120x,110,,,,
+Open,M,100,Roman,Petrov,,RU,94.5,,72.5,1,competed,,,,,,30,35,37.5,37.5,30,35x,35,35,,,,
+Sub-Juniors,F,67.5,Karina,Yurenkova,,RU,62.4,,25,1,competed,,,,,,2.5,5,7.5,7.5,10,15,17.5,17.5,,,,

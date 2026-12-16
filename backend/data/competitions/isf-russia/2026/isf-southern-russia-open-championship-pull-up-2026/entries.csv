@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,56,Mark,Puchkin,,RU,49.85,,45,1,competed,,,,,,45x,45x,45,45,,,,,,,,
+Open,M,67.5,Roman,Rodinko,,RU,66.05,,60,1,competed,,,,,,50,55,60,60,,,,,,,,
+Open,M,67.5,Roman,Lapateev,,RU,67.4,,60,2,competed,,,,,,60,65x,65x,60,,,,,,,,
+Open,M,90,Mikhail,Smirnov,,RU,90,,70,1,competed,,,,,,70x,70,80x,70,,,,,,,,
+Sub-Juniors,M,67.5,Damir,Chanba,,RU,61.5,,40,1,competed,,,,,,30,40x,40,40,,,,,,,,
+Sub-Juniors,M,67.5,Artem,Seliverstov,,RU,66.25,,,,disqualified,Bombed the pull-up,,,,,45x,45x,45x,,,,,,,,,
+Sub-Juniors,M,75,Rinat,Shaykhislamov,,RU,74.95,,67.5,1,competed,,,,,,60,65,67.5,67.5,,,,,,,,

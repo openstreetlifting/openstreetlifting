@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 3477 (powertable.ru)",
+]
+
+[competition]
+name = "Southern Russia Championship"
+start_date = "2025-06-28"
+city = "Krasnodar"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

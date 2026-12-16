@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Stanislav,Petrov,,RU,71.7,,85,1,competed,,,,,,,,,,75,80,85,85,,,,
+Masters M1,M,82.5,Vladimir,Svetlov-Ilin,,RU,81.35,,141.25,1,competed,,,,,,,,,,130,135,141.25,141.25,,,,
+Open,M,82.5,Vladimir,Svetlov-Ilin,,RU,81.35,,141.25,1,competed,,,,,,,,,,130,135,141.25,141.25,,,,
+Open,M,82.5,Serafim,Potemin,,RU,82.5,,130,2,competed,,,,,,,,,,120,130,,130,,,,
+Open,M,90,Artem,Sologub,,RU,90,,130,1,competed,,,,,,,,,,120,125,130,130,,,,

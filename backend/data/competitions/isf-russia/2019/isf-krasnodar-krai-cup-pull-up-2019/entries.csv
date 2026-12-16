@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Aleksey,Eliseev,,RU,73.4,,72.5,1,competed,,,,,,67.5,72.5,,72.5,,,,,,,,
+Juniors,M,75,Artem,Lazarev,,RU,70.5,,65,2,competed,,,,,,55,62.5,65,65,,,,,,,,
+Open,M,82.5,Maksim,Khizhnyak,,RU,81.7,,72.5,1,competed,,,,,,,72.5,,72.5,,,,,,,,
+Open,M,90,Anton,Koskov,,RU,83.6,,102.5,1,competed,,,,,,,102.5,,102.5,,,,,,,,
+Sub-Juniors,M,52,Danil,Antonets,,RU,48.6,,42.5,1,competed,,,,,,35,42.5,0,42.5,,,,,,,,
+Sub-Juniors,M,52,Kirill,Fedorenko,,RU,51.5,,35,2,competed,,,,,,25,30,35,35,,,,,,,,
+Sub-Juniors,M,60,Aleksandr,Gordeochuk,,RU,58.3,,37.5,1,competed,,,,,,30,,37.5,37.5,,,,,,,,
+Sub-Juniors,M,67.5,Egor,Kudlay,,RU,62.1,,40,1,competed,,,,,,30,37.5,40,40,,,,,,,,
+Sub-Juniors,M,75,Roman,Skigin,,RU,71.6,,60,1,competed,,,,,,50,,60,60,,,,,,,,

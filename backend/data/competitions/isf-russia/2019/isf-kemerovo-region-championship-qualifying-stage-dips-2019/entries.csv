@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Evgeniy,Shchegolikhin,,RU,75,,70,1,competed,,,,,,,,,,70,80x,80x,70,,,,
+Open,M,75,Pavel,Ranskiy,,RU,75,,80,1,competed,,,,,,,,,,75,80,82.5x,80,,,,
+Open,M,75,Maksim,Usov,1,RU,74.7,,75,2,competed,,,,,,,,,,60,70,75,75,,,,
+Open,M,82.5,Vladimir,Svetlov-Ilin,,RU,81.1,,120,1,competed,,,,,,,,,,100,110,120,120,,,,

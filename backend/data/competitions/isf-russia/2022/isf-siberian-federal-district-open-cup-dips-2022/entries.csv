@@ -1,0 +1,7 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,67.5,Danil,Umrikhin,,RU,64.2,,62.5,1,competed,,,,,,,,,,60x,62.5,65x,62.5,,,,
+Open,M,75,Igor,Kozlov,,RU,71.6,,95,1,competed,,,,,,,,,,95x,95,100x,95,,,,
+Open,M,82.5,Artem,Berezhnoy,,RU,80.8,,130,1,competed,,,,,,,,,,100,125,130,130,,,,
+Open,M,82.5,Dmitriy,Doruga,,RU,80.6,,70,2,competed,,,,,,,,,,60,70,85x,70,,,,
+Open,M,90,Ilya,Zalivin,,RU,83.2,,110,1,competed,,,,,,,,,,100,110,120x,110,,,,
+Open,M,90,Pavel,Savchenko,,RU,89.3,,80,2,competed,,,,,,,,,,70,80,100x,80,,,,

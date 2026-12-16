@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,56,Mark,Puchkin,,RU,51.4,,30,1,competed,,,,,,30,40x,40x,30,,,,,,,,
+Juniors,M,67.5,Ilya,Belkin,,RU,63.5,,60,1,competed,,,,,,40,55,60,60,,,,,,,,
+Juniors,M,90,Ratmir,Karkhalava,,,84.4,,57.5,1,competed,,,,,,50,55,57.5,57.5,,,,,,,,
+Open,M,67.5,Pavel,Korkin,,RU,66.9,,77.5,1,competed,,,,,,65,72.5,77.5,77.5,,,,,,,,
+Open,M,75,Pavel,Pikhotin,,RU,73.8,,52.5,1,competed,,,,,,45,50,52.5,52.5,,,,,,,,
+Open,M,82.5,Temur,Khodzhaev,,RU,81.4,,80,1,competed,,,,,,80,95x,95x,80,,,,,,,,
+Open,M,90,Maksim,Khizhnyak,,RU,90,,107.5,1,competed,,,,,,100,107.5,110x,107.5,,,,,,,,
+Sub-Juniors,M,67.5,Levan,Bzhaniya,,RU,63.8,,37.5,1,competed,,,,,,30,37.5,40x,37.5,,,,,,,,
+Sub-Juniors,M,75,Mark,Chayka,,RU,72.3,,55,1,competed,,,,,,52.5,55,60x,55,,,,,,,,

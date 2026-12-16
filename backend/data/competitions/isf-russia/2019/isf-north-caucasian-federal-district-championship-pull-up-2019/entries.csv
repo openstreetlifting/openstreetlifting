@@ -1,0 +1,11 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,82.5,Vakha,Barukhoev,,RU,82.5,,75,1,competed,,,,,,60,67.5,75,75,,,,,,,,
+Open,M,82.5,Magomed,Evloev,,RU,75,,65,2,competed,,,,,,60,65x,65,65,,,,,,,,
+Open,M,82.5,Adam,Esmurziev,1,RU,67.5,,62.5,3,competed,,,,,,55,60,62.5,62.5,,,,,,,,
+Open,M,82.5,Dzhokhar,Aushev,,RU,60,,57.5,4,competed,,,,,,57.5x,57.5,65x,57.5,,,,,,,,
+Open,M,82.5,Magomed,Arselgov,,RU,65,,55,5,competed,,,,,,50,52.5,55,55,,,,,,,,
+Open,M,82.5,Ababuka,Aschakov,,RU,76,,52.5,6,competed,,,,,,42.5x,42.5,52.5,52.5,,,,,,,,
+Open,M,82.5,Issa,Esmurziev,,RU,67,,45,7,competed,,,,,,40,45,50x,45,,,,,,,,
+Open,M,82.5+,Khamzat,Sakalov,,RU,91,,70,1,competed,,,,,,65,70,82.5x,70,,,,,,,,
+Open,M,82.5+,Abdul-Malik,Nagaev,,RU,85,,65,2,competed,,,,,,60,65,70x,65,,,,,,,,
+Open,M,82.5+,Magomed,Mereshkov,,RU,92,,57.5,3,competed,,,,,,50,55,57.5,57.5,,,,,,,,
