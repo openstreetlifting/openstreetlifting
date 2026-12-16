@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,56,Semen,Sergeev,,RU,54,,65,1,competed,,,,,,,,,,50,60,65,65,,,,
+Juniors,M,75,Albert,Nikolaev,,RU,74,,65,1,competed,,,,,,,,,,60,65,0x,65,,,,
+Open,M,60,Nikita,Cherboev,,RU,58.5,,60,1,competed,,,,,,,,,,50,60,0x,60,,,,
+Sub-Juniors,M,56,Sergey,Ladyzhenskiy,,RU,55,,60,1,competed,,,,,,,,,,50,60,0x,60,,,,

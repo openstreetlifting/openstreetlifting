@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Moscow Region Championship"
+start_date = "2017-08-19"
+city = "Chekhov"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,4 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Maksim,Marinchenko,,RU,69.7,,67.5,1,competed,,,,,,67.5,67.5,,67.5,,,,,,,,
+Juniors,M,75,Maksim,Voloshin,,RU,74.3,,55,2,competed,,,,,,40,55,,55,,,,,,,,
+Open,M,110,Roman,Zdorov,1,RU,101.5,,75,1,competed,,,,,,75,,,75,,,,,,,,

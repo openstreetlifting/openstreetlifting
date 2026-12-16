@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Ivan,Zharkov,,RU,63.6,,,,disqualified,Bombed the dips,,,,,,,,,70x,70x,70x,,,,,
+Juniors,M,75,Mikhail,Filatov,,RU,74.6,,65,1,competed,,,,,,,,,,50,65,70x,65,,,,
+Juniors,M,82.5,Andrey,Petrov,,RU,81.3,,75,1,competed,,,,,,,,,,75,90x,90x,75,,,,
+Open,M,67.5,Aleksandr,Nosov,,RU,64.1,,70,1,competed,,,,,,,,,,70,80x,80x,70,,,,
+Open,M,75,Vlaladimir,Svetlov-Ilin,,RU,74,,97.5,1,competed,,,,,,,,,,95,97.5,100x,97.5,,,,
+Open,M,75,Aleksandr,Galitskiy,,RU,68.1,,85,2,competed,,,,,,,,,,75,85,90x,85,,,,
+Sub-Juniors,F,56,Svetlana,Popova,,RU,52.9,,35,1,competed,,,,,,,,,,35,37.5x,37.5x,35,,,,
+Sub-Juniors,M,60,Ivan,Kalupin,,RU,59.4,,50,1,competed,,,,,,,,,,40,50,60x,50,,,,
+Sub-Juniors,M,75,Ilya,Chernokolpakov,,RU,70.3,,60,1,competed,,,,,,,,,,60,70x,70x,60,,,,

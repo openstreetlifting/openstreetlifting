@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Ivan,Pogodaev,,RU,66.2,,97.5,1,competed,,,,,,,,,,90,95,97.5,97.5,,,,
+Juniors,M,82.5,Evgeniy,Novokreshchenov,,RU,78.2,,65,1,competed,,,,,,,,,,55,65,70x,65,,,,
+Juniors,M,90,Ratmir,Karkhalava,,,84.4,,95,1,competed,,,,,,,,,,85,90,95,95,,,,
+Open,M,67.5,Pavel,Korkin,,RU,66.9,,107.5,1,competed,,,,,,,,,,85,100,107.5,107.5,,,,
+Sub-Juniors,M,52,Danila,Samarin,,RU,52,,52.5,1,competed,,,,,,,,,,50x,52.5,55x,52.5,,,,
+Sub-Juniors,M,52,Mikhail,Bukin,,RU,37.9,,30,2,competed,,,,,,,,,,25,27.5,30,30,,,,
+Sub-Juniors,M,67.5,Levan,Bzhaniya,,RU,63.8,,67.5,1,competed,,,,,,,,,,57.5,62.5,67.5,67.5,,,,
+Sub-Juniors,M,67.5,Nikita,Trapeznikov,,RU,65,,55,2,competed,,,,,,,,,,50,55,60x,55,,,,
+Sub-Juniors,M,82.5,Daniel Net,Khudenko,,RU,81,,62.5,1,competed,,,,,,,,,,50,57.5,62.5,62.5,,,,

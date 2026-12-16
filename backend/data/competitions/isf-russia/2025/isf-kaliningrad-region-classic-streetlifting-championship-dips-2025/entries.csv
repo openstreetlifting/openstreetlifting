@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,75,Sergey,Rogachev,,RU,74.55,,80,1,competed,,,,,,,,,,80,90x,90x,80,,,,
+Open,M,75,Egor,Pavlov,,RU,73.15,,65,2,competed,,,,,,,,,,45,65,70x,65,,,,
+Open,M,100,Anton,Zalalov,,RU,98.65,,120,1,competed,,,,,,,,,,110,120,122.5x,120,,,,
+Sub-Juniors,M,75,Yaroslav,Khalimonchuk,,RU,74.8,,35,1,competed,,,,,,,,,,25,30,35,35,,,,

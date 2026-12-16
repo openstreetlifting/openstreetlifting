@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Nizhny Novgorod Championship «Strelka»"
+start_date = "2020-10-25"
+city = "Nizhny Novgorod"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

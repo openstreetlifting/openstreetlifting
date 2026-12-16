@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,65,Stanislav,Zverev,1,RU,,,59,1,competed,,,,,,24,15,5.1429,24,24,35,12,35,,,,
+Juniors,M,75,Stanislav,Zverev,1,RU,,,137.5,1,competed,,,,,,50,52.5,65x,52.5,60,75,85,85,,,,
+Masters,M,85,Aleksandr,Mozharov,,RU,,,72.5,1,competed,,,,,,20,25,32.5,32.5,20,32.5,40,40,,,,
+Masters M2,M,85,Viktor,Nomerovskiy,,RU,,,120,1,competed,,,,,,60,65,70x,65,55,,,55,,,,
+Open,M,65,Maksim Anatoleivch,Prokshin,,RU,,,157.5,1,competed,,,,,,50,65,72.5,72.5,65,72.5,85,85,,,,

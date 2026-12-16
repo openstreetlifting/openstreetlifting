@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,56,Sergey,Korallo,,RU,55.4,,65,1,competed,,,,,,,,,,50,65,80x,65,,,,
+Open,M,67.5,Maksim,Sorokin,,RU,67.3,,107.5,1,competed,,,,,,,,,,90,100,107.5,107.5,,,,
+Open,M,75,Egor,Dobranov,,RU,73.45,,85,1,competed,,,,,,,,,,75,85,90x,85,,,,
+Open,M,90,Evgeniy,Repin,,RU,84.4,,85,1,competed,,,,,,,,,,65,75,85,85,,,,

@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Kazakhstan Open Championship"
+start_date = "2021-11-13"
+end_date = "2021-11-14"
+city = "Oral"
+country = "KZ"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Kazakhstan"
+country = "KZ"

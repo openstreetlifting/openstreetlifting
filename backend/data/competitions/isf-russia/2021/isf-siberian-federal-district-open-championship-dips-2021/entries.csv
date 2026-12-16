@@ -1,0 +1,7 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,F,44,Anna,Borisova,,RU,43,,22.5,1,competed,,,,,,,,,,20,22.5x,22.5,22.5,,,,
+Open,M,56,Sergey,Korallo,,RU,55.3,,85,1,competed,,,,,,,,,,65,80,85,85,,,,
+Open,M,67.5,Maksim,Sorokin,,RU,66.3,,110,1,competed,,,,,,,,,,92.5,102.5,110,110,,,,
+Open,M,75,Igor,Kozlov,,RU,73.3,,95,1,competed,,,,,,,,,,95x,95,105x,95,,,,
+Open,M,82.5,Artem,Berezhnoy,,RU,82.1,,135,1,competed,,,,,,,,,,110,125,135,135,,,,
+Open,M,82.5,Ilya,Zalivin,,RU,81.3,,115,2,competed,,,,,,,,,,100,110,115,115,,,,

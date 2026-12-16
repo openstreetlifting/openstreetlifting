@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Mikhail,Efimov,,RU,53.6,,112,1,competed,,,,,,45,50,55x,50,55,62,62.5x,62,,,,
+Open,M,75,Aleksandr,Sivtsev,,RU,64,,147.5,1,competed,,,,,,50,60,67.5,67.5,75,80,85x,80,,,,
+Open,M,75,Petr Nikitich,Pavlov,,RU,67.9,,115,2,competed,,,,,,30,50,60x,50,40,55,65,65,,,,
+Open,M,75,Vladislav,Kirov,,RU,75,,75,3,competed,,,,,,25,25,35x,25,30,40,50,50,,,,
+Sub-Juniors,M,52+,Vladimir,Matveev,,RU,54.7,,102,1,competed,,,,,,45,50,52,52,40,45,50,50,,,,

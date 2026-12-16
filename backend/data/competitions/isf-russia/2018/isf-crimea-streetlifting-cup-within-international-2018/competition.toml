@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Crimea Streetlifting Cup within the International Youth Festival «Extreme Crimea»"
+start_date = "2018-07-23"
+end_date = "2018-07-26"
+city = "Olenevka"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

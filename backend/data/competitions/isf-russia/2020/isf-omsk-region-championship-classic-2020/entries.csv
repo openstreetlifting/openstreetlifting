@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,67.5,Vadim,Fedorenko,,RU,66.6,,72.5,1,competed,,,,,,30,37.5x,37.5,37.5,35x,35x,35,35,,,,
+Open,M,75,Oleg,Chebanin,,RU,71.9,,150,1,competed,,,,,,55x,55,60,60,85,90x,90,90,,,,
+Open,M,75,Mikhail,Obedin,,RU,73.2,,145,2,competed,,,,,,55,60,65,65,80,85x,85x,80,,,,
+Open,M,90,Ilya,Gnetov,,RU,86.9,,160,1,competed,,,,,,52.5,65,67.5x,65,75,85,95,95,,,,

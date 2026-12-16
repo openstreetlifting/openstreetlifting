@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 3475 (powertable.ru)",
+]
+
+[competition]
+name = "Commonwealth Cup"
+start_date = "2025-10-25"
+city = "Armavir"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,F,48,Mariya,Nikolenko,,RU,46.7,,22.5,1,competed,,,,,,17.5,20,22.5,22.5,,,,,,,,
+Juniors,F,48,Anna,Vantseva,,RU,47.25,,17.5,2,competed,,,,,,15,17.5,20x,17.5,,,,,,,,
+Open,F,52,Gulnara,Gatsaeva,,RU,52,,22.5,1,competed,,,,,,17.5,20,22.5,22.5,,,,,,,,
+Open,M,56,Fedor,Trubin,,RU,55.45,,70,1,competed,,,,,,60,65,70,70,,,,,,,,
+Open,M,67.5,Vadim,Metelev,,RU,65.7,,77.5,1,competed,,,,,,75,77.5,80x,77.5,,,,,,,,
+Open,M,67.5,Aleksey,Ryaboklyach,,RU,67.25,,70,2,competed,,,,,,67.5,70,72.5x,70,,,,,,,,
+Open,M,67.5,Sergey,Ilinov,,RU,66.3,,50,3,competed,,,,,,50,52.5x,,50,,,,,,,,

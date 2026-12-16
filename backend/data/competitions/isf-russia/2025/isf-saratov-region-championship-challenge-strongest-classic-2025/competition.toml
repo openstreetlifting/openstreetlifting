@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 4116 (powertable.ru)",
+]
+
+[competition]
+name = "Saratov Region Championship «Challenge of the Strongest»"
+start_date = "2025-07-20"
+city = "Balakovo"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

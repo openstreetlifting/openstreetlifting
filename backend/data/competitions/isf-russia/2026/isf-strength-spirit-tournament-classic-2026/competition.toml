@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 5252 (powertable.ru)",
+]
+
+[competition]
+name = "«Strength of Spirit» Tournament"
+start_date = "2026-04-26"
+city = "Arzamas"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

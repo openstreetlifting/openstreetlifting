@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,82.5,Maksim,Moskatov,,RU,80.3,,52.5,1,competed,,,,,,,,,,45,50,52.5,52.5,,,,
+Juniors,M,90,Vyacheslav,Korichev,,RU,87.75,,75,1,competed,,,,,,,,,,70,75,82.5x,75,,,,
+Masters M2,M,75,Vitaliy,Tsarev,,RU,73.9,,85,1,competed,,,,,,,,,,70,80,85,85,,,,
+Open,M,90,Ivan,Mashargin,,RU,89.35,,110,1,competed,,,,,,,,,,90,100,110,110,,,,

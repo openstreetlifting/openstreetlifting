@@ -1,0 +1,4 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,90,Matvey,Sergeev,,RU,87.5,,160,1,competed,,,,,,55,62.5,67.5,67.5,75,85,92.5,92.5,,,,
+Open,M,100,Stanislav,Kotov,,RU,92,,202.5,1,competed,,,,,,75,80,82.5,82.5,105,115,120,120,,,,
+Open,M,110,Saveliy,Evko,,RU,103.5,,212.5,1,competed,,,,,,70,77.5,82.5,82.5,125,130x,130,130,,,,

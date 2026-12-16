@@ -1,0 +1,4 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,F,48,Irina,Ivanova,1,RU,48,,35,1,competed,,,,,,7.5,12.5,15,15,15,17.5,20,20,,,,
+Open,M,60,Nikita,Ageev,,RU,60,,105,1,competed,,,,,,35x,40,45x,40,50,57.5,65,65,,,,
+Open,M,82.5,Artem,Berezhnoy,,RU,77,,160,1,competed,,,,,,40,50,60,60,90,100,110x,100,,,,

@@ -1,0 +1,7 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,82.5,Kirill,Penkov,,RU,76.55,,165,1,competed,,,,,,55,60,62.5,62.5,100,102.5,105x,102.5,,,,
+Open,M,90,Andrey,Tember,,RU,82.95,,170,1,competed,,,,,,55,57.5,60,60,100,105,110,110,,,,
+Open,M,90,Vladimir,Prokofev,,RU,90,,145,2,competed,,,,,,55,60x,60x,55,80,85,90,90,,,,
+Open,M,90,Andrey,Mergunov,,RU,87.4,,135,3,competed,,,,,,60,65,67.5x,65,70,72.5x,72.5x,70,,,,
+Sub-Juniors,M,75,Maksim,Frundin,,RU,71.2,,92.5,1,competed,,,,,,30,35,40x,35,50,57.5,60x,57.5,,,,
+Sub-Juniors,M,75,Yaroslav,Khalimonchuk,,RU,68,,35,2,competed,,,,,,10,12.5,15,15,15,17.5,20,20,,,,

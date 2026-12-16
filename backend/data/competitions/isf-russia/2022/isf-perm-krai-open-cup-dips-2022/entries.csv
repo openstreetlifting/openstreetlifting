@@ -1,0 +1,4 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Evgeniy,Chertishchev,,RU,61.2,,65,1,competed,,,,,,,,,,40,55,65,65,,,,
+Juniors,M,90,Artem,Lozhkin,1,RU,89.4,,90,1,competed,,,,,,,,,,70,85,90,90,,,,
+Masters,M,90,Vladimir,Kopylov,,RU,83.9,,50,1,competed,,,,,,,,,,20,40,50,50,,,,

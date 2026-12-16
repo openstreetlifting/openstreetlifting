@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 5068 (powertable.ru)",
+]
+
+[competition]
+name = "Southern Russia Open Championship"
+start_date = "2026-07-18"
+city = "Krasnodar"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

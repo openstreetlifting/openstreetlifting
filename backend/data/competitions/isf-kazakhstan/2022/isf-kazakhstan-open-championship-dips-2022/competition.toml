@@ -1,0 +1,18 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable participant pages, competition 920 (powertable.ru)",
+]
+
+[competition]
+name = "Kazakhstan Open Championship"
+start_date = "2022-11-26"
+end_date = "2022-11-27"
+city = "Oral"
+country = "KZ"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Kazakhstan"
+country = "KZ"

@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 1598 (powertable.ru)",
+]
+
+[competition]
+name = "Novosibirsk Cup"
+start_date = "2023-06-10"
+city = "Novosibirsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

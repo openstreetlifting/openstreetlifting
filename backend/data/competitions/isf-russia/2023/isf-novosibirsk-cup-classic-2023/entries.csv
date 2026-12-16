@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,82.5,Artem,Kochin,,RU,75.4,,100,1,competed,,,,,,35,45,50x,45,40,55,60x,55,,,,
+Open,M,67.5,Sergey,Isachenko,,RU,66.6,,170,1,competed,,,,,,72.5,75,77.5,77.5,85,92.5,,92.5,,,,
+Open,M,75,Nikita,Murzin,,RU,74,,140,1,competed,,,,,,50,55,60x,55,60,70,85,85,,,,
+Open,M,75,Nikolay,Shunkov,,RU,70,,95,2,competed,,,,,,25,30,,30,50,55,65,65,,,,
+Open,M,75,Sergey,Grebenshchikov,,RU,70,,90,3,competed,,,,,,25,30,35,35,50,52.5,55,55,,,,
+Sub-Juniors,M,67.5,Mikhail,Mordvinov,,RU,64.7,,165,1,competed,,,,,,60,65,70x,65,80,90,100,100,,,,
+Sub-Juniors,M,75,Yaroslav,Kadyrkaev,,RU,74.8,,102.5,1,competed,,,,,,40,45,50x,45,50,55,57.5,57.5,,,,
+Sub-Juniors,M,82.5,Ivan,Osadchiy,,RU,80,,137.5,1,competed,,,,,,50,55,60,60,60,70,77.5,77.5,,,,

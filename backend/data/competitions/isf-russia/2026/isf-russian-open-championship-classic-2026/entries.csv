@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters M1,M,100,Stanislav,Mordvinov,,RU,99.65,,167.5,1,competed,,,,,,50x,50,55,55,90,105,112.5,112.5,,,,
+Open,M,67.5,Kirill,Vasilev,,RU,66.45,,140,1,competed,,,,,,55,60x,62.5x,55,80,85x,85,85,,,,
+Open,M,75,Pavel,Saykinov,,RU,69,,117.5,1,competed,,,,,,45,55,57.5,57.5,50,60,65x,60,,,,
+Open,M,82.5,Kirill,Klepikov,,RU,82.2,,185,1,competed,,,,,,75,80x,,75,110,115x,115x,110,,,,
+Open,M,82.5,Konstantin,Koydan,,RU,81.3,,147.5,2,competed,,,,,,45x,47.5,50x,47.5,95,100,102.5x,100,,,,
+Open,M,90,Vyacheslav,Khalturin,,RU,84.7,,145,1,competed,,,,,,65,70x,75x,65,70,80,87.5x,80,,,,
+Open,M,100,Dmitriy,Marasanov,,RU,93.4,,130,1,competed,,,,,,50,55,65x,55,50,65,75,75,,,,

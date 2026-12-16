@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,60,Ivan,Lobov,,RU,58.9,,142.5,1,competed,,,,,,55,60x,60x,55,70,82.5,87.5,87.5,,,,
+Open,M,67.5,Aleksandr,Zagrebelnyy,,RU,66.5,,175,1,competed,,,,,,70,75,80x,75,90,100,105x,100,,,,
+Open,M,67.5,Maksim,Sorokin,,RU,66.3,,172.5,2,competed,,,,,,55,62.5,67.5x,62.5,92.5,102.5,110,110,,,,
+Open,M,67.5,Pavel,Korkin,,RU,64.4,,142.5,3,competed,,,,,,60,65x,65x,60,75,82.5,90x,82.5,,,,
+Open,M,82.5,Artem,Berezhnoy,,RU,82.1,,200,1,competed,,,,,,60,65,67.5x,65,110,125,135,135,,,,
+Open,M,82.5,Martin,Begidov,,RU,82.5,,180,2,competed,,,,,,75,80,85x,80,100,110x,110x,100,,,,
+Open,M,82.5,Aleksey,Sayfulin,,RU,81.3,,160,3,competed,,,,,,67.5x,67.5,70,70,75,85,90,90,,,,

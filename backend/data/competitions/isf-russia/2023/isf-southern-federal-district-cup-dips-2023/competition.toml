@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 1488 (powertable.ru)",
+]
+
+[competition]
+name = "Southern Federal District Cup"
+start_date = "2023-06-03"
+city = "Krasnodar"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

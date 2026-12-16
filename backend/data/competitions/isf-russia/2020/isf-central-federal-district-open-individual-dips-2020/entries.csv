@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,75,Aleksey,Vlasenkov,,RU,73.95,,100,1,competed,,,,,,,,,,95,100,105x,100,,,,
+Open,M,75,Egor,Fedosov,,RU,65.65,,75,2,competed,,,,,,,,,,65,70,75,75,,,,
+Sub-Juniors,M,75,Vladimir,Sabitov,,RU,70.35,,62.5,1,competed,,,,,,,,,,50,60,62.5,62.5,,,,
+Sub-Juniors,M,75,Maksim,Chepelinskiy,,RU,59,,35,2,competed,,,,,,,,,,27.5,32.5,35,35,,,,

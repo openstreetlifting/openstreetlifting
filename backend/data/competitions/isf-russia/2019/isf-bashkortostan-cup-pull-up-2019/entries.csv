@@ -1,0 +1,12 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Denis,Gabdrakhimov,,RU,67,,65,1,competed,,,,,,62.5,65,67.5x,65,,,,,,,,
+Juniors,M,75,Ilya,Kopylov,,RU,74,,45,2,competed,,,,,,45,52.5x,50x,45,,,,,,,,
+Juniors,M,82.5,Maksim,Kirikov,,RU,82,,60,1,competed,,,,,,55,62.5x,60,60,,,,,,,,
+Masters,M,75,Ildus,Usmanov,,RU,74,,45,1,competed,,,,,,35,40,45,45,,,,,,,,
+Open,M,75,Ildar,Bedelov,,RU,72,,75,1,competed,,,,,,67.5,72.5,75,75,,,,,,,,
+Open,M,75,Dinis,Ibatullin,,RU,62,,37.5,2,competed,,,,,,30,35,37.5,37.5,,,,,,,,
+Open,M,82.5,Dmitriy,Gunichev,,RU,91,,70,1,competed,,,,,,70,80x,80x,70,,,,,,,,
+Open,M,82.5,Ayrat,Abdrashitov,,RU,77,,65,2,competed,,,,,,60,65,65,65,,,,,,,,
+Open,M,82.5,Vadim,Kapusto,,RU,78,,50,3,competed,,,,,,40,45,50,50,,,,,,,,
+Sub-Juniors,M,67.5,Aleksandr,Turbanin,,RU,63,,60,1,competed,,,,,,60,65x,65x,60,,,,,,,,
+Sub-Juniors,M,67.5,Valeriy,Grigorev,,RU,64,,40,2,competed,,,,,,35,40,45x,40,,,,,,,,

@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,F,52,Alena,Deeva,,RU,51.9,,7.5,1,competed,,,,,,2.5,5,7.5,7.5,,,,,,,,
+Open,M,52,Daniil,Zhilinskiy,,RU,50.9,,40,1,competed,,,,,,40,45x,45x,40,,,,,,,,
+Open,M,52,Aleksey,Tsibulskiy,,RU,46.6,,22.5,2,competed,,,,,,15,20,22.5,22.5,,,,,,,,
+Open,M,67.5,Vadim,Metelev,,RU,67,,67.5,1,competed,,,,,,65x,65,67.5,67.5,,,,,,,,
+Open,M,67.5,Aleksey,Ryaboklyach,,RU,66.9,,60,2,competed,,,,,,60,67.5x,67.5x,60,,,,,,,,
+Open,M,75,Artem,Tsibulskiy,,RU,73,,80,1,competed,,,,,,65,75,80,80,,,,,,,,
+Open,M,82.5,Martin,Begidov,,RU,81.4,,80,1,competed,,,,,,75,80x,80,80,,,,,,,,
+Open,M,82.5,Vladimir,Svetlov-Ilin,,RU,80.9,,72.5,2,competed,,,,,,65,70,72.5,72.5,,,,,,,,
+Open,M,90,Artem,Berezhnoy,,RU,83.8,,65,1,competed,,,,,,50,65x,65,65,,,,,,,,

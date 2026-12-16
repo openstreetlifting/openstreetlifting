@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Erik,Pashinyan,,RU,67.1,,115,1,competed,,,,,,20,40,60,60,30,55,,55,,,,
+Open,F,56+,Vera,Pogodina,,RU,59.92,,57.5,1,competed,,,,,,20,22.5,25,25,25,32.5,,32.5,,,,
+Open,M,67.5,Egor,Baskov,,RU,63.6,,82.5,1,competed,,,,,,35,37.5,40,40,35,42.5,,42.5,,,,
+Open,M,75,Kirill,Makarov,3,RU,74,,100,1,competed,,,,,,40,45,45,45,40,55,,55,,,,
+Open,M,82.5,Dmitriy,Bakashev,,RU,78.95,,150,1,competed,,,,,,60,67.5,70,70,65,80,,80,,,,
+Open,M,82.5,Aleksey,Smirnov,,RU,78.7,,122.5,2,competed,,,,,,35,45,50,50,55,72.5,,72.5,,,,
+Sub-Juniors,M,52,Stepan,Malyshkin,,RU,49.14,,37.5,1,competed,,,,,,15,17.5,20,20,15,17.5,,17.5,,,,
+Sub-Juniors,M,67.5,Viktor,Yakubovskiy,,RU,67.35,,97.5,1,competed,,,,,,32.5,37.5,42.5,42.5,40,55,,55,,,,
+Sub-Juniors,M,67.5,Nikita,Nakhluchkin,,RU,66.2,,80,2,competed,,,,,,15,25,35,35,27.5,45,,45,,,,

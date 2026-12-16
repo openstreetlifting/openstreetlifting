@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/data/",
+    "PowerTable final protocol, competition 1814 (powertable.ru)",
+]
+
+[competition]
+name = "Perm Krai Championship"
+start_date = "2023-09-03"
+city = "Perm"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

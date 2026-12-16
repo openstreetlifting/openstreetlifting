@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters M1,M,90,Vladimir,Svetlov-Ilin,,RU,85.2,,120,1,competed,,,,,,,,,,100,110,120,120,,,,
+Open,M,82.5,Yuriy,Filippov,,RU,77.8,,115,1,competed,,,,,,,,,,100,105,115,115,,,,
+Open,M,90,Vladimir,Svetlov-Ilin,,RU,85.2,,120,1,competed,,,,,,,,,,100,110,120,120,,,,
+Open,M,100,Roman,Usubyan,,RU,98,,55,1,competed,,,,,,,,,,40,50,55,55,,,,
