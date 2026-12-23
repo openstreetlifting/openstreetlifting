@@ -1,0 +1,12 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,56,Evgeniy,Mikushev,,RU,52.5,,50,1,competed,,Евгений Микушев,,,,,45,50,,50,,,,,,,,
+Juniors,M,60,Vladislav,Igushev,,RU,59,,60,1,competed,,Владислав Игушев,,,,,50,55,60,60,,,,,,,,
+Juniors,M,75,Aleksandr,Lukiyanchuk,,RU,75,,67.5,1,competed,,Александр Лукиянчук,,,,,60,,67.5,67.5,,,,,,,,
+Open,M,75,Yuriy,Rochev,,RU,74,,70,1,competed,,Юрий Рочев,,,,,65,70,,70,,,,,,,,
+Open,M,75,Artem,Lazarev,,RU,74.9,,70,2,competed,,Артем Лазарев,,,,,60,67.5,70,70,,,,,,,,
+Open,M,75,Maksim,Svatkovskiy,2,RU,75,,50,3,competed,,Максим Сватковский,,,,,,,50,50,,,,,,,,
+Open,M,75,Aleksey,Mikhaylusov,,RU,73.5,,40,4,competed,,Алексей Михайлусов,,,,,,40,,40,,,,,,,,
+Open,M,82.5,Egor,Vorontsov,,RU,82.2,,60,1,competed,,Егор Воронцов,,,,,50,60,,60,,,,,,,,
+Sub-Juniors,M,67.5,Artem,Palev,,RU,65.6,,67.5,1,competed,,Артём Палев,,,,,60,65,67.5,67.5,,,,,,,,
+Sub-Juniors,M,67.5,Daniil,Stepanov,1,RU,67.2,,62.5,2,competed,,Даниил Степанов,,,,,45,55,62.5,62.5,,,,,,,,
+Sub-Juniors,M,67.5,Ilya,Rochev,,RU,61.6,,55,3,competed,,Илья Рочев,,,,,45,50,55,55,,,,,,,,

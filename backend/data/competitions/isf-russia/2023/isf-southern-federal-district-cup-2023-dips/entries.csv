@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,F,52,Anastasiya,Yakovleva,,RU,52,,30,1,competed,,Анастасия Яковлева,,,,,,,,,25,27.5,30,30,,,,
+Juniors,M,75,Igor,Turchanin,,RU,74.3,,40,1,competed,,Игорь Турчанин,,,,,,,,,35,40,50x,40,,,,
+Sub-Juniors,M,52,Danila,Samarin,,RU,52,,45,1,competed,,Данила Самарин,,,,,,,,,40,45,47.5x,45,,,,
+Sub-Juniors,M,52,Mikhail,Bukin,,RU,35.2,,25,2,competed,,Михаил Букин,,,,,,,,,20,25,,25,,,,
+Sub-Juniors,M,67.5,Nikita,Trapeznikov,,RU,64.3,,55,1,competed,,Никита Трапезников,,,,,,,,,45,50,55,55,,,,
+Sub-Juniors,M,67.5,Yaroslav,Petenev,,RU,62.8,,45,2,competed,,Ярослав Петенев,,,,,,,,,40,45,55x,45,,,,
+Sub-Juniors,M,75,Evgeniy,Novokreshchenov,,RU,70,,65,1,competed,,Евгений Новокрещенов,,,,,,,,,55,65,72.5x,65,,,,

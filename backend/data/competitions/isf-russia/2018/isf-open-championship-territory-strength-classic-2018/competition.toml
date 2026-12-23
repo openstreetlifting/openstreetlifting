@@ -1,11 +1,11 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-rus-2018-krasnoyarsk-open-championship-territory-of-strength-in-classic-streetlifting-/",
     "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
 ]
 
 [competition]
-name = "Open Championship «Territory of Strength» in Classic Streetlifting and Its Individual Events"
+name = "Open Championship \"Territory of Strength\" in Classic Streetlifting and Its Individual Events"
 start_date = "2018-06-30"
 city = "Krasnoyarsk"
 country = "RU"

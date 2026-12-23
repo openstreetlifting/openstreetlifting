@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/pt-5173/",
+    "PowerTable final protocol, competition 5173 (powertable.ru)",
+]
+
+[competition]
+name = "Volga Federal District Cup"
+start_date = "2026-07-18"
+city = "Balakovo"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

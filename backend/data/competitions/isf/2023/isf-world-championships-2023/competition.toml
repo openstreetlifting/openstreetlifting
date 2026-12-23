@@ -1,8 +1,9 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
-    "https://streetlifting-italia.it/results/2023/isf-donne-2023.pdf",
     "https://streetlifting-italia.it/results/2023/isf-uomini-2023.pdf",
+    "https://streetlifting-italia.it/results/2023/isf-donne-2023.pdf",
+    "https://streetlifting-italia.it/gare-2023",
+    "https://streetlifting.pro/en/results/isf-wc-2023/",
 ]
 
 [competition]

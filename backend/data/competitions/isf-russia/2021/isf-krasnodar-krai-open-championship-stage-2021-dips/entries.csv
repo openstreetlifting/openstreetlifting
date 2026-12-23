@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters,M,75,Vitaliy,Tsarev,,RU,75,,90,1,competed,,Виталий Царев,,,,,,,,,75,85,90,90,,,,
+Open,M,67.5,Aleksandr,Son,,RU,66.9,,90,1,competed,,Александр Сон,,,,,,,,,80,90,100x,90,,,,
+Open,M,90,Bogdan,Kostin,,RU,90,,70,1,competed,,Богдан Костин,,,,,,,,,70,80x,80x,70,,,,
+Sub-Juniors,M,52,Yaroslav,Petenev,,RU,48.2,,20,1,competed,,Ярослав Петенев,,,,,,,,,15,20,22.5x,20,,,,
+Sub-Juniors,M,60,Nikita,Litvinenko,,RU,58.7,,50,1,competed,,Никита Литвиненко,,,,,,,,,45,47.5,50,50,,,,
+Sub-Juniors,M,60,Evgeniy,Novokreshchenov,,RU,58.8,,45,2,competed,,Евгений Новокрещенов,,,,,,,,,45,47.5x,50x,45,,,,
+Sub-Juniors,M,60,Aleksey,Fedorov,,RU,60,,45,3,competed,,Алексей Фёдоров,,,,,,,,,,,45,45,,,,
+Sub-Juniors,M,67.5,Grigoriy,Spasskiy,,RU,62.2,,50,1,competed,,Григорий Спасский,,,,,,,,,45,50,55x,50,,,,
+Sub-Juniors,M,67.5,Aleksandr,Ivanov,,RU,67.4,,50,2,competed,,Александр Иванов,,,,,,,,,40,45,50,50,,,,

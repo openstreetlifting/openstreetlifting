@@ -1,0 +1,18 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/pt-1993/",
+    "PowerTable final protocol, competition 1993 (powertable.ru)",
+]
+
+[competition]
+name = "Russian Open Championship"
+start_date = "2023-10-28"
+end_date = "2023-10-29"
+city = "Tyumen"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

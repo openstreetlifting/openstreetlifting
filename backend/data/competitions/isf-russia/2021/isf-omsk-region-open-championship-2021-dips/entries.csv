@@ -1,0 +1,8 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,56,Sergey,Korallo,,RU,53.4,,75,1,competed,,Сергей Коралло,,,,,,,,,65,70,75,75,,,,
+M,67.5,Danil,Umrikhin,,RU,63.7,,45,1,competed,,Данил Умрихин,,,,,,,,,40,42.5,45,45,,,,
+M,75,Ilyas,Abelkenov,1,RU,74.6,,77.5,1,competed,,Ильяс Абелькенов,,,,,,,,,70,77.5,85x,77.5,,,,
+M,75,Mikhail,Porokhin,,RU,69.7,,60,2,competed,,Михаил Порохин,,,,,,,,,60,65x,65x,60,,,,
+M,82.5,Vladimir,Svetlov-Ilin,,RU,80.9,,125,1,competed,,Владимир Светлов-Ильин,,,,,,,,,115,125x,125,125,,,,
+M,82.5,Martin,Begidov,,RU,81.4,,100,2,competed,,Мартин Бегидов,,,,,,,,,95,100,107.5x,100,,,,
+M,90,Artem,Berezhnoy,,RU,83.8,,125,1,competed,,Артём Бережной,,,,,,,,,100,125,135x,125,,,,

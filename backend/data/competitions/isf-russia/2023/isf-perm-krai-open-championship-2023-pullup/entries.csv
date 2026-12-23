@@ -1,0 +1,5 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+F,52,Kseniya,Petrova,,RU,49.6,,17.5,1,competed,,Ксения Петрова,,,,,10,17.5,20x,17.5,,,,,,,,
+F,56,Elizaveta,Grebenshchikova,,RU,54.45,,25,1,competed,,Елизавета Гребенщикова,,,,,10,22.5,25,25,,,,,,,,
+F,60,Elena,Timofeeva,,RU,58.65,,27.5,1,competed,,Елена Тимофеева,,,,,10,22.5,27.5,27.5,,,,,,,,
+M,75,Dmitriy,Timofeev,2,RU,70.75,,55,1,competed,,Дмитрий Тимофеев,,,,,50,55,60x,55,,,,,,,,

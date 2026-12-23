@@ -1,11 +1,11 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-rus-2019-gavrilov-yam-iron-event-tournament/",
     "ISF official protocol (Excel), ISF archive",
 ]
 
 [competition]
-name = "«Iron Event» Tournament"
+name = "\"Iron Event\" Tournament"
 start_date = "2019-02-16"
 city = "Gavrilov-Yam"
 country = "RU"

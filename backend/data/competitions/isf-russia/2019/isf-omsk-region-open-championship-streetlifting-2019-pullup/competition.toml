@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-omsk-region-open-championship-in-streetlifting-and-its-individual-events/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Omsk Region Open Championship in Streetlifting and Its Individual Events"
+start_date = "2019-11-09"
+city = "Omsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

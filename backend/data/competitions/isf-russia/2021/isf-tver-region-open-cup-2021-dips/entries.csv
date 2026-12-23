@@ -1,0 +1,7 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,60,Ekaterina,Mikhaylova,,RU,58.8,,42.5,1,competed,,Екатерина Михайлова,,,,,,,,,35,40,42.5,42.5,,,,
+Juniors,M,75,Daniil,Brus,,RU,74.1,,90,1,competed,,Даниил Брус,,,,,,,,,90,97.5x,97.5x,90,,,,
+Juniors,M,82.5,Lev,Petrenko,,RU,77.6,,85,1,competed,,Лев Петренко,,,,,,,,,75,85,100x,85,,,,
+Open,M,75,Alik,Koltakov,,RU,74.55,,120,1,competed,,Алик Колтаков,,,,,,,,,110,117.5,120,120,,,,
+Open,M,75,Aleksandr,Boytsov,,RU,71.005,,70,2,competed,,Александр Бойцов,,,,,,,,,50,60,70,70,,,,
+Open,M,75,Gilani,Daudov,,RU,71.65,,60,3,competed,,Гилани Даудов,,,,,,,,,50,60,70x,60,,,,

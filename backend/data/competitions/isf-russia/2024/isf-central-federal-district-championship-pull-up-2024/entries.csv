@@ -1,7 +1,0 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Juniors,M,67.5,Denis,Grigorev,2,RU,67.4,,77.5,1,competed,,,,,,65,77.5,85x,77.5,,,,,,,,
-Juniors,M,82.5,Ivan,Slesarev,,RU,82.4,,70,1,competed,,,,,,62.5,67.5,70,70,,,,,,,,
-Juniors,M,82.5,Muraz,Mekhtiev,,RU,77.5,,60,2,competed,,,,,,55,60,62.5x,60,,,,,,,,
-Open,M,82.5,Dmitriy,Korostelev,,RU,81,,60,1,competed,,,,,,55,60,67.5x,60,,,,,,,,
-Open,M,82.5,Svyatoslav,Sapunov,,RU,81.5,,,,disqualified,Bombed the pull-up,,,,,60x,60x,,,,,,,,,,
-Open,M,100,Dmitriy,Kapitonov,,RU,91.8,,55,1,competed,,,,,,50,52.5,55,55,,,,,,,,

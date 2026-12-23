@@ -1,9 +1,9 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-,M,90,Evgeniy,Shevyakov,,RU,,,183.75,1,competed,,,,,,70,77.5,80,80,90,100,103.75,103.75,,,,
-,M,90,Igor,Kervalidze,,RU,,,155,2,competed,,,,,,75,77.5x,77.5x,75,65,70,80,80,,,,
-,M,90,Obidzhon,Mamatov,,RU,,,80,3,competed,,,,,,30,40x,40x,30,30,40,50,50,,,,
-,M,90,Roman,Andreev,,RU,,,,,disqualified,Bombed the pull-up and the dips,,,,,,,80x,,95x,95x,,,,,,
-,M,90,Viktor,Nomerovskiy,,RU,,,,,disqualified,Disqualified,,,,,50,60,62.5,62.5,,,,,,,,
-Sub-Juniors,M,70,Ivan,Vasilev,,RU,,,75,1,competed,,,,,,20,25,35,35,30,32.5,40,40,,,,
-Sub-Juniors,M,70,Maksim,Khudyakov,,RU,,,50,2,competed,,,,,,10,25,30x,25,25,30x,30x,25,,,,
-Sub-Juniors,M,70,Rustan,Dzhuraev,,RU,,,30,3,competed,,,,,,10,15x,15,15,15,20x,20x,15,,,,
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,90,Evgeniy,Shevyakov,,RU,,,183.75,1,competed,,,Евгений Шевяков,,,,,70,77.5,80,80,90,100,103.75,103.75,,,,
+Open,M,90,Igor,Kervalidze,,RU,,,155,2,competed,,,Игорь Кервалидзе,,,,,75,77.5x,77.5x,75,65,70,80,80,,,,
+Open,M,90,Obidzhon,Mamatov,,RU,,,80,3,competed,,,Обиджон Маматов,,,,,30,40x,40x,30,30,40,50,50,,,,
+Open,M,90,Roman,Andreev,,RU,,,,,disqualified,Bombed the pull-up and the dips,bombed,Роман Андреев,,,,,,,80x,,95x,95x,,,,,,
+Open,M,90,Viktor,Nomerovskiy,,RU,,,,,disqualified,No result in the dips,,Виктор Номеровский,,,,,50,60,62.5,62.5,,,,,,,,
+Sub-Juniors,M,70,Ivan,Vasilev,,RU,,,75,1,competed,,,Иван Васильев,,,,,20,25,35,35,30,32.5,40,40,,,,
+Sub-Juniors,M,70,Maksim,Khudyakov,,RU,,,50,2,competed,,,Максим Худяков,,,,,10,25,30x,25,25,30x,30x,25,,,,
+Sub-Juniors,M,70,Rustan,Dzhuraev,,RU,,,30,3,competed,,,Рустан Джураев,,,,,10,15x,15,15,15,20x,20x,15,,,,

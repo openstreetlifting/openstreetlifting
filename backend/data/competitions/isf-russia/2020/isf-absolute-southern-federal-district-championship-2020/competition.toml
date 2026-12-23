@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-rus-2020-olenevka-absolute-southern-federal-district-championship-extreme-crimea/",
     "ISF official protocol (Excel), ISF archive",
 ]
 

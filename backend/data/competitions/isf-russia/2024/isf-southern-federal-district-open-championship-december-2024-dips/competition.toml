@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/pt-3181/",
+    "PowerTable final protocol, competition 3181 (powertable.ru)",
+]
+
+[competition]
+name = "Southern Federal District Open Championship"
+start_date = "2024-12-07"
+city = "Armavir"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

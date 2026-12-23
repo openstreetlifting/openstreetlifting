@@ -1,0 +1,7 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,F,52,Anastasiya,Varlamova,,RU,50.5,,66.25,1,competed,,Анастасия Варламова,,,,,27,30,31.25,31.25,31,33,35,35,,,,
+Juniors,M,67.5,Anton,Uskov,2,RU,64.85,,130,1,competed,,Антон Усков,,,,,40,55,55,55,70,75,80x,75,,,,
+Juniors,M,75,Daniil,Balanyuk,,RU,74.4,,125,1,competed,,Даниил Баланюк,,,,,50,60x,60x,50,70,75,80x,75,,,,
+Open,M,82.5,Roman,Chemarin,,RU,78.8,,140,1,competed,,Роман Чемарин,,,,,45,50,55,55,65,75,85,85,,,,
+Sub-Juniors,M,67.5,Aleksandr,Sviridov,,RU,67.2,,92.5,1,competed,,Александр Свиридов,,,,,30,35,37.5,37.5,45,50,55,55,,,,
+Sub-Juniors,M,75,Kirill,Penkov,,RU,72.85,,100,1,competed,,Кирилл Пеньков,,,,,40,40,41x,40,60,65x,65x,60,,,,

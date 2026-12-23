@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/pt-1941/",
+    "PowerTable final protocol, competition 1941 (powertable.ru)",
+]
+
+[competition]
+name = "Smolensk Region Championship"
+start_date = "2023-10-08"
+city = "Smolensk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

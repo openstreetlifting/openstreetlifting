@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/pt-5171/",
+    "PowerTable final protocol, competition 5171 (powertable.ru)",
+]
+
+[competition]
+name = "Balakovo City Championship"
+start_date = "2026-02-28"
+city = "Balakovo"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

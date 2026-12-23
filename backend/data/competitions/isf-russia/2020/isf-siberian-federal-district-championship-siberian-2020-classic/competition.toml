@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2020-krasnoyarsk-siberian-federal-district-championship-siberian-power/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Siberian Federal District Championship \"Siberian Power\""
+start_date = "2020-03-09"
+city = "Krasnoyarsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,18 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/pt-4093/",
+    "PowerTable final protocol, competition 4093 (powertable.ru)",
+]
+
+[competition]
+name = "Russian Open Championship"
+start_date = "2025-08-16"
+end_date = "2025-08-17"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

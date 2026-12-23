@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/pt-90/",
+    "PowerTable final protocol, competition 90 (powertable.ru)",
+]
+
+[competition]
+name = "Vologda City Open Championship"
+start_date = "2022-07-10"
+city = "Vologda"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

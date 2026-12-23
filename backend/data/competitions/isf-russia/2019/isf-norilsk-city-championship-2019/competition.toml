@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-rus-2019-norilsk-city-championship/",
     "ISF official protocol (Excel), ISF archive",
 ]
 

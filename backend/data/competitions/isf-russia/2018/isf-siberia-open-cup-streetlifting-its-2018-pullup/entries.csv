@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Ivan,Zharkov,,RU,63.6,,60,1,competed,,Иван Жарков,,,,,60,62.5x,62.5x,60,,,,,,,,
+Juniors,M,75,Maksim,Gansishin,,RU,69.5,,72.5,1,competed,,Максим Гансишин,,,,,55,62.5,72.5,72.5,,,,,,,,
+Juniors,M,75,Mikhail,Filatov,,RU,74.6,,50,2,competed,,Михаил Филатов,,,,,40,50,57.5x,50,,,,,,,,
+Open,M,67.5,Aleksey,Subbotin,,RU,64,,67.5,1,competed,,Алексей Субботин,,,,,67.5,72.5x,72.5x,67.5,,,,,,,,
+Open,M,67.5,Aleksandr,Nosov,,RU,64.1,,60,2,competed,,Александр Носов,,,,,60,70x,70x,60,,,,,,,,
+Open,M,75,Vladimir,Konovalov,,RU,71.4,,62.5,1,competed,,Владимир Коновалов,,,,,50,57.5,62.5,62.5,,,,,,,,
+Open,M,75,Aleksandr,Galitskiy,,RU,68.1,,60,2,competed,,Александр Галицкий,,,,,60,60,70x,60,,,,,,,,
+Sub-Juniors,M,75,Ilya,Chernokolpakov,,RU,70.3,,75,1,competed,,Илья Черноколпаков,,,,,67.5,72.5,75,75,,,,,,,,

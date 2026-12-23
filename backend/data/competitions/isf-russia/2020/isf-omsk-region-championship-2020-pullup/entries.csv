@@ -1,0 +1,8 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,56,Nikolay,Davydov,,RU,53.5,,52.5,1,competed,,,Николай Давыдов,,,,,45,50,52.5,52.5,,,,,,,,
+M,56,Mikhail,Vdovin,,RU,56,,45,2,competed,,,Михаил Вдовин,,,,,45,50x,50x,45,,,,,,,,
+M,60,Igor,Pisarev,,RU,58.7,,50,1,competed,,,Игорь Писарев,,,,,50x,50,,50,,,,,,,,
+M,60,Nikita,Oleynik,1,KZ,59,,50,2,competed,,,Никита Олейник,,,,,40,45,50,50,,,,,,,,
+M,67.5,Aleksey,Ryaboklyach,,RU,66,,57.5,1,competed,,,Алексей Рябокляч,,,,,52.5,57.5,60x,57.5,,,,,,,,
+M,67.5,Vadim,Fedorenko,,RU,66.6,,,,disqualified,Bombed the pull-up,bombed,Вадим Федоренко,,,,,40x,40x,40x,,,,,,,,,
+M,75,Vadim,Zykov,,RU,72.1,,65,1,competed,,,Вадим Зыков,,,,,65,67.5x,67.5x,65,,,,,,,,

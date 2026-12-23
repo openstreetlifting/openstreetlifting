@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-wc-2025/",
     "https://www.sportdata.org/calisthenics/set-online/veranstaltung_info_main.php?vernr=29",
 ]
 

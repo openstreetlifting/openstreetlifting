@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Anton,Lavrenyuk,,RU,66.55,,152.5,1,competed,,Антон Лавренюк,,,,,55,60,65,65,80,87.5,,87.5,,,,
+Juniors,M,67.5,Yuriy,Varfolomeev,,RU,66.85,,97.5,2,competed,,Юрий Варфоломеев,,,,,35,40,50x,40,45,57.5,,57.5,,,,
+Juniors,M,75,Dmitriy,Kondrashikhin,,RU,67.85,,75,1,competed,,Дмитрий Кондрашихин,,,,,30,35,40x,35,30,35,40,40,,,,
+Open,M,67.5,Sergey,Korolev,,RU,67.5,,105,1,competed,,Сергей Королев,,,,,35,42.5,47.5,47.5,50,57.5,65x,57.5,,,,
+Open,M,75,Artem,Trapeznikov,,RU,74.65,,146.25,1,competed,,Артем Трапезников,,,,,52.5,62.5,66.25,66.25,70,80,,80,,,,
+Open,M,75,Kirill,Makarov,3,RU,75,,110,2,competed,,Кирилл Макаров,,,,,50,55x,52.5x,50,50,60,65x,60,,,,
+Open,M,82.5,Ilya,Ilyushichev,,RU,82.5,,82.5,1,competed,,Илья Илюшичев,,,,,30,35,40x,35,40,45,47.5,47.5,,,,
+Sub-Juniors,M,67.5,Matvey,Demichev,,RU,64.9,,67.5,1,competed,,Матвей Демичев,,,,,25,27.5,30,30,35x,35,37.5,37.5,,,,

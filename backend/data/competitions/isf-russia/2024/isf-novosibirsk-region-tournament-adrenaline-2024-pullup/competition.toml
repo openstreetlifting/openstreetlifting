@@ -1,0 +1,18 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/pt-2521/",
+    "PowerTable final protocol, competition 2521 (powertable.ru)",
+]
+
+[competition]
+name = "Novosibirsk Region Tournament \"Adrenaline\""
+start_date = "2024-04-27"
+end_date = "2024-04-28"
+city = "Novosibirsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

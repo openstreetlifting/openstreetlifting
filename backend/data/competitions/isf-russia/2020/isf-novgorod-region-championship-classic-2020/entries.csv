@@ -1,9 +1,0 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Juniors,M,90,Vasiliy,Venediktov,,RU,82.8,,137.5,1,competed,,,,,,60,62.5,65x,62.5,75,80x,80x,75,,,,
-Open,M,75,Konstantin,Chukhlyaev,,RU,74.9,,140,1,competed,,,,,,50,52.5,55,55,70,80,85,85,,,,
-Open,M,75,Dmitriy,Pashov,,RU,72.1,,127.5,2,competed,,,,,,20,50,60x,50,50,65,77.5,77.5,,,,
-Open,M,90,Vladimir,Sharamko,,RU,88.3,,140,1,competed,,,,,,55,60x,60,60,75,80,87.5x,80,,,,
-Sub-Juniors,M,67.5,Nikita,Aleksandrov,,RU,62.5,,142.5,1,competed,,,,,,55,60,65,65,75,77.5,80x,77.5,,,,
-Sub-Juniors,M,67.5,Ivan,Mariev,,RU,66.8,,122.5,2,competed,,,,,,40,45,50,50,60,67.5,72.5,72.5,,,,
-Sub-Juniors,M,67.5,Anton,Zagryadskiy,,RU,65.3,,55,3,competed,,,,,,10,20,27.5x,20,20,35x,35,35,,,,
-Sub-Juniors,M,75,Semen,Osin,,RU,72.4,,90,1,competed,,,,,,20,35,45x,35,35,50,55,55,,,,

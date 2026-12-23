@@ -1,0 +1,18 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/pt-3758/",
+    "PowerTable final protocol, competition 3758 (powertable.ru)",
+]
+
+[competition]
+name = "Volga Federal District Open Championship"
+start_date = "2025-07-06"
+end_date = "2025-07-07"
+city = "Burevestnik"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

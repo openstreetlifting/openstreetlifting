@@ -1,0 +1,13 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,56,Ilya,Nidvoryagin,2,RU,55.2,,130,1,competed,,Илья Нидворягин,,,,,47.5,52.5,55x,52.5,65,70,77.5,77.5,,,,
+M,56,Ilya,Kupryushin,,RU,53.9,,90,2,competed,,Илья Купрюшин,,,,,35,40x,40x,35,40,50,55,55,,,,
+M,60,Andrey,Kupryushin,,RU,60,,117.5,1,competed,,Андрей Купрюшин,,,,,37.5,40,42.5,42.5,55,65,75,75,,,,
+M,67.5,Ivan,Gurulev,,RU,64.9,,135,1,competed,,Иван Гурулев,,,,,50,55,57x,55,60,70,80,80,,,,
+M,67.5,Anton,Rotanov,,RU,65.3,,120,2,competed,,Антон Ротанов,,,,,40,45,50x,45,65,75,80x,75,,,,
+M,75,Kirill,Krupin,,RU,74.3,,145,1,competed,,Кирилл Крупин,,,,,55,60,65x,60,75,82.5,85,85,,,,
+M,75,Sergey,Bogdashkin,,RU,74.5,,135,2,competed,,Сергей Богдашкин,,,,,50,55x,55x,50,75,80,85,85,,,,
+M,75,Danila,Losyakov,,RU,72.3,,122.5,3,competed,,Данила Лосяков,,,,,57.5,60x,60x,57.5,62.5,65,67.5x,65,,,,
+M,82.5,Artem,Burakov,,RU,80.1,,195,1,competed,,Артем Бураков,,,,,65,75,80x,75,100,110,120,120,,,,
+M,82.5,Ilya,Vinogradov,,RU,80.9,,175,2,competed,,Илья Виноградов,,,,,60,65x,65x,60,105,115,120x,115,,,,
+M,82.5,Matvey,Buynov,,RU,78.1,,140,3,competed,,Матвей Буйнов,,,,,55,60,62.5x,60,80,85x,85x,80,,,,
+M,100,Dmitriy,Shcheklein,,RU,97.2,,145,1,competed,,Дмитрий Щеклеин,,,,,55x,55,62.5x,55,85x,85,90,90,,,,

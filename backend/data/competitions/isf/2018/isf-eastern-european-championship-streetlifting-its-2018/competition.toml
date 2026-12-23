@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-2018-saint-petersburg-isf-eastern-european-championship-in-streetlifting-and-its-indiv/",
     "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
 ]
 

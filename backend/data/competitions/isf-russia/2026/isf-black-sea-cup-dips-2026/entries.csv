@@ -1,9 +1,0 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Juniors,M,60,Mikhail,Andreev,,RU,59.14,,92.5,1,competed,,,,,,,,,,60,85,92.5,92.5,,,,
-Juniors,M,75,Esnat,Tarba,,,75,,117.5,1,competed,,,,,,,,,,105x,107.5,117.5,117.5,,,,
-Juniors,M,75,Levarsa,Khurkhumal,,,68.15,,80,2,competed,,,,,,,,,,75x,80,90x,80,,,,
-Juniors,M,82.5,Ratmir,Karkhalava,,,80,,110,1,competed,,,,,,,,,,110x,110,,110,,,,
-Masters M3,M,75,Vitaliy,Tsarev,,RU,74.55,,80,1,competed,,,,,,,,,,80x,80,100x,80,,,,
-Open,M,60,Mikhail,Andreev,,RU,59.14,,92.5,1,competed,,,,,,,,,,60,85,92.5,92.5,,,,
-Open,M,82.5,Aleksey,Provotorov,,RU,75.7,,135,1,competed,,,,,,,,,,125,135,140x,135,,,,
-Open,M,82.5,Pavel,Egorov,2,RU,79.55,,65,2,competed,,,,,,,,,,55,60,65,65,,,,

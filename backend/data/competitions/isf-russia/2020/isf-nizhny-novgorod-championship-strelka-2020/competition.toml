@@ -1,11 +1,11 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-rus-2020-nizhny-novgorod-championship-strelka/",
     "ISF official protocol (Excel), ISF archive",
 ]
 
 [competition]
-name = "Nizhny Novgorod Championship «Strelka»"
+name = "Nizhny Novgorod Championship \"Strelka\""
 start_date = "2020-10-25"
 city = "Nizhny Novgorod"
 country = "RU"

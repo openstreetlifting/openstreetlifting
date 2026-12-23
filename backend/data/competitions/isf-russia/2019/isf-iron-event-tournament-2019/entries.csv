@@ -1,5 +1,5 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Open,M,70,Anton,Petukhov,,RU,65.8,,152.5,1,competed,,,,,,60,65,67.5,67.5,80,85x,85,85,,,,
-Open,M,70,Aleksandr,Bessarb,,RU,67.5,,110,2,competed,,,,,,40,45,50,50,45,55,60,60,,,,
-Open,M,90,Shamil,Sakaev,,RU,82.4,,115,1,competed,,,,,,47.5x,47.5,50,50,45,55,65,65,,,,
-Sub-Juniors,M,60,Mikhail,Rumyantsev,,RU,55,,115,1,competed,,,,,,35,40,45,45,55,65,70,70,,,,
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,70,Anton,Petukhov,,RU,65.8,,152.5,1,competed,,Антон Петухов,,,,,60,65,67.5,67.5,80,85x,85,85,,,,
+Open,M,70,Aleksandr,Bessarb,,RU,67.5,,110,2,competed,,Александр Бессарб,,,,,40,45,50,50,45,55,60,60,,,,
+Open,M,90,Shamil,Sakaev,,RU,82.4,,115,1,competed,,Шамиль Сакаев,,,,,47.5x,47.5,50,50,45,55,65,65,,,,
+Sub-Juniors,M,60,Mikhail,Rumyantsev,,RU,55,,115,1,competed,,Михаил Румянцев,,,,,35,40,45,45,55,65,70,70,,,,

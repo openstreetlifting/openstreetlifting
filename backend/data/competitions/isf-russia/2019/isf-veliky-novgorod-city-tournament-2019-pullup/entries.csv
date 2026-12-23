@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Nikita,Aleksandrov,,RU,60.9,,58,1,competed,,Никита Александров,,,,,58,,,58,,,,,,,,
+Masters,M,82.5,Vladimir,Ignatev,,RU,81.8,,55,1,competed,,Владимир Игнатьев,,,,,55,,,55,,,,,,,,
+Open,M,67.5,Sergey,Kurkov,,RU,66.4,,60,1,competed,,Сергей Курков,,,,,60,65x,,60,,,,,,,,
+Open,M,75,Dmitriy,Kozlovskiy,,RU,72.9,,50,1,competed,,Дмитрий Козловский,,,,,50x,50,,50,,,,,,,,
+Open,M,90,Oleg,Pashennykh,,RU,89.3,,62.5,1,competed,,Олег Пашенных,,,,,62.5,,,62.5,,,,,,,,
+Sub-Juniors,M,60,Konstantin,Tumko,,RU,58.7,,37.5,1,competed,,Константин Тумко,,,,,25,35,37.5,37.5,,,,,,,,
+Sub-Juniors,M,67.5,Andrey,Korotkov,,RU,62.2,,35,1,competed,,Андрей Коротков,,,,,25,35,40x,35,,,,,,,,
+Sub-Juniors,M,90,Vasiliy,Venediktov,,RU,83.5,,60,1,competed,,Василий Венедиктов,,,,,60,,,60,,,,,,,,

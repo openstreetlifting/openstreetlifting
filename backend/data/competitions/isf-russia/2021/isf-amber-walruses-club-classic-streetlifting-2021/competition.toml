@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/pt-1292/",
     "PowerTable final protocol, competition 1292 (powertable.ru)",
 ]
 

@@ -1,0 +1,13 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Aleksandr,Lukyanov,,RU,74.3,,95,1,competed,,Александр Лукянов,,,,,,,,,80,90,95,95,,,,
+Juniors,M,75,Vsevolod,Kozlovskiy,,RU,67.7,,80,2,competed,,Всеволод Козловский,,,,,,,,,70,80,82.5x,80,,,,
+Masters M1,M,100,Dmitriy,Makerov,,RU,95.8,,80,1,competed,,Дмитрий Макеров,,,,,,,,,70,75,80,80,,,,
+Open,F,52,Ekaterina,Tolstunova,,RU,51.95,,25,1,competed,,Екатерина Толстунова,,,,,,,,,20,22.5,25,25,,,,
+Open,M,100,Artem,Babenok,,BY,97.1,,130,1,competed,,Артём Бабенок,,,,,,,,,120,130,140x,130,,,,
+Open,M,100,Dmitriy,Kapitonov,,RU,91.3,,85,2,competed,,Дмитрий Капитонов,,,,,,,,,75,80,85,85,,,,
+Sub-Juniors,M,60,Nikolay,Kibalnichenko,,RU,59.4,,70,1,competed,,Николай Кибальниченко,,,,,,,,,65x,70,77.5x,70,,,,
+Sub-Juniors,M,60,Konstantin,Lyasek,,RU,57.8,,50,2,competed,,Константин Лясек,,,,,,,,,40,45,50,50,,,,
+Sub-Juniors,M,67.5,Ruslan,Zakiev,,RU,65.3,,105,1,competed,,Руслан Закиев,,,,,,,,,102.5x,102.5,105,105,,,,
+Sub-Juniors,M,67.5,Vladimir,Sabitov,,RU,66.7,,57.5,2,competed,,Владимир Сабитов,,,,,,,,,50,55,57.5,57.5,,,,
+Sub-Juniors,M,67.5,Nikita,Kulikov,,RU,66.25,,45,3,competed,,Никита Куликов,,,,,,,,,35,40,45,45,,,,
+Sub-Juniors,M,75,Aleksey,Grishunov,,RU,72.45,,65,1,competed,,Алексей Гришунов,,,,,,,,,55,65,80x,65,,,,

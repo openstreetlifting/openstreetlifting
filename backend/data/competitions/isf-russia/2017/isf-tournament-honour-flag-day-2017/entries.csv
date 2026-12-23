@@ -1,8 +1,4 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-,M,16,Maksim,Pavlov,,RU,,,3,1,competed,,,,,,2,0.4211,3,3,,0,,0,,,,
-,M,24,Sergey,Shishkov,,RU,,,19,1,competed,,,,,,8,2.8529,2,8,11,5.25,1,11,,,,
-,M,24,Yaroslav,Isakov,,RU,,,18,2,competed,,,,,,8,2.8235,1,8,10,3.5,2,10,,,,
-,M,24,Aleksey,Ivanov,,RU,,,,,disqualified,Bombed the pull-up,,,,,0x,,,,,0,,0,,,,
-,M,65,Artem,Vasilev,,RU,,,,,disqualified,Disqualified,,,,,20,30x,30x,20,,,,,,,,
-,M,75,Sergey,Shishkov,,RU,,,112.5,1,competed,,,,,,40,57.5,60x,57.5,40,55x,55,55,,,,
-,M,75,Yaroslav,Isakov,,RU,,,106.25,2,competed,,,,,,40,42.5,46.25,46.25,45,50,60,60,,,,
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,65,Artem,Vasilev,,RU,,,,,disqualified,No result in the dips,Артём Васильев,,,,,20,30x,30x,20,,,,,,,,
+M,75,Sergey,Shishkov,,RU,,,112.5,1,competed,,Сергей Шишков,,,,,40,57.5,60x,57.5,40,55x,55,55,,,,
+M,75,Yaroslav,Isakov,,RU,,,106.25,2,competed,,Ярослав Исаков,,,,,40,42.5,46.25,46.25,45,50,60,60,,,,

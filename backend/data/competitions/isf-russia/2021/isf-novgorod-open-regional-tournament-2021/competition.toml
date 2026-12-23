@@ -1,6 +1,6 @@
 event = "D"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-rus-2021-staraya-russa-novgorod-open-regional-tournament/",
     "ISF official protocol (Excel), ISF archive",
 ]
 

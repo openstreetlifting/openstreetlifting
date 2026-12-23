@@ -1,0 +1,8 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+F,44,Anna,Vantseva,,RU,43.5,,,,disqualified,Bombed the pull-up,bombed,Анна Ванцева,,,,,12.5x,12.5x,12.5x,,,,,,,,,
+F,52,Elena,Shulzhik,,RU,50.8,,,,disqualified,Bombed the pull-up,bombed,Елена Шульжик,,,,,16.25x,16.25x,16.25x,,,,,,,,,
+M,56,Aleksandr,Sergievich,,RU,55.6,,60,1,competed,,,Александр Сергиевич,,,,,55,57.5,60,60,,,,,,,,
+M,56,Dmitriy,Firstov,,RU,55,,,,disqualified,Bombed the pull-up,bombed,Дмитрий Фирстов,,,,,55x,57.5x,60x,,,,,,,,,
+M,67.5,Vladislav,Chernyshov,,RU,63.4,,25,1,competed,,,Владислав Чернышов,,,,,16.25,25,35x,25,,,,,,,,
+M,75,Artem,Tsibulskiy,,RU,72.5,,85,1,competed,,,Артём Цибульский,,,,,75,80,85,85,,,,,,,,
+M,75,Vadim,Metelev,,RU,69.4,,80,2,competed,,,Вадим Метелев,,,,,75,77.5,80,80,,,,,,,,

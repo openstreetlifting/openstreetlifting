@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/pt-5172/",
+    "PowerTable final protocol, competition 5172 (powertable.ru)",
+]
+
+[competition]
+name = "Saratov Region Championship \"Cosmic Strength\""
+start_date = "2026-04-11"
+city = "Balakovo"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

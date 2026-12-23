@@ -1,7 +1,0 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Open,M,75,Aleksandr,Dubrovin,,RU,68.6,,155,1,competed,,,,,,55,60,62.5,62.5,85,92.5,97.5x,92.5,,,,
-Open,M,75,Zhaslan,Tyshtykov,,RU,69.2,,135,2,competed,,,,,,50,55,60x,55,70,80,90x,80,,,,
-Open,M,82.5,Sergey,Sterlikov,,RU,78.6,,172.5,1,competed,,,,,,60,65,70x,65,105,107.5,110x,107.5,,,,
-Open,M,82.5,Evgeniy,Bushmelev,,RU,82.5,,170,2,competed,,,,,,65,67.5,70,70,90,100,105x,100,,,,
-Open,M,90,Artem,Foteev,,RU,88.9,,145,1,competed,,,,,,40,45,55x,45,90,95,100,100,,,,
-Open,M,100,Sergey,Kazakov,,RU,97.95,,175,1,competed,,,,,,60x,60x,60,60,105,110,115,115,,,,

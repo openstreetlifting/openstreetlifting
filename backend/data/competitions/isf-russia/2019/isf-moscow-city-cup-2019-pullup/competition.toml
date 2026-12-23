@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-moscow-city-cup/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Moscow City Cup"
+start_date = "2019-05-25"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

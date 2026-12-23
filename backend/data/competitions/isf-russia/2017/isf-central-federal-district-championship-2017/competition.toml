@@ -1,6 +1,6 @@
 event = "PD"
 sources = [
-    "https://streetlifting.pro/en/data/",
+    "https://streetlifting.pro/en/results/isf-rus-2017-chekhov-central-federal-district-championship/",
     "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
 ]
 

@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-ufa-city-cup-ural-batyr/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Ufa City Cup \"Ural Batyr\""
+start_date = "2019-07-20"
+city = "Ufa"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

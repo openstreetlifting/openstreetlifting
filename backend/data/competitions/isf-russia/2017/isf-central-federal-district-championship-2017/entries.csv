@@ -1,6 +1,10 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Juniors,M,65,Stanislav,Zverev,1,RU,,,59,1,competed,,,,,,24,15,5.1429,24,24,35,12,35,,,,
-Juniors,M,75,Stanislav,Zverev,1,RU,,,137.5,1,competed,,,,,,50,52.5,65x,52.5,60,75,85,85,,,,
-Masters,M,85,Aleksandr,Mozharov,,RU,,,72.5,1,competed,,,,,,20,25,32.5,32.5,20,32.5,40,40,,,,
-Masters M2,M,85,Viktor,Nomerovskiy,,RU,,,120,1,competed,,,,,,60,65,70x,65,55,,,55,,,,
-Open,M,65,Maksim Anatoleivch,Prokshin,,RU,,,157.5,1,competed,,,,,,50,65,72.5,72.5,65,72.5,85,85,,,,
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Stanislav,Zverev,1,RU,,,137.5,1,competed,,Станислав Зверев,,,,,50,52.5,65x,52.5,60,75,85,85,,,,
+Masters,M,75,Igor,Chistyakov,,RU,,,90,1,competed,,Игорь Чистяков,,,,,27.5,32.5,47.5,47.5,27.5,35,42.5,42.5,,,,
+Masters,M,85,Viktor,Nomerovskiy,,RU,,,120,1,competed,,Виктор Номеровский,,,,,60,65,70x,65,55,,,55,,,,
+Masters,M,85,Oleg,Mulloyarov,,RU,,,117.5,2,competed,,Олег Муллояров,,,,,55,57.5x,57.5,57.5,55,57.5,60,60,,,,
+Masters,M,85,Aleksandr,Andreev,1,RU,,,75,3,competed,,Александр Андреев,,,,,10,20,30,30,25,35,45,45,,,,
+Masters,M,85,Aleksandr,Mozharov,,RU,,,72.5,4,competed,,Александр Можаров,,,,,20,25,32.5,32.5,20,32.5,40,40,,,,
+Open,M,65,Maksim,Prokshin,,RU,,,157.5,1,competed,,Максим Прокшин,,,,,50,65,72.5,72.5,65,72.5,85,85,,,,
+Open,M,85,Yuriy,Bondarenko,,RU,,,,,disqualified,No result in the pull-up,Юрий Бондаренко,,,,,,,,,90,100,105,105,,,,
+Open,M,85,Filipp,Savostin,,RU,,,,,disqualified,No result in the pull-up,Филипп Савостин,,,,,,,,,85,95,100x,95,,,,

@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,60,Vladislav,Sokolov,,RU,59.5,,110,1,competed,,,Владислав Соколов,,,,,52.5,55x,55,55,55x,55,60x,55,,,,
+Juniors,M,67.5,Gevorg,Tumanyan,,RU,67,,140,1,competed,,,Геворг Туманян,,,,,55,60,62.5x,60,72.5,75,80,80,,,,
+Juniors,M,75,Anton,Gerasimenko,,RU,74.8,,137.5,1,competed,,,Антон Герасименко,,,,,57.5,60,,60,75,77.5,,77.5,,,,
+Open,M,67.5,Kyazim,Miziev,,RU,65.6,,152.5,1,competed,,,Кязим Мизиев,,,,,50,57.5,60,60,82.5,87.5,92.5,92.5,,,,
+Open,M,75,Gleb,Klimtsov,,RU,72.5,,205,1,competed,,,Глеб Климцов,,,,,75,85,90,90,100,110,115,115,,,,
+Open,M,75,Sergey,Chupakhin,,RU,73.4,,175,2,competed,,,Сергей Чупахин,,,,,65,70,72.5x,70,100,102.5,105,105,,,,
+Open,M,75,Stanislav,Voskoboynikov,,RU,73.6,,145,3,competed,,,Станислав Воскобойников,,,,,60,65x,65x,60,80x,80,85,85,,,,
+Open,M,82.5,Vitaliy,Cherkas,,RU,82.4,,,,disqualified,Bombed the dips,bombed,Виталий Черкас,,,,,65,70x,70x,65,95x,95x,,,,,,
+Sub-Juniors,M,100,Nikita,Fedorov,,RU,95.3,,87.5,1,competed,,,Никита Федоров,,,,,35x,35x,35,35,45,52.5x,52.5,52.5,,,,

@@ -1,0 +1,12 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,75,Mikhail,Chirkov,,RU,70.7,,92.5,1,competed,,Михаил Чирков,,,,,,,,,92.5,97.5x,97.5x,92.5,,,,
+Open,M,75,Vyacheslav,Novikov,,RU,69.4,,72.5,2,competed,,Вячеслав Новиков,,,,,,,,,40,60,72.5,72.5,,,,
+Open,M,75,Konstantin,Milogolov,,RU,66.2,,70,3,competed,,Константин Милоголов,,,,,,,,,70,70,82.5x,70,,,,
+Open,M,85,Pavel,Maksimov,,RU,77.5,,70,1,competed,,Павел Максимов,,,,,,,,,40,60,70,70,,,,
+Open,M,85,Vasiliy,Zyryanov,,RU,75.9,,45,2,competed,,Василий Зырянов,,,,,,,,,45,50x,50x,45,,,,
+Sub-Juniors,M,55,Roman,Nesytykh,,RU,54.7,,30,1,competed,,Роман Несытых,,,,,,,,,25,27.5,30,30,,,,
+Sub-Juniors,M,55,Semen,Korovyakov,,RU,55.1,,30,2,competed,,Семен Коровяков,,,,,,,,,25,27.5,30,30,,,,
+Sub-Juniors,M,55,Sergey,Burukhin,,RU,48.3,,25,3,competed,,Сергей Бурухин,,,,,,,,,25,27.5x,27.5x,25,,,,
+Sub-Juniors,M,65,Nikita,Yavorskiy,,RU,62.3,,45,1,competed,,Никита Яворский,,,,,,,,,45,50x,50x,45,,,,
+Sub-Juniors,M,75,Egor,Shvetsov,,RU,73.7,,57.5,1,competed,,Егор Швецов,,,,,,,,,45,52.5,57.5,57.5,,,,
+Sub-Juniors,M,75,Dmitriy,Shumkov,,RU,72.3,,55,2,competed,,Дмитрий Шумков,,,,,,,,,50,55,57.5x,55,,,,

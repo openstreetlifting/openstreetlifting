@@ -1,0 +1,4 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Rustam,Stepanov,,RU,55.2,,41,1,competed,,Рустам Степанов,,,,,,,,,20,36,41,41,,,,
+Open,M,67.5,Evgeniy,Samsonov,,RU,59,,72.5,1,competed,,Евгений Самсонов,,,,,,,,,65,70,72.5,72.5,,,,
+Open,M,67.5,Sergey,Sleptsov,3,RU,60,,60,2,competed,,Сергей Слепцов,,,,,,,,,60,65x,,60,,,,

@@ -1,0 +1,18 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-saint-petersburg-north-western-federal-district-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "North-Western Federal District Championship"
+start_date = "2019-09-07"
+end_date = "2019-09-08"
+city = "Saint Petersburg"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,4 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,67.5,Ivan,Nazarov,,RU,66.5,,195,1,competed,,Иван Назаров,,,,,65,70,72.5x,70,115,120,125,125,,,,
+M,75,Mikhail,Solovev,,RU,73.7,,127.5,1,competed,,Михаил Соловьёв,,,,,55,60,62.5,62.5,60,65,67.5x,65,,,,
+M,82.5,Artem,Burakov,,RU,75.9,,177.5,1,competed,,Артем Бураков,,,,,55,60,67.5,67.5,90,100,110,110,,,,

@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,F,56,Olesya,Gabidullina,,RU,54.86,,30,1,competed,,,Олеся Габидуллина,,,,,,,,,25,27.5,30,30,,,,
+Juniors,M,90,Dmitriy,Minin,,RU,86.3,,110,1,competed,,,Дмитрий Минин,,,,,,,,,100,105,110,110,,,,
+Masters M4,M,100,Andrey,Litovchenko,,RU,92.5,,85,1,competed,,,Андрей Литовченко,,,,,,,,,80,85,95x,85,,,,
+Open,M,60,Vladislav,Pavlov,,RU,58.1,,,,disqualified,Bombed the dips,bombed,Владислав Павлов,,,,,,,,,70x,70x,70x,,,,,
+Open,M,82.5,Artem,Sologub,,RU,82.2,,127.5,1,competed,,,Артем Сологуб,,,,,,,,,110,122.5,127.5,127.5,,,,
+Open,M,82.5,Ivan,Rusinov,,RU,78.6,,80,2,competed,,,Иван Русинов,,,,,,,,,70,80,100x,80,,,,
+Open,M,82.5,Oleg,Vasilenko,,RU,81.85,,75,3,competed,,,Олег Василенко,,,,,,,,,70,75,77.5x,75,,,,
+Open,M,82.5,Azamat,Ibragimov,,RU,81.65,,,,disqualified,Bombed the dips,bombed,Азамат Ибрагимов,,,,,,,,,110x,122.5x,122.5x,,,,,
+Open,M,90,Denis,Reshanov,,RU,87,,85,1,competed,,,Денис Решанов,,,,,,,,,85,95x,102.5x,85,,,,

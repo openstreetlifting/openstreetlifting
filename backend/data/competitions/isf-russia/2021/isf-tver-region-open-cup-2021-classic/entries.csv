@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,60,Ekaterina,Mikhaylova,,RU,58.8,,62.5,1,competed,,Екатерина Михайлова,,,,,15,17.5,20,20,35,40,42.5,42.5,,,,
+Juniors,M,67.5,Vladislav,Lebedev,,RU,65.55,,185,1,competed,,Владислав Лебедев,,,,,62.5,67.5,70,70,105,112.5,115,115,,,,
+Juniors,M,67.5,Anton,Uskov,2,RU,65.25,,115,2,competed,,Антон Усков,,,,,40,55x,52.5x,40,60,70,75,75,,,,
+Juniors,M,75,Daniil,Krisman,,RU,75,,172.5,1,competed,,Даниил Крисман,,,,,70,72.5,75x,72.5,80,90,100,100,,,,
+Juniors,M,75,Daniil,Brus,,RU,74.1,,150,2,competed,,Даниил Брус,,,,,55,60,62.5x,60,90,97.5x,97.5x,90,,,,
+Juniors,M,82.5,Yaroslav,Konyshev,,RU,78.5,,150,1,competed,,Ярослав Конышев,,,,,57.5,60,65x,60,80,90,95x,90,,,,
+Masters M2,M,75,Andrea,Belluchchi,,RU,68.25,,90,1,competed,,Андреа Беллуччи,,,,,30,35x,35,35,50,55,60x,55,,,,
+Open,M,82.5,Roman,Chemarin,,RU,76.85,,145,1,competed,,Роман Чемарин,,,,,45,50,60x,50,70,85,95,95,,,,
+Open,M,90,Dmitriy,Zhukov,,RU,83.95,,152.5,1,competed,,Дмитрий Жуков,,,,,55,57.5,60x,57.5,85,90,95,95,,,,

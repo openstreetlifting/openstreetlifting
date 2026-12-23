@@ -1,0 +1,7 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+F,52,Evgeniya,Kulakova,,RU,49.8,,17.5,1,competed,,Евгения Кулакова,,,,,15,17.5,20x,17.5,,,,,,,,
+M,56,Aleksey,Krotov,,RU,53,,45,1,competed,,Алексей Кротов,,,,,45,50x,50x,45,,,,,,,,
+M,67.5,Aleksey,Ryaboklyach,,RU,63.6,,80,1,competed,,Алексей Рябокляч,,,,,75,77.5,80,80,,,,,,,,
+M,75,Kuzma,Zhimirikin,,RU,72.9,,75,1,competed,,Кузьма Жимирикин,,,,,65,72.5,75,75,,,,,,,,
+M,75,Vladimir,Dolzhikov,,RU,73,,65,2,competed,,Владимир Должиков,,,,,60x,65x,65,65,,,,,,,,
+M,82.5,Egor,Nazarov,,RU,79.3,,35,1,competed,,Егор Назаров,,,,,35,42.5x,42.5x,35,,,,,,,,
