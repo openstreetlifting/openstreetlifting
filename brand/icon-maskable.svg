@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="OpenStreetlifting">
+  <defs>
+    <linearGradient id="pl-sweep" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.60" stop-color="#341117" stop-opacity="0"/>
+      <stop offset="1" stop-color="#341117" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="pl-collar" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#969DA5"/>
+      <stop offset="0.50" stop-color="#6E757D"/>
+      <stop offset="1" stop-color="#4C535A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#341117"/>
+  <g transform="translate(51.528,51.528) scale(0.79872)">
+    <circle cx="256" cy="256" r="250" fill="#B3465A"/>
+    <circle cx="256" cy="256" r="204" fill="#7F2A39"/>
+    <circle cx="256" cy="256" r="92" fill="url(#pl-collar)"/>
+    <circle cx="256" cy="256" r="42" fill="#241014"/>
+    <circle cx="256" cy="256" r="250" fill="url(#pl-sweep)"/>
+  </g>
+</svg>
