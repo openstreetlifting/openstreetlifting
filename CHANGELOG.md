@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.95.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.94.2...v0.95.0) (2026-12-24)
+
+
+### Features
+
+* brand ([674100e](https://github.com/openstreetlifting/openstreetlifting/commit/674100ed23f2b9a2846bc29fbe3ea68fa1d6f9e2))
+* clean out brand old logos ([99d36a7](https://github.com/openstreetlifting/openstreetlifting/commit/99d36a7289e886c4a85232a49d49cf54bf3d20fc))
+* frontend static new DA ([3591fcd](https://github.com/openstreetlifting/openstreetlifting/commit/3591fcdd1f557c9260e5195adfd543cf8e519004))
+
 ## [0.94.2](https://github.com/openstreetlifting/openstreetlifting/compare/v0.94.1...v0.94.2) (2026-12-21)
 
 
