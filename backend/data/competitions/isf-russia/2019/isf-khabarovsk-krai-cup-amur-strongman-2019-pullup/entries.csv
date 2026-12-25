@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,60,Maksim,Zuev,,RU,59.6,,57.5,1,competed,,Максим Зуев,,,,,45,52.5,57.5,57.5,,,,,,,,
+Juniors,M,67.5,Yan,Eremenko,,RU,61.8,,47.5,1,competed,,Ян Еременко,,,,,30,37.5,47.5,47.5,,,,,,,,
+Open,M,75,Andrey,Abdualiev,,RU,69.9,,65,1,competed,,Андрей Абдуалиев,,,,,60,65,70x,65,,,,,,,,
+Open,M,75,Vladimir,Mitsenko,,RU,72.5,,65,2,competed,,Владимир Миценко,,,,,60x,65,70x,65,,,,,,,,
+Open,M,82.5,Konstantin,Reznichenko,,RU,81.9,,65,1,competed,,Константин Резниченко,,,,,55,60,65,65,,,,,,,,
+Open,M,82.5,Vitaliy,Kozyrenko,,RU,81.5,,55,2,competed,,Виталий Козыренко,,,,,55,57.5x,,55,,,,,,,,
+Open,M,90,Evgeniy,Yasenchuk,,RU,84.1,,82.5,1,competed,,Евгений Ясенчук,,,,,80,82.5,85x,82.5,,,,,,,,
+Sub-Juniors,M,75,Vadim,Razmaev,,RU,68,,42.5,1,competed,,Вадим Размаев,,,,,30,40x,42.5,42.5,,,,,,,,

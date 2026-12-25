@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Stepan,Gromov,,RU,67.5,,,,disqualified,Bombed the muscle-up,bombed,Степан Громов,2.5x,2.5x,,,,,,,,,,,,,,
+Open,M,75,Artem,Yarulin,,RU,70.9,,20,1,competed,,,Артём Ярулин,15,20,,20,,,,,,,,,,,,
+Open,M,75,Aleksandr,Sokolov,,RU,71,,20,2,competed,,,Александр Соколов,15,20,,20,,,,,,,,,,,,
+Open,M,75,Sergey,Rogachev,,RU,71.5,,10,3,competed,,,Сергей Рогачев,10,15x,,10,,,,,,,,,,,,
+Open,M,75,Artem,Barkus,,RU,74.55,,,,disqualified,Bombed the muscle-up,bombed,Артём Баркус,10x,10x,,,,,,,,,,,,,,
+Open,M,82.5,Dmitriy,Galyamov,,RU,82,,,,disqualified,Bombed the muscle-up,bombed,Дмитрий Галямов,10x,10x,,,,,,,,,,,,,,
+Open,M,100,Dmitriy,Eremkin,,RU,91.45,,10,1,competed,,,Дмитрий Ерёмкин,10,15x,,10,,,,,,,,,,,,
+Sub-Juniors,M,67.5,Maksim,Usov,3,RU,65,,,,disqualified,Bombed the muscle-up,bombed,Максим Усов,2.5x,2.5x,,,,,,,,,,,,,,

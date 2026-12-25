@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Aleksandr,Mityachev,,RU,61.1,,135,1,competed,,Александр Митячев,,,,,50,55,60,60,60,70,75,75,,,,
+Juniors,M,75,Ilya,Nidvoryagin,2,RU,52.6,,120,2,competed,,Илья Нидворягин,,,,,50,55,57.5,57.5,55,60,62.5,62.5,,,,
+Juniors,M,75,Andrey,Bulatov,,RU,56.2,,120,3,competed,,Андрей Булатов,,,,,20,35,55,55,35,47.5,65,65,,,,
+Juniors,M,75,Dmitriy,Karlyshkin,,RU,67.4,,115,4,competed,,Дмитрий Карлышкин,,,,,55,60x,,55,60,80x,,60,,,,
+Juniors,M,75,Vladislav,Khlopochkin,,RU,62.2,,92.5,5,competed,,Владислав Хлопочкин,,,,,35,35,35,35,45,50,57.5,57.5,,,,
+Masters,M,75,Ilya,Gorokhov,,RU,66.8,,135,1,competed,,Илья Горохов,,,,,55,60,62.5,62.5,65,70,72.5,72.5,,,,
+Sub-Juniors,M,75,Dmitriy,Matveev,,RU,67.1,,140,1,competed,,Дмитрий Матвеев,,,,,40,47.5,52.5x,47.5,80,90,92.5,92.5,,,,
+Sub-Juniors,M,75,Ilya,Kovryazhenkov,,RU,56.1,,57.5,2,competed,,Илья Ковряжёнков,,,,,10,25,40x,25,25,32.5,47.5x,32.5,,,,

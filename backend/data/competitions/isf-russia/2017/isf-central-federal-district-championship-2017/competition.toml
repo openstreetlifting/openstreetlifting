@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2017-chekhov-central-federal-district-championship/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Central Federal District Championship"
+start_date = "2017-10-28"
+city = "Chekhov"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

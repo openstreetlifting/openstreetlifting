@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2017-tver-tournament-in-honour-of-physical-culture-day/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Tournament in Honour of Physical Culture Day"
+start_date = "2017-08-12"
+city = "Tver"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

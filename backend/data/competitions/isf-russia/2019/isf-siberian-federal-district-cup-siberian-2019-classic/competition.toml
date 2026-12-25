@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-krasnoyarsk-siberian-federal-district-cup-siberian-power-siberian-power-show/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Siberian Federal District Cup \"Siberian Power\" / \"Siberian Power Show\""
+start_date = "2019-03-16"
+end_date = "2019-03-17"
+city = "Krasnoyarsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

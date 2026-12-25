@@ -1,0 +1,10 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+F,52,Alena,Deeva,,RU,51.9,,7.5,1,competed,,Алёна Деева,,,,,2.5,5,7.5,7.5,,,,,,,,
+M,52,Daniil,Zhilinskiy,,RU,50.9,,40,1,competed,,Даниил Жилинский,,,,,40,45x,45x,40,,,,,,,,
+M,52,Aleksey,Tsibulskiy,,RU,46.6,,22.5,2,competed,,Алексей Цибульский,,,,,15,20,22.5,22.5,,,,,,,,
+M,67.5,Vadim,Metelev,,RU,67,,67.5,1,competed,,Вадим Метелев,,,,,65x,65,67.5,67.5,,,,,,,,
+M,67.5,Aleksey,Ryaboklyach,,RU,66.9,,60,2,competed,,Алексей Рябокляч,,,,,60,67.5x,67.5x,60,,,,,,,,
+M,75,Artem,Tsibulskiy,,RU,73,,80,1,competed,,Артём Цибульский,,,,,65,75,80,80,,,,,,,,
+M,82.5,Martin,Begidov,,RU,81.4,,80,1,competed,,Мартин Бегидов,,,,,75,80x,80,80,,,,,,,,
+M,82.5,Vladimir,Svetlov-Ilin,,RU,80.9,,72.5,2,competed,,Владимир Светлов-Ильин,,,,,65,70,72.5,72.5,,,,,,,,
+M,90,Artem,Berezhnoy,,RU,83.8,,65,1,competed,,Артём Бережной,,,,,50,65x,65,65,,,,,,,,

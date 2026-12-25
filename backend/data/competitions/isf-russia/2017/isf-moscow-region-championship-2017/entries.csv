@@ -1,0 +1,7 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,75,Nikita,Chebotarev,,RU,,,185,1,competed,,Никита Чеботарев,,,,,70,75,80,80,100,105,115x,105,,,,
+M,75,Stanislav,Zverev,1,RU,,,115,2,competed,,Станислав Зверев,,,,,32.5,65x,65x,32.5,32.5,60,82.5,82.5,,,,
+M,75,Sergey,Klyuev,,RU,,,,,disqualified,No result in the dips,Сергей Клюев,,,,,57.5,60x,60x,57.5,,,,,,,,
+M,95,Aleksandr,Mozharov,,RU,,,57.5,1,competed,,Александр Можаров,,,,,20,25x,25,25,20,25,32.5,32.5,,,,
+M,95,Arseniy,Gaponenko,,RU,,,,,disqualified,No result in the pull-up,Арсений Гапоненко,,,,,,,,,70,90,112.5x,90,,,,
+M,95,Stanislav,Zverev,2,RU,,,,,disqualified,No result in the pull-up,Станислав Зверев,,,,,,,,,50,75,102.5x,75,,,,

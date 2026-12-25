@@ -1,0 +1,17 @@
+event = "M"
+sources = [
+    "https://streetlifting.pro/en/results/pt-2669/",
+    "PowerTable final protocol, competition 2669 (powertable.ru)",
+]
+
+[competition]
+name = "Kaliningrad City Open Championship in Multirep Streetlifting and Strength Calisthenics"
+start_date = "2024-06-09"
+city = "Kaliningrad"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

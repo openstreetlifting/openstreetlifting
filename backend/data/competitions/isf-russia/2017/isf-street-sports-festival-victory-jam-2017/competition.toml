@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2017-tver-street-sports-festival-victory-jam/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Street Sports Festival \"Victory JAM\""
+start_date = "2017-07-23"
+city = "Tver"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,18 @@
+event = "S"
+sources = [
+    "https://streetlifting.pro/en/results/isf-wc-2026/",
+    "PowerTable final protocol, competition 6480 (powertable.ru)",
+]
+
+[competition]
+name = "World Championship"
+start_date = "2026-11-27"
+end_date = "2026-11-29"
+city = "Oral"
+country = "KZ"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF"
+abbreviation = "ISF"

@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Artem,Lazarev,,RU,72.7,,90,1,competed,,Артем Лазарев,,,,,,,,,80,90,,90,,,,
+Juniors,M,90,Mikhail,Yanchenko,,RU,89.1,,75,1,competed,,Михаил Янченко,,,,,,,,,75,,,75,,,,
+Open,M,67.5,Aleksandr,Pilshchik,,RU,64,,90,1,competed,,Александр Пильщик,,,,,,,,,80,90,,90,,,,
+Open,M,90,Vasiliy,Labodinskiy,,RU,86,,80,1,competed,,Василий Лабодинский,,,,,,,,,,80,,80,,,,
+Sub-Juniors,M,60,Egor,Kudlay,,RU,60,,55,1,competed,,Егор Кудлай,,,,,,,,,50,55,,55,,,,

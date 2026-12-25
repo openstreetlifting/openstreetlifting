@@ -1,0 +1,11 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,82.5,Vakha,Barakhoev,,RU,82.5,,75,1,competed,,Ваха Барахоев,,,,,60,67.5,75,75,,,,,,,,
+M,82.5,Magomed,Evloev,,RU,75,,65,2,competed,,Магомед Евлоев,,,,,60,65x,65,65,,,,,,,,
+M,82.5,Adam,Esmurziev,1,RU,67.5,,62.5,3,competed,,Адам Эсмурзиев,,,,,55,60,62.5,62.5,,,,,,,,
+M,82.5,Dzhokhar,Aushev,,RU,60,,57.5,4,competed,,Джохар Аушев,,,,,57.5x,57.5,65x,57.5,,,,,,,,
+M,82.5,Magomed,Arselgov,,RU,65,,55,5,competed,,Магомед Арсельгов,,,,,50,52.5,55,55,,,,,,,,
+M,82.5,Ababuka,Aschakov,,RU,76,,52.5,6,competed,,Абабука Асчаков,,,,,42.5x,42.5,52.5,52.5,,,,,,,,
+M,82.5,Issa,Esmurziev,,RU,67,,45,7,competed,,Исса Эсмурзиев,,,,,40,45,50x,45,,,,,,,,
+M,82.5+,Khamzat,Sakalov,,RU,91,,70,1,competed,,Хамзат Сакалов,,,,,65,70,82.5x,70,,,,,,,,
+M,82.5+,Abdul-Malik,Nagaev,,RU,85,,65,2,competed,,Абдул-Малик Нагаев,,,,,60,65,70x,65,,,,,,,,
+M,82.5+,Magomed,Mereshkov,,RU,92,,57.5,3,competed,,Магомед Мерешков,,,,,50,55,57.5,57.5,,,,,,,,

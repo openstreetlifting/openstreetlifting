@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,82.5,Stepan,Gromov,,RU,66.2,,65,1,competed,,Степан Громов,,,,,,,,,40,55,65,65,,,,
+Juniors,M,82.5,Andrey,Kovalev,,RU,77.7,,65,2,competed,,Андрей Ковалев,,,,,,,,,40,55,65,65,,,,
+Juniors,M,82.5,Matvey,Khoymov,,RU,71.25,,25,3,competed,,Матвей Хоймов,,,,,,,,,15,20,25,25,,,,
+Masters,M,75,Aleksey,Sitnikov,,RU,74.4,,80,1,competed,,Алексей Ситников,,,,,,,,,70,75,80,80,,,,
+Open,M,110,Artem,Sologub,,RU,87.5,,120,1,competed,,Артем Сологуб,,,,,,,,,110,115,120,120,,,,
+Open,M,110,Evgeniy,Ovchinnikov,,RU,105.1,,95,2,competed,,Евгений Овчинников,,,,,,,,,85,95,100x,95,,,,
+Open,M,110,Denis,Khaustov,,RU,87,,92.5,3,competed,,Денис Хаустов,,,,,,,,,85,92.5,95x,92.5,,,,
+Open,M,110,Dmitriy,Eremkin,,RU,100.1,,90,4,competed,,Дмитрий Ерёмкин,,,,,,,,,85,90,97.5x,90,,,,

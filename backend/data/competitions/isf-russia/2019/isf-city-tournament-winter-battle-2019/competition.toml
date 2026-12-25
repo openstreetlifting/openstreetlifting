@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-khabarovsk-city-tournament-winter-battle/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "City Tournament \"Winter BATTLE\""
+start_date = "2019-02-03"
+city = "Khabarovsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

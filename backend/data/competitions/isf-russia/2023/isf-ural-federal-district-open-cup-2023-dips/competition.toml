@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/pt-1504/",
+    "PowerTable full protocol, competition 1504 (powertable.ru)",
+]
+
+[competition]
+name = "Ural Federal District Open Cup"
+start_date = "2023-05-20"
+city = "Tyumen"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

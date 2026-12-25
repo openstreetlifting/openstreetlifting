@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2021-tuymazy-bashkortostan-open-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Bashkortostan Open Championship"
+start_date = "2021-02-21"
+city = "Tuymazy"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

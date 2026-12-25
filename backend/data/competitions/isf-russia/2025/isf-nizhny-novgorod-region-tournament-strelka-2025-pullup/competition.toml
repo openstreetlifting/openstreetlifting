@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/pt-3484/",
+    "PowerTable final protocol, competition 3484 (powertable.ru)",
+]
+
+[competition]
+name = "Nizhny Novgorod Region Tournament \"Strelka\""
+start_date = "2025-02-23"
+city = "Nizhny Novgorod"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

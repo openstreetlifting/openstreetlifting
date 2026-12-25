@@ -1,0 +1,9 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,56,Nikita,Vyatkin,,RU,55.3,,55,1,competed,,Никита Вяткин,,,,,55x,55x,55,55,,,,,,,,
+Juniors,M,56,Andrey,Kataev,,RU,54.5,,52.5,2,competed,,Андрей Катаев,,,,,50,52.5,57.5x,52.5,,,,,,,,
+Masters,M,82.5,Oleg,Mulloyarov,,RU,75.8,,55,1,competed,,Олег Муллояров,,,,,47.5,52.5,55,55,,,,,,,,
+Masters,M,82.5,Ruslan,Khusainov,2,RU,79.1,,35,2,competed,,Руслан Хусаинов,,,,,35x,35x,35,35,,,,,,,,
+Open,M,75,Mikhail,Chirkov,,RU,70.1,,67.5,1,competed,,Михаил Чирков,,,,,62.5x,67.5,70x,67.5,,,,,,,,
+Open,M,75,Maksim,Abzalov,,RU,73,,55,2,competed,,Максим Абзалов,,,,,45,55,65x,55,,,,,,,,
+Sub-Juniors,M,52,Saveliy,Chereponyants,,RU,25.9,,7.5,1,competed,,Савелий Черепонянц,,,,,7.5,8.75x,8.75x,7.5,,,,,,,,
+Sub-Juniors,M,52,Georgiy,Chereponyants,,RU,49.3,,7.5,2,competed,,Георгий Черепонянц,,,,,7.5x,7.5,12.5x,7.5,,,,,,,,

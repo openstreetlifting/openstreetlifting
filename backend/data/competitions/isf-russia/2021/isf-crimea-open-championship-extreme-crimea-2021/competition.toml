@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2021-cape-tarkhankut-crimea-open-championship-extreme-crimea-in-streetlifting-and-/",
+    "ISF paper protocol (scan), ISF archive",
+]
+
+[competition]
+name = "Crimea Open Championship \"Extreme Crimea\" in Streetlifting and Workout"
+start_date = "2021-07-17"
+end_date = "2021-07-19"
+city = "Cape Tarkhankut"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2021-tver-region-open-classic-streetlifting-cup-two-lift/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Tver Region Open Classic Streetlifting Cup (Two-Lift)"
+start_date = "2021-08-21"
+city = "Tver"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

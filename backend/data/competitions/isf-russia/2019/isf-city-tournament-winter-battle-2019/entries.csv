@@ -1,0 +1,12 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Dmitriy,Danileyko,,RU,72.4,,140.5,1,competed,,Дмитрий Данилейко,,,,,55,60,60,60,70,80.5,,80.5,,,,
+Masters,M,90,Aleksandr,Danilov,,RU,86.8,,65,1,competed,,Александр Данилов,,,,,10,20,25x,20,25,35,45,45,,,,
+Open,M,75,Aleksey,Malinovskiy,,RU,74.6,,160,1,competed,,Алексей Малиновский,,,,,70,77.5,,77.5,70,82.5,,82.5,,,,
+Open,M,75,Egor,Sinenkov,,RU,74.6,,110,2,competed,,Егор Синенков,,,,,32,50,72.5x,50,40,40,60,60,,,,
+Open,M,90,Konstantin,Timofeev,,RU,86.2,,130,1,competed,,Константин Тимофеев,,,,,40,45,47.5x,45,75,85,90x,85,,,,
+Sub-Juniors,M,56,Anton,Brika,,RU,55.1,,81,1,competed,,Антон Брика,,,,,40,40,42.5x,40,40,41,41,41,,,,
+Sub-Juniors,M,60,Aleksandr,Romanko,,RU,58.8,,75,1,competed,,Александр Романко,,,,,30,30,35,35,25,40,50x,40,,,,
+Sub-Juniors,M,67.5,Sergey,Dibrov,,RU,66.3,,100,1,competed,,Сергей Дибров,,,,,35,42.5,50x,42.5,50,50,57.5,57.5,,,,
+Sub-Juniors,M,67.5,Danil,Kordyukov,,RU,67.2,,90,2,competed,,Данил Кордюков,,,,,30,40,45x,40,35,45,50,50,,,,
+Sub-Juniors,M,67.5,Rodion,Dovgalev,,RU,62.1,,55,3,competed,,Родион Довгалев,,,,,12,20,30x,20,20,35,40x,35,,,,
+Sub-Juniors,M,75,Danil,Borisenko,,RU,71,,85,1,competed,,Данил Борисенко,,,,,16,30,45,45,25,40,50x,40,,,,

@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-norilsk-city-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Norilsk City Championship"
+start_date = "2019-02-10"
+city = "Norilsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

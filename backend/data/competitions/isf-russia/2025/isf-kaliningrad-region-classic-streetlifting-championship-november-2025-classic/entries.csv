@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Ivan,Bondar,,RU,66.75,,137.5,1,competed,,Иван Бондарь,,,,,50,62.5,70,70,60,65,67.5,67.5,,,,
+Open,F,60,Veronika,Prusova,,RU,60,,35,1,competed,,Вероника Прусова,,,,,12.5,15,17.5,17.5,12.5,15,17.5,17.5,,,,
+Open,M,75,Artem,Yarulin,,RU,69.55,,157.5,1,competed,,Артём Ярулин,,,,,67.5,70,72.5x,70,80,85,87.5,87.5,,,,
+Sub-Juniors,M,67.5,Kirill,Tartasyuk,,RU,63.05,,55,1,competed,,Кирилл Тартасюк,,,,,20,22.5x,22.5x,20,30,35,37.5x,35,,,,

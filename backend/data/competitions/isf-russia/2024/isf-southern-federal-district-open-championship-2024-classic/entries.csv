@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Daniil,Indik,,RU,73.8,,147.5,1,competed,,Даниил Индик,,,,,60,65,67.5,67.5,80,85x,85x,80,,,,
+Open,M,75,Yuriy,Fedosov,,RU,74.5,,192.5,1,competed,,Юрий Федосов,,,,,65,72.5,75,75,105,117.5x,117.5,117.5,,,,
+Open,M,75,Oleg,Terekhov,,RU,73.25,,165,2,competed,,Олег Терехов,,,,,60,67.5,,67.5,75,90,97.5,97.5,,,,
+Open,M,75,Kirill,Egorov,2,RU,75,,140,3,competed,,Кирилл Егоров,,,,,45,50,60,60,70,75,80,80,,,,
+Open,M,82.5,Dmitriy,Didenko,,RU,80,,120,1,competed,,Дмитрий Диденко,,,,,35,40,42.5x,40,60,70,80,80,,,,

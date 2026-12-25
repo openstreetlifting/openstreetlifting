@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/pt-2514/",
+    "PowerTable final protocol, competition 2514 (powertable.ru)",
+]
+
+[competition]
+name = "Kaliningrad Region Classic Streetlifting Championship"
+start_date = "2024-05-04"
+city = "Kaliningrad"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

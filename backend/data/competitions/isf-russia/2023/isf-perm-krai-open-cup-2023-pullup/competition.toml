@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2023-perm-krai-open-cup/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Perm Krai Open Cup"
+start_date = "2023-02-19"
+city = "Perm"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

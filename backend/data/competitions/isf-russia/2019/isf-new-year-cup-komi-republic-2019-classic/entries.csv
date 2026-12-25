@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Daniil,Stepanov,1,RU,73,,140,1,competed,,Даниил Степанов,,,,,55,,,55,70,80,85,85,,,,
+Open,F,48,Alla,Mordvinova,,RU,46.1,,43.5,1,competed,,Алла Мордвинова,,,,,15,16,,16,22.5,25,27.5,27.5,,,,
+Open,F,52,Polina,Chuprova,,RU,50.5,,47.5,1,competed,,Полина Чупрова,,,,,15,20,22.5,22.5,15,20,25,25,,,,
+Open,M,67.5,Dmitriy,Ryabinin,,RU,65.4,,145,1,competed,,Дмитрий Рябинин,,,,,55,60,65,65,70,80,,80,,,,
+Open,M,75,Ilya,Komarovskiy,,RU,75,,132.5,1,competed,,Илья Комаровский,,,,,52.5,,,52.5,70,75,80,80,,,,
+Open,M,75,Aleksey,Kuzmin,,RU,74.9,,125,2,competed,,Алексей Кузьмин,,,,,,45,,45,70,80,,80,,,,
+Sub-Juniors,M,67.5,Egor,Stankevich,,RU,66.5,,135,1,competed,,Егор Станкевич,,,,,50,,60,60,70,75,,75,,,,
+Sub-Juniors,M,75,Aleksandr,Lebedev,1,RU,74.7,,140,1,competed,,Александр Лебедев,,,,,50,55,60,60,75,80,,80,,,,
+Sub-Juniors,M,82.5,Kirill,Kovrov,,RU,77.6,,152.5,1,competed,,Кирилл Ковров,,,,,55,60,62.5,62.5,80,85,90,90,,,,

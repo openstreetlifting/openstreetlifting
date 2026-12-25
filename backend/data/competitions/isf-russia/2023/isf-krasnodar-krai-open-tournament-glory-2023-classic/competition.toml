@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/pt-1228/",
+    "PowerTable final protocol, competition 1228 (powertable.ru)",
+]
+
+[competition]
+name = "Krasnodar Krai Open Tournament \"For the Glory of the Fatherland\""
+start_date = "2023-02-25"
+city = "Krasnodar"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

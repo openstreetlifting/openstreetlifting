@@ -1,0 +1,18 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2020-moscow-central-federal-district-open-individual-and-team-cup/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Central Federal District Open Individual and Team Cup"
+start_date = "2020-10-17"
+end_date = "2020-10-18"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

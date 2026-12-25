@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Dmitriy,Preskornik,,RU,72.5,,55,1,competed,,,Дмитрий Прескорник,,,,,55,65x,65x,55,,,,,,,,
+Open,M,75,Egor,Leonchenko,,RU,72,,70,1,competed,,,Егор Леонченко,,,,,65,70,72.5x,70,,,,,,,,
+Sub-Juniors,M,67.5,Mikhail,Semenov,,RU,65.7,,27.5,1,competed,,,Михаил Семенов,,,,,20,25x,27.5,27.5,,,,,,,,
+Sub-Juniors,M,67.5,Aleksandr,Komissarov,,RU,66.5,,,,disqualified,Bombed the pull-up,bombed,Александр Комиссаров,,,,,55x,60x,60x,,,,,,,,,

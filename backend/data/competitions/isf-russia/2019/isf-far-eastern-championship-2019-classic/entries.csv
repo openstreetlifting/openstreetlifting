@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5+,Sergey,Moiseev,,RU,95.3,,160,1,competed,,Сергей Моисеев,,,,,50,60,65,65,80,90,95,95,,,,
+Juniors,M,67.5+,Aleksandr,Babinov,,RU,88.5,,135,2,competed,,Александр Бабинов,,,,,35x,40,50,50,60,70,85,85,,,,
+Open,M,67.5,Dmitriy,Bobrikov,,RU,65.8,,112.5,1,competed,,Дмитрий Бобриков,,,,,45,52.5,60x,52.5,50,55,60,60,,,,
+Open,M,67.5,Denis,Bobrikov,,RU,66.7,,97.5,2,competed,,Денис Бобриков,,,,,30,35,37.5,37.5,45,55,60,60,,,,
+Open,M,75,Azar,Dzhabiev,1,RU,73.5,,187.5,1,competed,,Азар Джабиев,,,,,70,80,85,85,90,97.5,102.5,102.5,,,,
+Open,M,75,Igor,Kovtun,,RU,74.5,,165,2,competed,,Игорь Ковтун,,,,,65,72.5x,72.5x,65,100,110x,,100,,,,
+Open,M,75+,Artur,Ginatulin,,RU,82,,172.5,1,competed,,Артур Гинатулин,,,,,60,70,75x,70,90,102.5,110x,102.5,,,,
+Open,M,75+,Evgeniy,Yasenchuk,,RU,85,,152.5,2,competed,,Евгений Ясенчук,,,,,75,80,82.5,82.5,70,80x,82.5x,70,,,,
+Sub-Juniors,M,67.5,Svyatoslav,Sereda,,RU,65.7,,140,1,competed,,Святослав Середа,,,,,57.5,62.5x,62.5x,57.5,75x,80x,82.5,82.5,,,,

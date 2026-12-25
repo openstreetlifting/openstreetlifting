@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Maksim,Marinchenko,,RU,69.7,,90,1,competed,,,Максим Маринченко,,,,,,,,,90,92.5x,92.5x,90,,,,
+Juniors,M,75,Maksim,Voloshin,,RU,74.3,,80,2,competed,,,Максим Волошин,,,,,,,,,50,70,80,80,,,,
+Open,M,90,Nikolay,Kurlyuta,,RU,86.1,,95,1,competed,,,Николай Курлюта,,,,,,,,,40,80,95,95,,,,
+Open,M,110,Roman,Zdorov,1,RU,101.5,,,,disqualified,Bombed the dips,bombed,Роман Здоров,,,,,,,,,110x,,,,,,,
+Sub-Juniors,M,67.5,Gor,Petrosyan,,RU,65,,100,1,competed,,,Гор Петросян,,,,,,,,,85,90,100,100,,,,

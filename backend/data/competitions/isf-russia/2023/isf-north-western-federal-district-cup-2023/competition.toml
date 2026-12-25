@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2023-staraya-russa-north-western-federal-district-cup-spring-thunder-3/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "North-Western Federal District Cup \"Spring Thunder 3\""
+start_date = "2023-04-30"
+city = "Staraya Russa"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"
