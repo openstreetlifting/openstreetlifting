@@ -1,0 +1,20 @@
+event = "MPDS"
+sources = [
+    "https://c--24b1695f-4c2b-4aad-b083-f542769d5e96-prod.lovable.cloud/storage/v1/object/public/media/risultati/1797841506786-seheqf.pdf",
+    "https://streetlifting-italia.it/gare-2026",
+]
+
+[competition]
+name = "Finale Nazionale Street 4"
+start_date = "2026-12-18"
+end_date = "2026-12-20"
+city = "Monza"
+venue = "Ironfit"
+country = "IT"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "SLI"
+abbreviation = "SLI"
+country = "IT"
