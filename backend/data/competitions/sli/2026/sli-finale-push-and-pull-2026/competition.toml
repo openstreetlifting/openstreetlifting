@@ -1,0 +1,19 @@
+event = "PD"
+sources = [
+    "https://c--24b1695f-4c2b-4aad-b083-f542769d5e96-prod.lovable.cloud/storage/v1/object/public/media/risultati/1797078002993-5lxdxb.pdf",
+    "https://streetlifting-italia.it/gare-2026",
+]
+
+[competition]
+name = "Finale Nazionale Push & Pull"
+start_date = "2026-12-06"
+city = "Monza"
+venue = "Ironfit"
+country = "IT"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "SLI"
+abbreviation = "SLI"
+country = "IT"
