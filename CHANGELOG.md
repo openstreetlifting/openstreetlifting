@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.97.0](https://github.com/openstreethub/openstreetlifting/compare/v0.96.0...v0.97.0) (2026-12-29)
+
+
+### Features
+
+* **data:** import AJIAL Streetlifting 2026 ([#1197](https://github.com/openstreethub/openstreetlifting/issues/1197)) ([f370fef](https://github.com/openstreethub/openstreetlifting/commit/f370fef6ad7129ceb62dfc25768b261a61956edd))
+
 ## [0.96.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.95.0...v0.96.0) (2026-12-28)
 
 
