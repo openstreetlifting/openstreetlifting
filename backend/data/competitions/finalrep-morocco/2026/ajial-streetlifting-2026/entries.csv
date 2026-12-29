@@ -1,14 +1,14 @@
 Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,BodyweightSource,ReportedRisEdition,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Issam,Achibane,,,72.6,51,235,20,competed,,,reported,2026,17.5x,17.5x,17.5,17.5,55,57.5,60x,57.5,80,90x,90x,80,80x,80,100x,80
+M,Issam,Achibane,,MA,72.6,51,235,20,competed,,,reported,2026,17.5x,17.5x,17.5,17.5,55,57.5,60x,57.5,80,90x,90x,80,80x,80,100x,80
 M,Abdelali,Ait Ihya,,MA,,50.39,,,disqualified,Bombed muscle-ups,bombed,,2026,10x,12.5x,12.5x,,50,55,72.5x,55,70,77.5,95x,77.5,100,120,130x,120
 M,Oussama,Baabouchi,,MA,78.25,85.93,421.25,2,competed,,,recovered,2026,27.5,32.5,35,35,65,72.5,75x,72.5,120,128.75x,128.75,128.75,170,185,197.5x,185
 M,Adam,Bakhous,,MA,61.85,68.35,275,12,competed,,,reported,2026,22.5x,27.5,35x,27.5,55,60,62.5x,60,75x,80x,82.5,82.5,90,105,117.5x,105
 M,Souhaib,Ben,,MA,85.5,79.47,412.5,6,competed,,,reported,2026,25,27.5,30x,27.5,60,65,70x,65,120,125,135x,125,180,195,200x,195
 M,Otmane,Beneskhoune,,MA,80.3,68.06,340,13,competed,,,reported,2026,10,11.25x,17.5,17.5,65,72.5,77.5x,72.5,80x,90,100,100,150,160x,165x,150
 M,Mohamed,Bouhlal,,MA,71.7,84.48,385,3,competed,,,reported,2026,15,20,25x,20,67.5,72.5,75,75,100,110,115x,110,170,180,190x,180
-M,Mohamed,Bouskri,,,58.95,62.93,245,17,competed,,,reported,2026,10x,10,20x,10,45,55x,55x,45,80,90,95x,90,80,100,125x,100
-M,Taha,Elhaiki,,,,48.09,,,disqualified,Bombed muscle-ups,bombed,,2026,10x,10x,10x,,30,31.25,60x,31.25,45,60,70,70,120,130x,130,130
-M,Abdelilah,Essoussi,,,64.65,66.03,275,15,competed,,,reported,2026,15,16.25,25,25,60,70,75x,70,70x,70,90,90,80,90x,90,90
+M,Mohamed,Bouskri,,MA,58.95,62.93,245,17,competed,,,reported,2026,10x,10,20x,10,45,55x,55x,45,80,90,95x,90,80,100,125x,100
+M,Taha,Elhaiki,,MA,,48.09,,,disqualified,Bombed muscle-ups,bombed,,2026,10x,10x,10x,,30,31.25,60x,31.25,45,60,70,70,120,130x,130,130
+M,Abdelilah,Essoussi,,MA,64.65,66.03,275,15,competed,,,reported,2026,15,16.25,25,25,60,70,75x,70,70x,70,90,90,80,90x,90,90
 M,Walid,Fdaouch,,MA,,43.26,,,disqualified,Bombed dips,bombed,,2026,12.5,17.5x,17.5x,12.5,60,65x,65x,60,75x,75x,75x,,140,150x,155x,140
 M,Yassine,Haffou,,MA,86.9,74.05,387.5,9,competed,,,reported,2026,5x,8.75,12.5,12.5,55,60,70,70,85,95,105,105,175,190,200,200
 M,Abdelouahed,Hamid,,MA,,53.48,,,disqualified,Bombed muscle-ups,bombed,,2026,0x,0x,0x,,40,45x,45x,40,60,65,67.5,67.5,150,160,167.5x,160
@@ -18,7 +18,7 @@ M,Aymane,Idrisssi,,MA,84.35,74.72,385,8,competed,,,reported,2026,10x,10,15x,10,8
 M,Hamza,Lali,,MA,86.1,68.63,357.5,11,competed,,,reported,2026,15,17.5,20,20,67.5x,67.5,72.5x,67.5,100,110x,110x,100,160,170,182.5x,170
 M,Saad,Maaroufi,,MA,83.6,75.1,385,7,competed,,,reported,2026,15x,17.5,22.5x,17.5,65,72.5x,75x,65,90,98.75,105,105,185x,197.5,217.5x,197.5
 M,Youssef,Maftah,,MA,80.55,83.39,417.5,4,competed,,,reported,2026,20,22.5,25,25,67.5,72.5,76.25x,72.5,120,125,130,130,170,182.5,190,190
-M,Bachir,Mouafiq,,,67.5,64.53,278.75,16,competed,,,reported,2026,10,15,20x,15,52.5,56.25,60x,56.25,87.5,92.5x,92.5x,87.5,110,120x,120,120
+M,Bachir,Mouafiq,,MA,67.5,64.53,278.75,16,competed,,,reported,2026,10,15,20x,15,52.5,56.25,60x,56.25,87.5,92.5x,92.5x,87.5,110,120x,120,120
 M,Abd El Hamid,Moujahid,,MA,,46.53,,,disqualified,Bombed muscle-ups and pull-ups,bombed,,2026,12.5x,12.5x,12.5x,,60x,65x,65x,,80,82.5x,82.5x,80,155x,155,160x,155
 M,Yassine,Mounaji,,MA,72.55,66.23,305,14,competed,,,reported,2026,10,15,20x,15,45,55x,55x,45,85,95,105x,95,120,135,150,150
 M,Hamza,Ouallal,,MA,,47.14,,,disqualified,Bombed squats,bombed,,2026,25,30,35x,30,65,75,82.5,82.5,100,115,122.5x,115,110x,110x,110x,
@@ -27,7 +27,7 @@ M,Ali,Zamouh,,MA,81.7,60.35,305,19,competed,,,reported,2026,10,15x,15,15,50,60,6
 M,Arvin,Zolfagharian,,IR,67.35,73.06,315,10,competed,,,reported,2026,10,15,18.75,18.75,56.25,65x,65,65,85,90,91.25,91.25,120,135,140,140
 F,Salma,El Kasmi,,MA,,,,,disqualified,Bombed muscle-ups,bombed,,,0x,0x,0x,,12.5,16.25,20,20,15,22.5,27.5x,22.5,95,102.5,107.5x,102.5
 F,Sara,El Ourzadi,,ES,63.6,71.56,200,2,competed,,,reported,2026,0,2.5x,2.5x,0,20,25x,25,25,40x,40x,40,40,125,132.5x,135,135
-F,Aya,Hajjoubi,,,58.15,75.05,203.75,1,competed,,,reported,2026,0,1.25,2.5,2.5,20,25,30,30,35,40,46.25,46.25,115,125x,125,125
+F,Aya,Hajjoubi,,MA,58.15,75.05,203.75,1,competed,,,reported,2026,0,1.25,2.5,2.5,20,25,30,30,35,40,46.25,46.25,115,125x,125,125
 F,Hajar,Mabssoute,,MA,,59.16,,,disqualified,Bombed muscle-ups,bombed,,2026,0x,0x,0x,,15,17.5,20x,17.5,30,35x,40,40,100,105x,105x,100
-F,Kaoutar,Rhfouda,,,,,,,no_show,,,,,,,,,,,,,,,,,,,,
+F,Kaoutar,Rhfouda,,MA,,,,,no_show,,,,,,,,,,,,,,,,,,,,
 F,Nada,Saad,,MA,65.6,65.96,185,3,competed,,,reported,2026,0x,0,1.25x,0,15,22.5,27.5x,22.5,22.5x,25,30,30,120,130,132.5,132.5
