@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Novosibirsk Region Championship \"Siberian Bogatyr\""
+name = 'Novosibirsk Region Championship "Siberian Bogatyr"'
 start_date = "2019-05-04"
 city = "Berdsk"
 country = "RU"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Crimea Open Championship \"Extreme Crimea\" in Streetlifting and Workout"
+name = 'Crimea Open Championship "Extreme Crimea" in Streetlifting and Workout'
 start_date = "2021-07-17"
 end_date = "2021-07-19"
 city = "Cape Tarkhankut"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Street Sports Festival \"Victory JAM\""
+name = 'Street Sports Festival "Victory JAM"'
 start_date = "2017-07-23"
 city = "Tver"
 country = "RU"

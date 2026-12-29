@@ -1,6 +1,6 @@
 Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Juniors,M,67.5,Sergey,Pushkarev,,RU,62.7,,162.5,1,competed,,Сергей Пушкарев,,,,,60,65,70,70,82.5,87.5,92.5,92.5,,,,
 Juniors,M,67.5,Ivan,Pogodaev,,RU,66.2,,157.5,2,competed,,Иван Погодаев,,,,,45,55,60,60,90,95,97.5,97.5,,,,
+Juniors,M,67.5,Sergey,Pushkarev,,RU,62.7,,162.5,1,competed,,Сергей Пушкарев,,,,,60,65,70,70,82.5,87.5,92.5,92.5,,,,
 Juniors,M,67.5,Kirill,Tishevetskiy,,RU,67.5,,100,3,competed,,Кирилл Тишевецкий,,,,,35,40x,40,40,45,50,60,60,,,,
 Juniors,M,82.5,Mikhail,Egorov,,RU,76.4,,180,1,competed,,Михаил Егоров,,,,,55,60,67.5,67.5,90,107.5,112.5,112.5,,,,
 Juniors,M,90,Ratmir,Karkhalava,,,84.4,,152.5,1,competed,,,,,,,50,55,57.5,57.5,85,90,95,95,,,,

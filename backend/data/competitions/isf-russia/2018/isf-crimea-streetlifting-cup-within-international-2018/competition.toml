@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Crimea Streetlifting Cup within the International Youth Festival \"Extreme Crimea\""
+name = 'Crimea Streetlifting Cup within the International Youth Festival "Extreme Crimea"'
 start_date = "2018-07-23"
 end_date = "2018-07-26"
 city = "Olenevka"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "City Tournament \"Winter BATTLE\""
+name = 'City Tournament "Winter BATTLE"'
 start_date = "2019-02-03"
 city = "Khabarovsk"
 country = "RU"
