@@ -2,7 +2,7 @@
 
 If you know Git, you can add or
 correct the archive's files and open a pull request on
-[GitHub](https://github.com/openstreetlifting/openstreetlifting). Otherwise,
+[GitHub](https://github.com/openstreethub/openstreetlifting). Otherwise,
 send me the results through the [contact page](https://openstreetlifting.org/contact).
 
 ## Before you start
@@ -23,7 +23,7 @@ The folder contains two files:
 - `competition.toml`: the competition's name, dates, location and source links.
 - `entries.csv`: the athletes and their results.
 
-See, for example the [FinalRep Worlds 2023 folder on GitHub](https://github.com/openstreetlifting/openstreetlifting/tree/main/backend/data/competitions/finalrep/2023/worlds-2023)
+See, for example the [FinalRep Worlds 2023 folder on GitHub](https://github.com/openstreethub/openstreetlifting/tree/main/backend/data/competitions/finalrep/2023/worlds-2023)
 
 ### Validate it locally
 
@@ -32,7 +32,7 @@ Refer to Github readme instructions to start the project locally and import the 
 ### Open a pull request
 
 Open a pull request in the
-[project repository](https://github.com/openstreetlifting/openstreetlifting).
+[project repository](https://github.com/openstreethub/openstreetlifting).
 
 ## Correcting results that are already published
 
@@ -64,5 +64,5 @@ Before submitting files, check that:
 
 If you get stuck, email
 [contact@openstreetlifting.org](mailto:contact@openstreetlifting.org) or open a
-[GitHub issue](https://github.com/openstreetlifting/openstreetlifting/issues)
+[GitHub issue](https://github.com/openstreethub/openstreetlifting/issues)
 with your question and source.

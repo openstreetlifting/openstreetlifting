@@ -69,7 +69,7 @@ jobs:
           context: backend
           push: true
           platforms: linux/amd64
-          tags: ${{ env.REGISTRY }}/openstreetlifting/backend:${{ needs.changes.outputs.sha_tag }}
+          tags: ${{ env.REGISTRY }}/openstreethub/backend:${{ needs.changes.outputs.sha_tag }}
           cache-from: type=gha,scope=backend
           cache-to: type=gha,scope=backend,mode=max
           build-args: BIN=osl_api
@@ -92,7 +92,7 @@ jobs:
           context: backend
           push: true
           platforms: linux/amd64
-          tags: ${{ env.REGISTRY }}/openstreetlifting/importer:${{ needs.changes.outputs.sha_tag }}
+          tags: ${{ env.REGISTRY }}/openstreethub/importer:${{ needs.changes.outputs.sha_tag }}
           cache-from: type=gha,scope=importer
           cache-to: type=gha,scope=importer,mode=max
           build-args: BIN=import
@@ -115,7 +115,7 @@ jobs:
           context: frontend
           push: true
           platforms: linux/amd64
-          tags: ${{ env.REGISTRY }}/openstreetlifting/frontend:${{ needs.changes.outputs.sha_tag }}
+          tags: ${{ env.REGISTRY }}/openstreethub/frontend:${{ needs.changes.outputs.sha_tag }}
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,scope=frontend,mode=max
           build-args: |

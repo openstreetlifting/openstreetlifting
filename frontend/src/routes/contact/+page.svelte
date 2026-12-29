@@ -59,7 +59,7 @@
   <ul class="divide-y divide-stroke border-y border-stroke">
     <li>
       <a
-        href="https://github.com/openstreetlifting/openstreetlifting"
+        href="https://github.com/openstreethub/openstreetlifting"
         target="_blank"
         rel="noopener noreferrer"
         class={rowClass}

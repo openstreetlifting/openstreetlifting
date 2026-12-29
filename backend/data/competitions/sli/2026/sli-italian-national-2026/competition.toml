@@ -3,7 +3,7 @@ sources = [
     "FinalRep app",
     "https://final-rep.com/event-calendar/",
     "Streetlifting Italia, Italia Open 2025 men's results PDF",
-    "https://github.com/openstreetlifting/openstreetlifting/issues/535",
+    "https://github.com/openstreethub/openstreetlifting/issues/535",
 ]
 
 [competition]

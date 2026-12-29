@@ -7,7 +7,7 @@ telemetry:
   traceSampleRatio: "1.0"
 frontend:
   image:
-    repository: ghcr.io/openstreetlifting/frontend
+    repository: ghcr.io/openstreethub/frontend
     tag: ""
     pullPolicy: IfNotPresent
   replicaCount: 1
@@ -28,7 +28,7 @@ frontend:
       memory: 512Mi
 backend:
   image:
-    repository: ghcr.io/openstreetlifting/backend
+    repository: ghcr.io/openstreethub/backend
     tag: ""
     pullPolicy: IfNotPresent
   replicaCount: 1
@@ -62,7 +62,7 @@ backend:
     encryptedData: {}
 importer:
   image:
-    repository: ghcr.io/openstreetlifting/importer
+    repository: ghcr.io/openstreethub/importer
     tag: ""
     pullPolicy: IfNotPresent
   args: ["competitions", "./data/competitions", "--prune"]

@@ -98,9 +98,9 @@ jobs:
         run: |
           retag() {
             docker buildx imagetools create \
-              -t "${{ env.REGISTRY }}/openstreetlifting/$1:$SEMVER" \
-              -t "${{ env.REGISTRY }}/openstreetlifting/$1:latest" \
-              "${{ env.REGISTRY }}/openstreetlifting/$1:$2"
+              -t "${{ env.REGISTRY }}/openstreethub/$1:$SEMVER" \
+              -t "${{ env.REGISTRY }}/openstreethub/$1:latest" \
+              "${{ env.REGISTRY }}/openstreethub/$1:$2"
           }
           retag frontend "${{ steps.tags.outputs.frontend_sha }}"
           retag backend "${{ steps.tags.outputs.backend_sha }}"
@@ -142,4 +142,4 @@ jobs:
           helm package charts/ --destination dist/
           helm push \
             "dist/openstreetlifting-${{ steps.tags.outputs.semver }}.tgz" \
-            oci://${{ env.REGISTRY }}/openstreetlifting/charts
+            oci://${{ env.REGISTRY }}/openstreethub/charts

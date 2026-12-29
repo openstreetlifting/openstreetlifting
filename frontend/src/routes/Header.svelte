@@ -196,7 +196,7 @@
         <div class="flex items-center gap-2"><LanguagePicker /><WeightUnitPicker /></div>
         <div class="flex items-center gap-1 lg:gap-3">
           <a
-            href="https://github.com/openstreetlifting/openstreetlifting"
+            href="https://github.com/openstreethub/openstreetlifting"
             target="_blank"
             rel="noopener noreferrer"
             class={SOCIAL}
