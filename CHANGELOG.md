@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.96.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.95.0...v0.96.0) (2026-12-28)
+
+
+### Features
+
+* **data:** import SLI Finale Nazionale Push & Pull 2026 ([#1195](https://github.com/openstreetlifting/openstreetlifting/issues/1195)) ([8757a79](https://github.com/openstreetlifting/openstreetlifting/commit/8757a7912d3f1fb99ecad6af9985048caa451bcf))
+* **data:** import SLI Finale Nazionale Street 4 2026 ([#1196](https://github.com/openstreetlifting/openstreetlifting/issues/1196)) ([a7f4475](https://github.com/openstreetlifting/openstreetlifting/commit/a7f447525327bf10f371f06ddd75b358c882faaa))
+
+
+### Bug Fixes
+
+* **deps:** update frontend dependencies ([#1193](https://github.com/openstreetlifting/openstreetlifting/issues/1193)) ([1ad085d](https://github.com/openstreetlifting/openstreetlifting/commit/1ad085d746d1fa4fa39fbcb20850e112ceea515a))
+
 ## [0.95.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.94.2...v0.95.0) (2026-12-24)
 
 
