@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.97.1](https://github.com/openstreethub/openstreetlifting/compare/v0.97.0...v0.97.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* rename GitHub organization to openstreethub ([ba81d29](https://github.com/openstreethub/openstreetlifting/commit/ba81d294ebaeb866eb5ce3fb473e8e7ce57e8853))
+
 ## [0.97.0](https://github.com/openstreethub/openstreetlifting/compare/v0.96.0...v0.97.0) (2026-12-29)
 
 
