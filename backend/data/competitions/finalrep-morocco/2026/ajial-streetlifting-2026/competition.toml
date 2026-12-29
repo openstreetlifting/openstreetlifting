@@ -1,0 +1,16 @@
+event = "MPDS"
+sources = ["FinalRep app"]
+
+[competition]
+name = "AJIAL Streetlifting"
+start_date = "2026-12-26"
+city = "Bouskoura"
+venue = "UNIFIT Bouskoura"
+region = "Casablanca-Settat"
+country = "MA"
+status = "completed"
+rank_by = "ris"
+
+[federation]
+name = "FinalRep Morocco"
+country = "MA"
