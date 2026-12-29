@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.97.2](https://github.com/openstreethub/openstreetlifting/compare/v0.97.1...v0.97.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **data:** set missing AJIAL Streetlifting 2026 countries to Morocco ([bf055f4](https://github.com/openstreethub/openstreetlifting/commit/bf055f4f5a69612df55881e587111869169b61f0))
+
 ## [0.97.1](https://github.com/openstreethub/openstreetlifting/compare/v0.97.0...v0.97.1) (2026-12-29)
 
 
