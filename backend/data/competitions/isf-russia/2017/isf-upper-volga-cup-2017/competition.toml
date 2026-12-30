@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2017-tver-upper-volga-cup/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Upper Volga Cup"
+start_date = "2017-04-29"
+city = "Tver"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

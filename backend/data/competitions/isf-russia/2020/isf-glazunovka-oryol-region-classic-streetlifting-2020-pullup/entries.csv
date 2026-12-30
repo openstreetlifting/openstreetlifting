@@ -1,3 +1,12 @@
-Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,75,Maksim,Pogrebnoy,,RU,69.2,,42.5,1,competed,,,Максим Погребной,,,,,30,40,42.5,42.5,,,,,,,,
-M,100,Dmitriy,Bazov,,RU,90.7,,,,disqualified,Bombed the pull-up,bombed,Дмитрий Базов,,,,,15x,15x,15x,,,,,,,,,
+Division,Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,Nikolay,Aldobaev,,RU,66.5,,47.5,5,competed,,,Николай Алдобаев,,,,,30,40,47.5,47.5,,,,,,,,
+Open,M,Sergey,Bulatov,2,RU,85.6,,37.5,6,competed,,,Сергей Булатов,,,,,25,30,37.5,37.5,,,,,,,,
+Open,M,Egor,Chernyy,,RU,68.7,,50,4,competed,,,Егор Черный,,,,,40x,40,50,50,,,,,,,,
+Open,M,Aleksandr,Sobolev,,RU,72,,55,3,competed,,,Александр Соболев,,,,,50,55,57.5x,55,,,,,,,,
+Open,M,Artem,Soldatov,,RU,73.1,,70,1,competed,,,Артем Солдатов,,,,,60,70,76.25x,70,,,,,,,,
+Open,M,Andrey,Valter,,RU,57.5,,62.5,2,competed,,,Андрей Вальтер,,,,,40,55,62.5,62.5,,,,,,,,
+Sub-Juniors,M,Dmitriy,Bazov,,RU,90.7,,,,disqualified,Bombed the pull-up,bombed,Дмитрий Базов,,,,,15x,15x,15x,,,,,,,,,
+Sub-Juniors,M,Sergey,Bulatov,1,RU,64,,30,2,competed,,,Сергей Булатов,,,,,20,25,30,30,,,,,,,,
+Sub-Juniors,M,Daniil,Golovkin,,RU,65,,30,3,competed,,,Даниил Головкин,,,,,20,30,42.5x,30,,,,,,,,
+Sub-Juniors,M,Aleksey,Kharlanov,,RU,44,,15,4,competed,,,Алексей Харланов,,,,,20x,20x,15,15,,,,,,,,
+Sub-Juniors,M,Maksim,Pogrebnoy,,RU,69.2,,42.5,1,competed,,,Максим Погребной,,,,,30,40,42.5,42.5,,,,,,,,

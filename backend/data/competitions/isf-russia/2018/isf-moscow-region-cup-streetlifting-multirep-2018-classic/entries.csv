@@ -1,0 +1,13 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,85,Nikolay,Lukyanov,,RU,70.5,,82.5,3,competed,,Николай Лукьянов,,,,,,,,25,,,,57.5,,,,
+Juniors,M,85,Nikita,Subbotin,,RU,84.8,,110,1,competed,,Никита Субботин,,,,,,,,45,,,,65,,,,
+Juniors,M,85,Danil,Yusupov,,RU,52,,90,2,competed,,Данил Юсупов,,,,,,,,40,,,,50,,,,
+Masters,M,95,Aleksandr,Mozharov,,RU,83,,75,1,competed,,Александр Можаров,,,,,,,,30,,,,45,,,,
+Open,M,75,Nikita,Chebotarev,,RU,68.2,,170,1,competed,,Никита Чеботарев,,,,,,,,70,,,,100,,,,
+Open,M,75,Filipp,Savostin,,RU,74.6,,140,2,competed,,Филипп Савостин,,,,,,,,60,,,,80,,,,
+Open,M,75,Aleksandr,Tebin,,RU,74.5,,115,3,competed,,Александр Тебин,,,,,,,,50,,,,65,,,,
+Open,M,95,Yuriy,Bondarenko,,RU,85.7,,172.5,1,competed,,Юрий Бондаренко,,,,,,,,62.5,,,,110,,,,
+Open,M,95,Evgeniy,Khamlov,,RU,82,,155,3,competed,,Евгений Хамлов,,,,,,,,70,,,,85,,,,
+Open,M,95,Artur,Khorev,,RU,78.7,,170,2,competed,,Артур Хорев,,,,,,,,60,,,,110,,,,
+Sub-Juniors,M,55,Kirill,Gryaznov,,RU,37.8,,22.5,1,competed,,Кирилл Грязнов,,,,,,,,10,,,,12.5,,,,
+Sub-Juniors,M,55,Egor,Simonov,,RU,34,,17.5,2,competed,,Егор Симонов,,,,,,,,7.5,,,,10,,,,

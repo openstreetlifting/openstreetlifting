@@ -2,6 +2,7 @@ event = "PD"
 sources = [
     "https://streetlifting.pro/en/results/isf-rus-cup-2020/",
     "ISF official protocol (Excel), ISF archive",
+    "ISF paper protocol (scan), ISF archive",
 ]
 
 [competition]

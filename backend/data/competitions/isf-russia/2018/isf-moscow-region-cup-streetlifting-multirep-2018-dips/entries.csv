@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,,Maksim,Baranov,,RU,72,,95,1,competed,,Максим Баранов,,,,,,,,,85,95,105x,95,,,,
+Juniors,M,,Aleksey,Surov,,RU,88,,57.5,2,competed,,Алексей Суров,,,,,,,,,40,50,57.5,57.5,,,,
+Sub-Juniors,M,55,Maksim,Chepelinskiy,,RU,48.5,,10,3,competed,,Максим Чепелинский,,,,,,,,,5,7.5,10,10,,,,
+Sub-Juniors,M,55,Konstantin,Lyasek,,RU,55,,27.5,2,competed,,Константин Лясек,,,,,,,,,20,25,27.5,27.5,,,,
+Sub-Juniors,M,55,Kirill,Simonov,,RU,53.5,,30,1,competed,,Кирилл Симонов,,,,,,,,,22.5,27.5,30,30,,,,

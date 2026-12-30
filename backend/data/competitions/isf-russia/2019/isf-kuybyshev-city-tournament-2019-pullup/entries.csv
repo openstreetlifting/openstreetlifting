@@ -1,4 +1,12 @@
 Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,65,Valeriy,Kishchenko,,RU,59,,60,1,competed,,Валерий Кищенко,,,,,50,55,60,60,,,,,,,,
+Open,M,75,Sergey,Afanasev,,RU,74,,42.5,2,competed,,Сергей Афанасьев,,,,,40,42.5,50x,42.5,,,,,,,,
+Open,M,75,Pavel,Putenev,,RU,69,,75,1,competed,,Павел Путенёв,,,,,67.5,71.25,75,75,,,,,,,,
+Open,M,85,Artem,Berezhnoy,,RU,82,,65,1,competed,,Артём Бережной,,,,,50,65,80x,65,,,,,,,,
+Open,M,85,Vitaliy,Vasilev,,RU,79.5,,45,2,competed,,Виталий Васильев,,,,,40,45,50x,45,,,,,,,,
 Open,F,45,Gulnara,Ilyazova,,RU,44,,12.5,1,competed,,Гульнара Ильязова,,,,,12.5,15x,15x,12.5,,,,,,,,
 Sub-Juniors,M,65,Vyacheslav,Bashkov,,RU,56.5,,42.5,1,competed,,Вячеслав Башков,,,,,37.5,40,42.5,42.5,,,,,,,,
 Sub-Juniors,M,65,Dmitriy,Belousov,,RU,58,,35,2,competed,,Дмитрий Белоусов,,,,,35x,35,40x,35,,,,,,,,
+Sub-Juniors,M,75,Artur,Antrashitov,1,RU,75,,30,3,competed,,Артур Антрашитов,,,,,20,25,30,30,,,,,,,,
+Sub-Juniors,M,75,Sergey,Bashkov,,RU,66,,47.5,1,competed,,Сергей Башков,,,,,40,45,47.5,47.5,,,,,,,,
+Sub-Juniors,M,75,Aleksey,Sidoryuk,,RU,72.8,,45,2,competed,,Алексей Сидорюк,,,,,25,35,45,45,,,,,,,,

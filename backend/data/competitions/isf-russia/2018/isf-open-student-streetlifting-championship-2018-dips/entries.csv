@@ -1,0 +1,10 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,,Ilya,Arkhipkin,,RU,60.9,,67.5,8,competed,,Илья Архипкин,,,,,,,,,60,67.5,75x,67.5,,,,
+M,,Evgeniy,Bugaev,,RU,74.9,,85,6,competed,,Евгений Бугаев,,,,,,,,,65,80,85,85,,,,
+M,,Aleksandr,Galitskiy,,RU,67.5,,85,4,competed,,Александр Галицкий,,,,,,,,,70,75,85,85,,,,
+M,,Grigoriy,Mankovskiy,,RU,79,,105,1,competed,,Григорий Маньковский,,,,,,,,,90,105,115x,105,,,,
+M,,Viktor,Mironov,,RU,69.5,,77.5,7,competed,,Виктор Миронов,,,,,,,,,70,72.5,77.5,77.5,,,,
+M,,Andrey,Petrov,,RU,81.8,,85,5,competed,,Андрей Петров,,,,,,,,,65,75,85,85,,,,
+M,,Ivan,Solovev,,RU,70.7,,87.5,3,competed,,Иван Соловьев,,,,,,,,,80,87.5x,87.5,87.5,,,,
+M,,Vladimir,Svetlov-Ilin,,RU,74.9,,100,2,competed,,Владимир Светлов-Ильин,,,,,,,,,90,95,100,100,,,,
+F,60,Svetlana,Popova,,RU,56.6,,35.5,1,competed,,Светлана Попова,,,,,,,,,30,35,35.5,35.5,,,,

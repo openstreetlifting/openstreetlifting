@@ -1,3 +1,7 @@
-Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Juniors,M,90,Igor,Ignatenko,,RU,89.7,,90,1,competed,,,Игорь Игнатенко,,,,,,,,,90,,,90,,,,
-Sub-Juniors,M,82.5,Arsen,Fazimemetov,,RU,77.7,,,,disqualified,Bombed the dips,bombed,Арсен Фазимеметов,,,,,,,,,67.5x,,,,,,,
+Division,Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,Igor,Ignatenko,,RU,89.7,,90,1,competed,,,Игорь Игнатенко,,,,,,,,,90,,,90,,,,
+Juniors,M,Mikhail,Sharonov,,RU,77.8,,80,2,competed,,,Михаил Шаронов,,,,,,,,,70,75,80,80,,,,
+Sub-Juniors,M,Arsen,Fazimemetov,,RU,77.7,,,,disqualified,Bombed the dips,bombed,Арсен Фазимеметов,,,,,,,,,67.5x,72x,,,,,,
+Sub-Juniors,M,Emil,Fizlov,2,RU,53.2,,55,3,competed,,,Эмиль Физлов,,,,,,,,,55,,,55,,,,
+Sub-Juniors,M,Vladislav,Nagornyy,,RU,66.1,,85,1,competed,,,Владислав Нагорный,,,,,,,,,72.5,77.5,85,85,,,,
+Sub-Juniors,M,Aleksey,Zelenskiy,,RU,71,,85,2,competed,,,Алексей Зеленский,,,,,,,,,80,85,90x,85,,,,

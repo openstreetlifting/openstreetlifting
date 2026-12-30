@@ -1,6 +1,7 @@
 Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
 Juniors,M,67.5,Ivan,Kozhin,,RU,65.45,,75,1,competed,,,Иван Кожин,,,,,,,,,75,80x,80x,75,,,,
 Juniors,M,67.5,Timofey,Podoprosvetov,,RU,65.55,,75,2,competed,,,Тимофей Подопросветов,,,,,,,,,65,75,82.5x,75,,,,
+Juniors,M,75,Andrey,Zaytsev,1,RU,72.5,,80,1,competed,,,Андрей Зайцев,,,,,,,,,75x,75,80,80,,,,
 Juniors,M,82.5,Sergey,Matveev,,RU,78.6,,85,1,competed,,,Сергей Матвеев,,,,,,,,,70,80,85,85,,,,
 Juniors,M,82.5,Andrey,Tsapenko,,RU,78.05,,,,disqualified,Bombed the dips,bombed,Андрей Цапенко,,,,,,,,,90x,90x,90x,,,,,
 Open,M,82.5,Roman,Demskiy,,RU,78.5,,75,3,competed,,,Роман Демский,,,,,,,,,55,65,75,75,,,,

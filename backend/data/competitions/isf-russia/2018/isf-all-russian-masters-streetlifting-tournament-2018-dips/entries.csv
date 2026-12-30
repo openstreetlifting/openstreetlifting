@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,,Dmitriy,Gagauz,,RU,78.6,,95,1,competed,,Дмитрий Гагауз,,,,,,,,,80,87.5,95,95,,,,
+Juniors,M,,Ignat,Staselko,,RU,72,,75,2,competed,,Игнат Стаселько,,,,,,,,,65,75,80x,75,,,,
+Masters M1,M,82.5,Aleksandr,Chebotaev,,RU,80.6,,80,1,competed,,Александр Чеботаев,,,,,,,,,65,75,80,80,,,,
+Masters M1,M,82.5,Vladimir,Derzanov,,RU,76.5,,60,2,competed,,Владимир Дерзанов,,,,,,,,,40,55,60,60,,,,
+Sub-Juniors,M,,Danila,Kozulin,,RU,61.7,,60,1,competed,,Данила Козулин,,,,,,,,,47.5,55,60,60,,,,
+Sub-Juniors,M,,Nikita,Kulikov,,RU,61.7,,30,5,competed,,Никита Куликов,,,,,,,,,20,25,30,30,,,,
+Sub-Juniors,M,,Konstantin,Lyasek,,RU,54.8,,40,3,competed,,Константин Лясек,,,,,,,,,30,35,40,40,,,,
+Sub-Juniors,M,,Kirill,Makarov,1,RU,59.4,,40,4,competed,,Кирилл Макаров,,,,,,,,,30,35,40,40,,,,
+Sub-Juniors,M,,Vladimir,Sabitov,,RU,61.5,,45,2,competed,,Владимир Сабитов,,,,,,,,,35,40,45,45,,,,

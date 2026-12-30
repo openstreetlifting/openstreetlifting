@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,95,Daniil,Chamanskiy,,RU,80,,70,1,competed,,Даниил Чаманский,,,,,60,70,80x,70,,,,,,,,
+Open,M,95+,Pavel,Kupriyanov,,RU,100,,70,1,competed,,Павел Куприянов,,,,,60,70,80x,70,,,,,,,,
+Sub-Juniors,M,55,Konstantin,Lyasek,,RU,55,,12.5,2,competed,,Константин Лясек,,,,,7.5,10,12.5,12.5,,,,,,,,
+Sub-Juniors,M,55,Kirill,Simonov,,RU,53.5,,17.5,1,competed,,Кирилл Симонов,,,,,12.5,15,17.5,17.5,,,,,,,,
+Sub-Juniors,F,55,Daniela,Kucher,,RU,52,,12.5,1,competed,,Даниэла Кучер,,,,,5,7.5,12.5,12.5,,,,,,,,

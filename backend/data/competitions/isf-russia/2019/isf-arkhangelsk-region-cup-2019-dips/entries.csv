@@ -1,3 +1,14 @@
-Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,110+,Evgeniy,Dudorov,,RU,117.1,,120,1,competed,,Евгений Дудоров,,,,,,,,,100,115,120,120,,,,
-F,56,Elena,Barabanova,,RU,55.5,,25,1,competed,,Елена Барабанова,,,,,,,,,15,25,32.5x,25,,,,
+Division,Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,Antoniy,Emke,,RU,81.9,,75,1,competed,,Антоний Эмке,,,,,,,,,70,75,77.5x,75,,,,
+Juniors,M,Egor,Frolov,,RU,69.4,,55,4,competed,,Егор Фролов,,,,,,,,,45,55x,55,55,,,,
+Juniors,M,Andrey,Kanev,,RU,72.5,,55,5,competed,,Андрей Канев,,,,,,,,,45,50x,55,55,,,,
+Juniors,M,Dmitriy,Listov,,RU,85.4,,65,3,competed,,Дмитрий Листов,,,,,,,,,55,60,65,65,,,,
+Juniors,M,Valentin,Novik,,RU,86.1,,72.5,2,competed,,Валентин Новик,,,,,,,,,62.5,70,72.5,72.5,,,,
+Juniors,M,Sergey,Skripnikov,,RU,80.6,,40,6,competed,,Сергей Скрипников,,,,,,,,,35,40,50x,40,,,,
+Juniors,F,Mvamba Mulenga,Fillip,,RU,60.4,,47.5,1,competed,,Мвамба Муленга Филлип,,,,,,,,,37.5,42.5,47.5,47.5,,,,
+Open,M,Anton,Aliev,,RU,64.2,,75,2,competed,,Антон Алиев,,,,,,,,,65,75x,75,75,,,,
+Open,M,Roman,Anyanov,,RU,74.7,,50,4,competed,,Роман Анянов,,,,,,,,,42.5,50,60x,50,,,,
+Open,M,Chingiz,Bagirov,,RU,74.7,,70,3,competed,,Чингиз Багиров,,,,,,,,,60,65,70,70,,,,
+Open,M,Evgeniy,Dudorov,,RU,117.1,,120,1,competed,,Евгений Дудоров,,,,,,,,,100,115,120,120,,,,
+Open,F,Elena,Barabanova,,RU,55.5,,25,1,competed,,Елена Барабанова,,,,,,,,,15,25,32.5x,25,,,,
+Open,F,Elena,Goruleva,,RU,64,,18,2,competed,,Елена Горулева,,,,,,,,,13,16,18,18,,,,

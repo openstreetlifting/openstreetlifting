@@ -1,4 +1,8 @@
 Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,70,Vladimir,Esayan,1,RU,,,140,1,competed,,,Владимир Есаян,,,,,50,52.5,60,60,70,75,80,80,,,,
+Open,M,70,Bekzod,Ismailov,,RU,,,67.5,4,competed,,,Бекзод Исмаилов,,,,,25,27.5,30,30,30,35,37.5,37.5,,,,
+Open,M,70,Maksim,Prokshin,,RU,,,132.5,2,competed,,,Максим Прокшин,,,,,35,45,50,50,65,75,82.5,82.5,,,,
+Open,M,70,Stanislav,Zverev,1,RU,,,82.5,3,competed,,,Станислав Зверев,,,,,30,32.5,65x,32.5,30,50,82.5x,50,,,,
 Open,M,90,Roman,Andreev,,RU,,,,,disqualified,Bombed the pull-up and the dips,bombed,Роман Андреев,,,,,,,80x,,95x,95x,,,,,,
 Open,M,90,Igor,Kervalidze,,RU,,,155,2,competed,,,Игорь Кервалидзе,,,,,75,77.5x,77.5x,75,65,70,80,80,,,,
 Open,M,90,Obidzhon,Mamatov,,RU,,,80,3,competed,,,Обиджон Маматов,,,,,30,40x,40x,30,30,40,50,50,,,,

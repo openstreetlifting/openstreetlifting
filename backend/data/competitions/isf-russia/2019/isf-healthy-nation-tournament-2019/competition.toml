@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-nizhny-novgorod-healthy-nation-2019-tournament/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = '"Healthy Nation " Tournament'
+start_date = "2019-08-31"
+city = "Nizhny Novgorod"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,18 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2018-vologda-all-russian-masters-streetlifting-tournament-russian-north/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = 'All-Russian Masters Streetlifting Tournament "Russian North"'
+start_date = "2018-12-21"
+end_date = "2018-12-23"
+city = "Vologda"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

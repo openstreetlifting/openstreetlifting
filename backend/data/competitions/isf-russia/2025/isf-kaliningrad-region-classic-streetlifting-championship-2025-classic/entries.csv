@@ -1,4 +1,10 @@
 Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Open,M,75,Egor,Pavlov,,RU,73.15,,,,disqualified,Bombed the pull-up,bombed,Егор Павлов,,,,,40x,45x,45x,,45,65,70x,65,,,,
+Open,M,,Evgeniy,Kharybin,,RU,80.4,,170,2,competed,,,Евгений Харыбин,,,,,60,70,80,80,70,80,90,90,,,,
+Open,M,,Dmitriy,Korostelev,,RU,83.9,,130,3,competed,,,Дмитрий Коростелёв,,,,,55,57.5,60,60,65x,65,70,70,,,,
+Open,M,,Egor,Pavlov,,RU,73.15,,,,disqualified,Bombed the pull-up,bombed,Егор Павлов,,,,,40x,45x,45x,,45,65,70x,65,,,,
+Open,M,,Andrey,Tember,,RU,86.2,,175,1,competed,,,Андрей Тембер,,,,,55,60,65x,60,105,110,115,115,,,,
 Open,F,60,Veronika,Kolesnikova,,RU,60,,30,1,competed,,,Вероника Колесникова,,,,,5,10,12.5,12.5,10,15,17.5,17.5,,,,
 Sub-Juniors,M,52,Ruslan,Sagitov,,RU,50.9,,55,1,competed,,,Руслан Сагитов,,,,,25,30,32.5x,30,25,30x,30x,25,,,,
+Sub-Juniors,M,60,Kirill,Tartasyuk,,RU,59.95,,52.5,1,competed,,,Кирилл Тартасюк,,,,,20,22.5x,22.5,22.5,25x,25,30,30,,,,
+Sub-Juniors,M,75,Yaroslav,Khalimonchuk,,RU,74.8,,50,2,competed,,,Ярослав Халимончук,,,,,15,17.5x,17.5x,15,25,30,35,35,,,,
+Sub-Juniors,M,75,Dmitriy,Loginov,,RU,74.4,,80,1,competed,,,Дмитрий Логинов,,,,,25,30,32.5x,30,45,50x,50,50,,,,

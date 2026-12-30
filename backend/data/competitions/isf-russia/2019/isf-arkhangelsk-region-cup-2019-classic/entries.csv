@@ -1,3 +1,15 @@
-Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,82.5,Nikita,Romanov,,RU,80.1,,187.5,1,competed,,Никита Романов,,,,,77.5,,,77.5,110,,,110,,,,
-F,56,Elena,Barabanova,,RU,55.5,,40,1,competed,,Елена Барабанова,,,,,10,15,,15,15,25,,25,,,,
+Division,Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,Georgiy,Dorozhkin,,RU,84.2,,92.5,5,competed,,Георгий Дорожкин,,,,,30,,,30,60,62.5,,62.5,,,,
+Juniors,M,Antoniy,Emke,,RU,81.9,,135,1,competed,,Антоний Эмке,,,,,55,57.5,60,60,70,75,,75,,,,
+Juniors,M,Andrey,Kanev,,RU,72.5,,105,3,competed,,Андрей Канев,,,,,45,50,,50,45,,55,55,,,,
+Juniors,M,Dmitriy,Listov,,RU,85.4,,102.5,4,competed,,Дмитрий Листов,,,,,30,35,37.5,37.5,55,60,65,65,,,,
+Juniors,M,Valentin,Novik,,RU,86.1,,112.5,2,competed,,Валентин Новик,,,,,35,40,,40,62.5,67.5,72.5,72.5,,,,
+Juniors,M,Sergey,Skripnikov,,RU,80.6,,80,6,competed,,Сергей Скрипников,,,,,30,35,40,40,35,40,,40,,,,
+Juniors,F,Mvamba Mulenga,Fillip,,RU,60.4,,112.5,1,competed,,Мвамба Муленга Филлип,,,,,37.5,42.5,47.5,47.5,65,,,65,,,,
+Open,M,Chingiz,Bagirov,,RU,74.7,,130,3,competed,,Чингиз Багиров,,,,,50,55,60,60,60,65,70,70,,,,
+Open,M,Vyacheslav,Fokin,,RU,72.3,,125,4,competed,,Вячеслав Фокин,,,,,55,,,55,60,65,70,70,,,,
+Open,M,Anton,Lebakov,,RU,73.5,,95,5,competed,,Антон Лебаков,,,,,40,,,40,50,55,,55,,,,
+Open,M,Nikita,Romanov,,RU,80.1,,187.5,1,competed,,Никита Романов,,,,,77.5,,,77.5,110,,,110,,,,
+Open,M,Kuzma,Zhimirikin,,RU,71.1,,132.5,2,competed,,Кузьма Жимирикин,,,,,57.5,62.5,,62.5,70,,,70,,,,
+Open,F,Elena,Barabanova,,RU,55.5,,40,1,competed,,Елена Барабанова,,,,,10,15,,15,15,25,,25,,,,
+Open,F,Elena,Goruleva,,RU,64,,29,2,competed,,Елена Горулева,,,,,8,11,,11,13,16,18,18,,,,

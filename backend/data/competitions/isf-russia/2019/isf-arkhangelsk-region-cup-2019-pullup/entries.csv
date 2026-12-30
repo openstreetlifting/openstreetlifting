@@ -1,4 +1,9 @@
 Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
 Juniors,F,67.5,Mvamba Mulenga,Fillip,,RU,60.4,,47.5,1,competed,,Мвамба Муленга Филлип,,,,,37.5,42.5,47.5,47.5,,,,,,,,
-Open,M,82.5,Nikita,Romanov,,RU,80.1,,77.5,1,competed,,Никита Романов,,,,,77.5,,,77.5,,,,,,,,
-Open,F,56,Elena,Barabanova,,RU,55.5,,15,1,competed,,Елена Барабанова,,,,,10,15,20x,15,,,,,,,,
+Open,M,,Chingiz,Bagirov,,RU,74.7,,60,3,competed,,Чингиз Багиров,,,,,50,55,60,60,,,,,,,,
+Open,M,,Vyacheslav,Fokin,,RU,72.3,,55,4,competed,,Вячеслав Фокин,,,,,55,,,55,,,,,,,,
+Open,M,,Nikita,Romanov,,RU,80.1,,77.5,1,competed,,Никита Романов,,,,,77.5,,,77.5,,,,,,,,
+Open,M,,Kuzma,Zhimirikin,,RU,71.1,,62.5,2,competed,,Кузьма Жимирикин,,,,,57.5,62.5,,62.5,,,,,,,,
+Open,F,,Elena,Barabanova,,RU,55.5,,15,1,competed,,Елена Барабанова,,,,,10,15,20x,15,,,,,,,,
+Open,F,,Elena,Goruleva,,RU,64,,11,2,competed,,Елена Горулева,,,,,8,11,15x,11,,,,,,,,
+Open,F,,Evgeniya,Kuptsova,,RU,59.7,,5,3,competed,,Евгения Купцова,,,,,5,6.25x,,5,,,,,,,,

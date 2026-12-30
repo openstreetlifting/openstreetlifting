@@ -1,3 +1,11 @@
 Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,100,Ivan,Buzovskiy,,RU,95.2,,190,1,competed,,Иван Бузовский,,,,,65x,65,70,70,110,120,130x,120,,,,
+M,,Aleksandr,Bakhshiyan,,RU,75,,,,disqualified,No result in the pull-up and the dips,Александр Бахшиян,,,,,,,,,,,,,,,,
+M,,Ivan,Buzovskiy,,RU,95.2,,190,1,competed,,Иван Бузовский,,,,,65x,65,70,70,110,120,130x,120,,,,
+M,,Roman,Derkachev,,RU,59.2,,67.5,7,competed,,Роман Деркачев,,,,,30x,30x,30,30,30x,35,37.5,37.5,,,,
+M,,Egor,Kudlay,,RU,62.7,,102.5,6,competed,,Егор Кудлай,,,,,,52.5,55x,52.5,50,,,50,,,,
+M,,Yakov,Monusov,,RU,69,,132.5,4,competed,,Яков Монусов,,,,,40,45x,50,50,75,82.5,85x,82.5,,,,
+M,,Dmitriy,Uros,,RU,65,,60,8,competed,,Дмитрий Урос,,,,,,25,65x,25,16,35,55x,35,,,,
+M,,Maksim,Voloshin,,RU,73.6,,137.5,3,competed,,Максим Волошин,,,,,,72.5,77.5,77.5,60,80x,85x,60,,,,
+M,,Vasiliy,Voloshin,,RU,63.4,,105,5,competed,,Василий Волошин,,,,,,45,50,50,35,50,55,55,,,,
+M,,Sergey,Zhovtovskiy,,RU,66.4,,155,2,competed,,Сергей Жовтовский,,,,,60,65,67.5x,65,85,90,95x,90,,,,
 F,52,Inna,Babenko,,RU,48.5,,27.5,1,competed,,Инна Бабенко,,,,,10,15,20x,15,7.5,10,12.5,12.5,,,,

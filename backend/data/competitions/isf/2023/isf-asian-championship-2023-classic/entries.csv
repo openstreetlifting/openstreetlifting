@@ -1,2 +1,4 @@
-Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,75,Khasan,Miktaev,,KZ,70.15,,185,1,competed,,Хасан Миктаев,,,,,70,75,77.5,77.5,100,107.5,112.5x,107.5,,,,
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Ernar,Gaysin,,KZ,65.8,,135,3,competed,,Ернар Гайсин,,,,,52.5,55,57.5x,55,75,78.75,80,80,,,,
+M,Pavel,Mamakov,,RU,66.75,,170,2,competed,,Павел Мамаков,,,,,65,67.5,70,70,90,95,100,100,,,,
+M,Khasan,Miktaev,,KZ,70.15,,185,1,competed,,Хасан Миктаев,,,,,70,75,77.5,77.5,100,107.5,112.5x,107.5,,,,

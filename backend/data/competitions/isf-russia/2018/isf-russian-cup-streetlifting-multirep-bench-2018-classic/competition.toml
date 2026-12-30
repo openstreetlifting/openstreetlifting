@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2018-moscow-russian-cup-in-streetlifting-multirep-bench-press-and-armlifting/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Russian Cup in Streetlifting, Multirep Bench Press and Armlifting"
+start_date = "2018-04-07"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

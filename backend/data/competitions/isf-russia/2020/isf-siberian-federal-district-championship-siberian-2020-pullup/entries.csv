@@ -1,2 +1,4 @@
-Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,75,Maksim,Sharovatov,,RU,72,,90,1,competed,,Максим Шароватов,,,,,85,90,92.5x,90,,,,,,,,
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Nikita,Koval,,RU,65,,45,3,competed,,Никита Коваль,,,,,40,45,50x,45,,,,,,,,
+M,Maksim,Sharovatov,,RU,72,,90,1,competed,,Максим Шароватов,,,,,85,90,92.5x,90,,,,,,,,
+M,Evgeniy,Sudakov,,RU,80.6,,67.5,2,competed,,Евгений Судаков,,,,,67.5x,67.5,70x,67.5,,,,,,,,

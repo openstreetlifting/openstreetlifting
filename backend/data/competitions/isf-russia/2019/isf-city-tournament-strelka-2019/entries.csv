@@ -1,3 +1,10 @@
 Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,82.5+,Mikhail,Butenko,,RU,89.1,,132.5,1,competed,,Михаил Бутенко,,,,,30,50,60x,50,40,82.5,,82.5,,,,
-M,82.5+,Sergey,Kargin,,RU,91.4,,106,2,competed,,Сергей Каргин,,,,,45,50,55x,50,40,56,,56,,,,
+M,75,Vladislav,Khlopochkin,,RU,60.4,,85,7,competed,,Владислав Хлопочкин,,,,,30,35,40x,35,40,45,50,50,,,,
+M,75,Ilya,Nidvoryagin,1,RU,51,,95,5,competed,,Илья Нидворягин,,,,,35,42.5,47.5x,42.5,45,52.5,,52.5,,,,
+M,75,Anton,Pisarev,,RU,64.2,,95,6,competed,,Антон Писарев,,,,,40,45,48x,45,40,45,50,50,,,,
+M,75,Andrey,Radchenko,,RU,68.6,,150,1,competed,,Андрей Радченко,,,,,55,60,65,65,70,80,85,85,,,,
+M,75,Aydar,Sadretdinov,,RU,66.4,,105,3,competed,,Айдар Садретдинов,,,,,20,32,40,40,40,57.5,65,65,,,,
+M,75,Maksim,Svechkarev,,RU,73.8,,137.5,2,competed,,Максим Свечкарев,,,,,40,50,52.5x,50,87.5,87.5,90x,87.5,,,,
+M,75,Danila,Treshchin,,RU,69.5,,97.5,4,competed,,Данила Трещин,,,,,40,50x,50x,40,50,57.5,65x,57.5,,,,
+M,82.5+,Mikhail,Butenko,,RU,89.1,,132.5,1,competed,,Михаил Бутенко,,,,,30,50,60x,50,40,82.5,107.5x,82.5,,,,
+M,82.5+,Sergey,Kargin,,RU,91.4,,106,2,competed,,Сергей Каргин,,,,,45,50,55x,50,40,56,65x,56,,,,

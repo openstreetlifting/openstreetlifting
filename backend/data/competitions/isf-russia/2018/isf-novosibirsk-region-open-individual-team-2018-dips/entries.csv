@@ -1,0 +1,11 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Dmitriy,Panin,,RU,74,,70,1,competed,,Дмитрий Панин,,,,,,,,,60,65,70,70,,,,
+Open,M,67.5,Egor,Elisov,,RU,65,,60,1,competed,,Егор Елисов,,,,,,,,,60,60,62.5x,60,,,,
+Open,M,75,Denis,Portnov,,RU,74,,62.5,1,competed,,Денис Портнов,,,,,,,,,55,60,62.5,62.5,,,,
+Open,M,82.5,Aleksey,Chuprov,,RU,78,,57.5,1,competed,,Алексей Чупров,,,,,,,,,45,50,57.5,57.5,,,,
+Open,M,82.5,Ivan,Panchenko,,RU,76,,32,2,competed,,Иван Панченко,,,,,,,,,32,,,32,,,,
+Open,M,90,Andrey,Andronov,,RU,86,,90,1,competed,,Андрей Андронов,,,,,,,,,45,65,90,90,,,,
+Open,M,90,Artem,Kustov,,RU,90,,45,3,competed,,Артём Кустов,,,,,,,,,40,45,45,45,,,,
+Open,M,90,Vladislav,Sarychev,,RU,87,,85,2,competed,,Владислав Сарычев,,,,,,,,,60,70,85,85,,,,
+Open,M,100,Danila,Sapegin,,RU,92,,50,1,competed,,Данила Сапегин,,,,,,,,,50,70x,70x,50,,,,
+Sub-Juniors,M,67.5,Artem,Sharovatov,,RU,64,,70,1,competed,,Артём Шароватов,,,,,,,,,60,65,70,70,,,,
