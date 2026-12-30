@@ -1,0 +1,12 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Stanislav,Zverev,1,RU,,,137.5,1,competed,,,Станислав Зверев,,,,,50,52.5,65x,52.5,60,75,85,85,,,,
+Masters,M,75,Igor,Chistyakov,,RU,,,90,1,competed,,,Игорь Чистяков,,,,,27.5,32.5,47.5,47.5,27.5,35,42.5,42.5,,,,
+Masters,M,85,Aleksandr,Andreev,1,RU,,,75,2,competed,,,Александр Андреев,,,,,10,20,30,30,25,35,45,45,,,,
+Masters,M,85,Aleksandr,Mozharov,,RU,,,72.5,3,competed,,,Александр Можаров,,,,,20,25,32.5,32.5,20,32.5,40,40,,,,
+Masters,M,85,Oleg,Mulloyarov,,RU,,,117.5,1,competed,,,Олег Муллояров,,,,,55,57.5x,57.5,57.5,55,57.5,60,60,,,,
+Masters,M,85,Viktor,Nomerovskiy,,RU,,,,,disqualified,Bombed the dips,bombed,Виктор Номеровский,,,,,60,65,70x,65,55x,,,,,,,
+Open,M,65,Maksim,Prokshin,,RU,,,157.5,1,competed,,,Максим Прокшин,,,,,50,65,72.5,72.5,65,72.5,85,85,,,,
+Open,M,75,Igor,Denisov,,RU,,,117.5,4,competed,,,Игорь Денисов,,,,,45,52.5,57.5x,52.5,65,72.5x,72.5x,65,,,,
+Open,M,75,Vladimir,Esayan,2,RU,,,142.5,2,competed,,,Владимир Есаян,,,,,65,67.5,70x,67.5,70,75,82.5x,75,,,,
+Open,M,75,Aleksandr,Knaus,,RU,,,155,1,competed,,,Александр Кнаус,,,,,65,70,75x,70,75,82.5,85,85,,,,
+Open,M,75,Aaron,Virabyan,,RU,,,135,3,competed,,,,,,,,60,62.5x,62.5x,60,60,75,85x,75,,,,
