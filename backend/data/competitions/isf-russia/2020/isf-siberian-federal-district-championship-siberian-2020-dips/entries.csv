@@ -1,9 +1,9 @@
-Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-M,Aleksey,Afanasev,,KZ,79.1,,110,2,competed,,Алексей Афанасьев,,,,,,,,,100,105,110,110,,,,
-M,Vitaliy,Andreev,,RU,75,,82.5,4,competed,,Виталий Андреев,,,,,,,,,80,82.5,85x,82.5,,,,
-M,Vladislav,Boyko,,RU,81.1,,70,5,competed,,Владислав Бойко,,,,,,,,,70,80x,80x,70,,,,
-M,Dmitriy,Chechel,,RU,66.6,,85,3,competed,,Дмитрий Чечель,,,,,,,,,80,85,100x,85,,,,
-M,Daniil,Domashenko,,RU,73.4,,112,1,competed,,Даниил Домашенко,,,,,,,,,105,112,117x,112,,,,
-F,Viktoriya,Kakaulina,,RU,77.2,,15,1,competed,,Виктория Какаулина,,,,,,,,,7.5,11.25,15,15,,,,
-F,Irina,Kolegova,,RU,62.4,,12.5,2,competed,,Ирина Колегова,,,,,,,,,10,12.5x,12.5,12.5,,,,
-F,Anastasiya,Leonenko,,RU,55.9,,10,3,competed,,Анастасия Леоненко,,,,,,,,,10,25x,25x,10,,,,
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,67.5,Dmitriy,Chechel,,RU,66.6,,85,1,competed,,Дмитрий Чечель,,,,,,,,,80,85,100x,85,,,,
+M,82.5,Aleksey,Afanasev,,KZ,79.1,,110,2,competed,,Алексей Афанасьев,,,,,,,,,100,105,110,110,,,,
+M,82.5,Vitaliy,Andreev,,RU,75,,82.5,3,competed,,Виталий Андреев,,,,,,,,,80,82.5,85x,82.5,,,,
+M,82.5,Vladislav,Boyko,,RU,81.1,,70,4,competed,,Владислав Бойко,,,,,,,,,70,80x,80x,70,,,,
+M,82.5,Daniil,Domashenko,,RU,73.4,,112,1,competed,,Даниил Домашенко,,,,,,,,,105,112,117x,112,,,,
+F,52+,Viktoriya,Kakaulina,,RU,77.2,,15,1,competed,,Виктория Какаулина,,,,,,,,,7.5,11.25,15,15,,,,
+F,52+,Irina,Kolegova,,RU,62.4,,12.5,2,competed,,Ирина Колегова,,,,,,,,,10,12.5x,12.5,12.5,,,,
+F,52+,Anastasiya,Leonenko,,RU,55.9,,10,3,competed,,Анастасия Леоненко,,,,,,,,,10,25x,25x,10,,,,
