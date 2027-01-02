@@ -1,0 +1,14 @@
+event = "PD"
+sources = ["https://docs.google.com/spreadsheets/d/1KtIFduz0gjleSfQgpbJIwsHm6ifZfLbA/edit?gid=616874164#gid=616874164"]
+
+[competition]
+name = "SL Classic Kraków Well Fitness"
+start_date = "2026-12-19"
+city = "Kraków"
+country = "PL"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "StreetLifting Polska"
+country = "PL"
