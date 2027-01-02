@@ -1,0 +1,14 @@
+event = "PD"
+sources = ["https://docs.google.com/spreadsheets/d/1KtIFduz0gjleSfQgpbJIwsHm6ifZfLbA/edit?gid=666654016#gid=666654016"]
+
+[competition]
+name = "SL Classic Żnin"
+start_date = "2026-11-14"
+city = "Żnin"
+country = "PL"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "StreetLifting Polska"
+country = "PL"
