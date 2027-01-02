@@ -1,0 +1,14 @@
+event = "PD"
+sources = ["https://docs.google.com/spreadsheets/d/1KtIFduz0gjleSfQgpbJIwsHm6ifZfLbA/edit?gid=544182014#gid=544182014"]
+
+[competition]
+name = "SL Classic Ozimek"
+start_date = "2026-12-29"
+city = "Ozimek"
+country = "PL"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "StreetLifting Polska"
+country = "PL"
