@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Vologda Region Cup"
+name = "Vologda Region Cup Pull-Up"
 start_date = "2023-05-14"
 city = "Vologda"
 country = "RU"

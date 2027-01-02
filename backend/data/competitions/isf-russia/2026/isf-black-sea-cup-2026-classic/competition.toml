@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Black Sea Cup"
+name = "Black Sea Cup Classic"
 start_date = "2026-10-17"
 city = "Krasnodar"
 country = "RU"

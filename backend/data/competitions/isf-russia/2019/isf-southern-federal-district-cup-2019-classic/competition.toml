@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Southern Federal District Cup"
+name = "Southern Federal District Cup Classic"
 start_date = "2019-11-23"
 city = "Krasnodar"
 country = "RU"

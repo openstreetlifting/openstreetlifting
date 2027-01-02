@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Southern Federal District Open Championship"
+name = "Southern Federal District Open Championship Classic"
 start_date = "2024-12-07"
 city = "Armavir"
 country = "RU"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Volgograd Region Open Championship"
+name = "Volgograd Region Open Championship Pull-Up"
 start_date = "2022-02-20"
 city = "Volgograd"
 country = "RU"

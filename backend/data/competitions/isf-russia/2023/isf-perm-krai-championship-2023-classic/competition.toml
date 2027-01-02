@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Perm Krai Championship"
+name = "Perm Krai Championship Classic"
 start_date = "2023-09-03"
 city = "Perm"
 country = "RU"

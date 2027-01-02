@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Omsk Region Open Championship"
+name = "Omsk Region Open Championship Pull-Up"
 start_date = "2021-01-31"
 city = "Omsk"
 country = "RU"

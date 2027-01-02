@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Novgorod Region Championship"
+name = "Novgorod Region Championship Dips"
 start_date = "2020-03-07"
 city = "Staraya Russa"
 country = "RU"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = 'Krasnodar Krai Open Tournament "For the Glory of the Fatherland"'
+name = 'Krasnodar Krai Open Tournament "For the Glory of the Fatherland" Classic'
 start_date = "2023-02-25"
 city = "Krasnodar"
 country = "RU"

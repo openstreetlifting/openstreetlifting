@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Volga Federal District Cup"
+name = "Volga Federal District Cup Classic"
 start_date = "2026-07-18"
 city = "Balakovo"
 country = "RU"

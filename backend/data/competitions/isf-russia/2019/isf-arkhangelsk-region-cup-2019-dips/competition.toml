@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Arkhangelsk Region Cup"
+name = "Arkhangelsk Region Cup Dips"
 start_date = "2019-12-01"
 city = "Arkhangelsk"
 country = "RU"

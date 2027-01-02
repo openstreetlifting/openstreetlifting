@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Asian Championship"
+name = "Asian Championship Pull-Up"
 start_date = "2023-11-18"
 end_date = "2023-11-19"
 city = "Oral"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Siberian Federal District Open Championship"
+name = "Siberian Federal District Open Championship Pull-Up"
 start_date = "2022-09-18"
 city = "Omsk"
 country = "RU"

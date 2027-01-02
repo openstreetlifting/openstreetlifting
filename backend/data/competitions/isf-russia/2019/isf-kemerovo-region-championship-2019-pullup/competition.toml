@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Kemerovo Region Championship"
+name = "Kemerovo Region Championship Pull-Up"
 start_date = "2019-12-01"
 city = "Kemerovo"
 country = "RU"

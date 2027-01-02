@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = 'All-Russian Masters Streetlifting Tournament "Russian North"'
+name = 'All-Russian Masters Streetlifting Tournament "Russian North" Pull-Up'
 start_date = "2018-12-21"
 end_date = "2018-12-23"
 city = "Vologda"

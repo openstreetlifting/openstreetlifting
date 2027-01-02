@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Omsk Region Championship"
+name = "Omsk Region Championship Classic"
 start_date = "2023-09-30"
 city = "Omsk"
 country = "RU"

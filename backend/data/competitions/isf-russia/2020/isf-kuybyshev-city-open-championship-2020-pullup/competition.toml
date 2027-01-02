@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Kuybyshev City Open Championship"
+name = "Kuybyshev City Open Championship Pull-Up"
 start_date = "2020-01-19"
 city = "Kuybyshev"
 country = "RU"
