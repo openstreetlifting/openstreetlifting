@@ -1,0 +1,4 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters M1,M,75,Anton,Litvintsev,,RU,74.85,,82.5,1,competed,,Антон Литвинцев,,,,,,,,,70,82.5,90x,82.5,,,,
+Open,M,90,Rustam,Ismailov,,RU,88.2,,115,1,competed,,Рустам Исмаилов,,,,,,,,,100,115,,115,,,,
+Open,M,90,Vyacheslav,Korichev,,RU,87.6,,80,2,competed,,Вячеслав Коричев,,,,,,,,,80,100x,,80,,,,

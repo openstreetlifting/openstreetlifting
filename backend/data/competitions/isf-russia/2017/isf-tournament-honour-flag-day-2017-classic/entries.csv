@@ -1,0 +1,5 @@
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Yaroslav,Isakov,,RU,,,106.25,2,competed,,,Ярослав Исаков,,,,,40,42.5,46.25,46.25,45,50,60,60,,,,
+M,Aleksey,Ivanov,,RU,,,,,disqualified,Bombed the pull-up; No result in the dips,bombed,Алексей Иванов,,,,,40x,40x,40x,,,,,,,,,
+M,Sergey,Shishkov,,RU,,,112.5,1,competed,,,Сергей Шишков,,,,,40,57.5,60x,57.5,40,55x,55,55,,,,
+M,Semen,Smirnov,,RU,,,92.5,3,competed,,,Семён Смирнов,,,,,30,50,62.5,62.5,30,50x,50x,30,,,,

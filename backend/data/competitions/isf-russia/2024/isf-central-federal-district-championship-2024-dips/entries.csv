@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Denis,Grigorev,2,RU,67.4,,100,1,competed,,Денис Григорьев,,,,,,,,,90,95,100,100,,,,
+Juniors,M,75,Kirill,Penkov,,RU,74.7,,95,1,competed,,Кирилл Пеньков,,,,,,,,,90,92.5,95,95,,,,
+Juniors,M,90,Zakhar,Khodykin,,RU,89.8,,115,1,competed,,Захар Ходыкин,,,,,,,,,115x,115x,115,115,,,,
+Open,M,100,Dmitriy,Kapitonov,,RU,91.8,,90,1,competed,,Дмитрий Капитонов,,,,,,,,,80,85,90,90,,,,

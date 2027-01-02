@@ -1,0 +1,18 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/pt-610/",
+    "PowerTable final protocol, competition 610 (powertable.ru)",
+]
+
+[competition]
+name = "Russian Championship"
+start_date = "2022-05-07"
+end_date = "2022-05-08"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

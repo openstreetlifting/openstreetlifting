@@ -1,0 +1,10 @@
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Dmitriy,Ishchenko,,RU,55.3,,127.5,6,competed,,Дмитрий Ищенко,,,,,40,50,60,60,55,60,67.5,67.5,,,,
+M,Ramiz,Khomyakov,,RU,63.5,,82.5,9,competed,,Рамиз Хомяков,,,,,35x,42.5,45x,42.5,40,45x,45x,40,,,,
+M,Nikolay,Kurlyuta,,RU,85.5,,160,1,competed,,Николай Курлюта,,,,,60,75x,70x,60,80,90,100,100,,,,
+M,Denis,Malyshevskiy,,RU,103.5,,147.5,4,competed,,Денис Малышевский,,,,,55,62.5,67.5x,62.5,77.5,85x,85,85,,,,
+M,Aleksandr,Pilshchik,,RU,74.5,,147.5,3,competed,,Александр Пильщик,,,,,55,62.5x,60,60,75,82.5,87.5,87.5,,,,
+M,Vasiliy,Voloshin,,RU,61.8,,107.5,7,competed,,Василий Волошин,,,,,40,50,55x,50,40,50,57.5,57.5,,,,
+M,Sergey,Zhovtovskiy,,RU,67,,152.5,2,competed,,Сергей Жовтовский,,,,,60,65,67.5,67.5,75,80,85,85,,,,
+M,Dmitriy,Zhukov,,RU,80,,140,5,competed,,Дмитрий Жуков,,,,,50,55,60x,55,85,90x,90x,85,,,,
+M,Anton,Zosenko,,RU,69.4,,97.5,8,competed,,Антон Зосенко,,,,,30,40,47.5,47.5,45,50,65x,50,,,,

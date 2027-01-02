@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Maksim,Marinchenko,,RU,69.7,,67.5,1,competed,,Максим Маринченко,,,,,67.5,67.5,,67.5,,,,,,,,
+Juniors,M,75,Maksim,Voloshin,,RU,74.3,,55,2,competed,,Максим Волошин,,,,,40,55,70x,55,,,,,,,,
+Open,M,,Konstantin,Derbenev,,RU,82,,40,5,competed,,Константин Дербенев,,,,,40,47.5x,47.5x,40,,,,,,,,
+Open,M,,Nikolay,Kurlyuta,,RU,86.1,,70,2,competed,,Николай Курлюта,,,,,40,55,70,70,,,,,,,,
+Open,M,,Aleksandr,Pilshchik,,RU,64.7,,50,4,competed,,Александр Пильщик,,,,,40,50,52.5x,50,,,,,,,,
+Open,M,,Roman,Zdorov,1,RU,101.5,,75,1,competed,,Роман Здоров,,,,,75,,,75,,,,,,,,
+Open,M,,Sergey,Zhovtovskiy,,RU,72.8,,65,3,competed,,Сергей Жовтовский,,,,,60,65,65,65,,,,,,,,

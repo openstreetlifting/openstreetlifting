@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-wc-2025/",
+    "https://www.sportdata.org/calisthenics/set-online/veranstaltung_info_main.php?vernr=29",
+]
+
+[competition]
+name = "World Championship"
+start_date = "2025-07-12"
+end_date = "2025-07-13"
+city = "Amsterdam"
+country = "NL"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF"
+abbreviation = "ISF"

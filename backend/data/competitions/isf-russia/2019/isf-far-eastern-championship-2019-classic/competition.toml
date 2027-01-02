@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-vladivostok-far-eastern-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Far Eastern Championship"
+start_date = "2019-05-04"
+city = "Vladivostok"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

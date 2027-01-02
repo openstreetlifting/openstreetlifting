@@ -1,0 +1,18 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2017-yekaterinburg-yashankin-cup/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Yashankin Cup"
+start_date = "2017-04-08"
+end_date = "2017-04-09"
+city = "Yekaterinburg"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

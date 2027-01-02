@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Erik,Pashinyan,,RU,67.1,,95,1,competed,,Эрик Пашинян,,,,,20,40,60x,40,30,45,55,55,,,,
+Open,M,67.5,Egor,Baskov,,RU,63.6,,82.5,1,competed,,Егор Басков,,,,,35,37.5,40,40,35,40,42.5,42.5,,,,
+Open,M,75,Kirill,Makarov,3,RU,74,,100,1,competed,,Кирилл Макаров,,,,,40,45x,45,45,40,50,55,55,,,,
+Open,M,82.5,Dmitriy,Bakashev,,RU,78.95,,142.5,1,competed,,Дмитрий Бакашев,,,,,60,67.5,70x,67.5,65,75,80x,75,,,,
+Open,M,82.5,Aleksey,Smirnov,,RU,78.7,,117.5,2,competed,,Алексей Смирнов,,,,,35,45,50x,45,55,65,72.5,72.5,,,,
+Open,F,56+,Vera,Pogodina,,RU,59.92,,55,1,competed,,Вера Погодина,,,,,20,22.5,25x,22.5,25,30,32.5,32.5,,,,
+Sub-Juniors,M,52,Stepan,Malyshkin,,RU,49.14,,32.5,1,competed,,Степан Малышкин,,,,,15,17.5,20x,17.5,15,17.5x,17.5x,15,,,,
+Sub-Juniors,M,67.5,Nikita,Nakhluchkin,,RU,66.2,,80,2,competed,,Никита Нахлучкин,,,,,15,25,35,35,27.5x,30,45,45,,,,
+Sub-Juniors,M,67.5,Viktor,Yakubovskiy,,RU,67.35,,97.5,1,competed,,Виктор Якубовский,,,,,32.5,37.5,42.5,42.5,40,47.5,55,55,,,,

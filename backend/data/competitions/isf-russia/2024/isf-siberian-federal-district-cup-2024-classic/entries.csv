@@ -1,0 +1,5 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,82.5,Konstantin,Sharaev,,RU,78.15,,170,1,competed,,Константин Шараев,,,,,65,70x,70,70,95,100,105x,100,,,,
+Open,M,56,Ilya,Baryshnikov,,RU,53.7,,107.5,1,competed,,Илья Барышников,,,,,30,35,40x,35,67.5,72.5,77.5x,72.5,,,,
+Open,M,75,Sergey,Sterlikov,,RU,74.05,,165,1,competed,,Сергей Стерликов,,,,,65,70x,70x,65,90,95,100,100,,,,
+Open,M,82.5,Artem,Rumyantsev,,RU,81.1,,175,1,competed,,Артём Румянцев,,,,,60,65,70,70,95,105,107.5x,105,,,,

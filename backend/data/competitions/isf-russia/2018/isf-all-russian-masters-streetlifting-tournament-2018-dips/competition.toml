@@ -1,0 +1,18 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2018-moscow-all-russian-masters-streetlifting-tournament-within-the-heritage-multi/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = 'All-Russian Masters Streetlifting Tournament within the "Heritage" Multi-Tournament'
+start_date = "2018-08-25"
+end_date = "2018-08-26"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2022-volgograd-region-open-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Volgograd Region Open Championship"
+start_date = "2022-02-20"
+city = "Volgograd"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

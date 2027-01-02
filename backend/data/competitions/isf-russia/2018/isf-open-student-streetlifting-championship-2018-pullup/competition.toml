@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2018-novosibirsk-isf-open-student-streetlifting-championship/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Open Student Streetlifting Championship"
+start_date = "2018-05-27"
+city = "Novosibirsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

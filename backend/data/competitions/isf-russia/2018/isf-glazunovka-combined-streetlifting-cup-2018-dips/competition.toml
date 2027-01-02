@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2018-glazunovka-combined-streetlifting-cup/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Glazunovka Combined Streetlifting Cup"
+start_date = "2018-05-05"
+city = "Glazunovka"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

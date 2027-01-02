@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Aleksey,Eliseev,,RU,73.4,,72.5,1,competed,,Алексей Елисеев,,,,,67.5,72.5,,72.5,,,,,,,,
+Juniors,M,75,Artem,Lazarev,,RU,70.5,,65,2,competed,,Артем Лазарев,,,,,55,62.5,65,65,,,,,,,,
+Open,M,82.5,Maksim,Khizhnyak,,RU,81.7,,72.5,1,competed,,Максим Хижняк,,,,,,72.5,,72.5,,,,,,,,
+Open,M,90,Anton,Koskov,,RU,83.6,,102.5,1,competed,,Антон Коськов,,,,,,102.5,,102.5,,,,,,,,
+Sub-Juniors,M,52,Danil,Antonets,,RU,48.6,,42.5,1,competed,,Данил Антонец,,,,,35,42.5,,42.5,,,,,,,,
+Sub-Juniors,M,52,Kirill,Fedorenko,,RU,51.5,,35,2,competed,,Кирилл Федоренко,,,,,25,30,35,35,,,,,,,,
+Sub-Juniors,M,60,Aleksandr,Gordeochuk,,RU,58.3,,37.5,1,competed,,Александр Гордеочук,,,,,30,,37.5,37.5,,,,,,,,
+Sub-Juniors,M,67.5,Egor,Kudlay,,RU,62.1,,40,1,competed,,Егор Кудлай,,,,,30,37.5,40,40,,,,,,,,
+Sub-Juniors,M,75,Roman,Skigin,,RU,71.6,,60,1,competed,,Роман Скигин,,,,,50,,60,60,,,,,,,,

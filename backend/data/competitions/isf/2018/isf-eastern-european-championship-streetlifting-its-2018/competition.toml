@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-2018-saint-petersburg-isf-eastern-european-championship-in-streetlifting-and-its-indiv/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Eastern European Championship in Streetlifting and Its Individual Events"
+start_date = "2018-10-19"
+end_date = "2018-10-21"
+city = "Saint Petersburg"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF"
+abbreviation = "ISF"

@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2020-yakutsk-city-tournament-in-honour-of-defender-of-the-fatherland-day/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "City Tournament in Honour of Defender of the Fatherland Day"
+start_date = "2020-03-01"
+city = "Yakutsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

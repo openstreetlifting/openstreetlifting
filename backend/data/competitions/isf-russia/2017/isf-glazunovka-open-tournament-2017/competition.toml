@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2017-glazunovka-open-tournament/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Glazunovka Open Tournament"
+start_date = "2017-04-29"
+city = "Glazunovka"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

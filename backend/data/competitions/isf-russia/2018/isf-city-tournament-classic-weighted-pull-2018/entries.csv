@@ -1,0 +1,11 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,85,Marat,Alekseev,,RU,75,,32,5,competed,,Марат Алексеев,,,,,28,32,40x,32,,,,,,,,
+M,85,Evgeniy,Dubinin,2,RU,77.5,,30,6,competed,,Евгений Дубинин,,,,,10,20,30,30,,,,,,,,
+M,85,Denis,Ilin,,RU,79.1,,40,4,competed,,Денис Ильин,,,,,32,35,40,40,,,,,,,,
+M,85,Said,Kerimov,,RU,75.25,,20,7,competed,,Саид Керимов,,,,,20,50x,50x,20,,,,,,,,
+M,85,Ayaz,Mamedov,,RU,79.1,,62.5,1,competed,,Аяз Мамедов,,,,,50,60,62.5,62.5,,,,,,,,
+M,85,Artem,Mironov,,RU,79.3,,55,3,competed,,Артем Миронов,,,,,30,55,62.5x,55,,,,,,,,
+M,85,Konstantin,Parkhomenko,,RU,78.75,,55,2,competed,,Константин Пархоменко,,,,,50,55,58x,55,,,,,,,,
+M,85,Daniil,Shurukha,,RU,82.2,,20,8,competed,,Даниил Шуруха,,,,,16x,16,20,20,,,,,,,,
+F,,Marina,Kildyashova,,RU,51.9,,10,2,competed,,Марина Кильдяшова,,,,,5,8,10,10,,,,,,,,
+F,,Oksana,Stepanenko,,RU,62.6,,26.25,1,competed,,Оксана Степаненко,,,,,20,25,26.25,26.25,,,,,,,,

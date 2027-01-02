@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-chekhov-moscow-region-cup/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Moscow Region Cup"
+start_date = "2019-04-06"
+city = "Chekhov"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

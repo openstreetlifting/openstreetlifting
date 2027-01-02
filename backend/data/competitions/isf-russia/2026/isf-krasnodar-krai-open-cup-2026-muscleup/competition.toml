@@ -1,0 +1,17 @@
+event = "M"
+sources = [
+    "https://streetlifting.pro/en/results/pt-5067/",
+    "PowerTable final protocol, competition 5067 (powertable.ru)",
+]
+
+[competition]
+name = "Krasnodar Krai Open Cup"
+start_date = "2026-03-28"
+city = "Krasnodar"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

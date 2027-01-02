@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/pt-1292/",
+    "PowerTable final protocol, competition 1292 (powertable.ru)",
+]
+
+[competition]
+name = "Amber Walruses Club Classic Streetlifting Tournament"
+start_date = "2021-03-27"
+city = "Kaliningrad"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

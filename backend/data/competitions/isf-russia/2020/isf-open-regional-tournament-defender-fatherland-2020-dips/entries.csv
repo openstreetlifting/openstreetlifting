@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Ivan,Krynin,,RU,72.4,,110,1,competed,,,Иван Крынин,,,,,,,,,100,110x,110,110,,,,
+Open,M,60,Nikolay,Balabkin,,RU,58.4,,70,1,competed,,,Николай Балабкин,,,,,,,,,70,80x,85x,70,,,,
+Open,M,75,Anatoliy,Zhakiyanov,,RU,75,,100,1,competed,,,Анатолий Жакиянов,,,,,,,,,100,105x,105x,100,,,,
+Open,M,82.5,Aleksandr,Nosov,,RU,82.2,,90,1,competed,,,Александр Носов,,,,,,,,,80,90x,90,90,,,,
+Sub-Juniors,M,75,Danil,Bryukh,,RU,74,,,,disqualified,Bombed the dips,bombed,Данил Брюх,,,,,,,,,80x,80x,80x,,,,,

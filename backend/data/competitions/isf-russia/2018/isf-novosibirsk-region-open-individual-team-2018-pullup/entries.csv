@@ -1,0 +1,12 @@
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Andrey,Andronov,,RU,86,,60,4,competed,,Андрей Андронов,,,,,40,60,60,60,,,,,,,,
+M,Ilya,Chernokolpakov,,RU,70,,62.5,2,competed,,Илья Черноколпаков,,,,,55,62.5,72.5x,62.5,,,,,,,,
+M,Aleksey,Chuprov,,RU,78,,50,7,competed,,Алексей Чупров,,,,,50,50,57.5x,50,,,,,,,,
+M,Egor,Elisov,,RU,65,,60,3,competed,,Егор Елисов,,,,,55,60,65x,60,,,,,,,,
+M,Anatoliy,Ikomasov,,RU,63,,24,10,competed,,Анатолий Икомасов,,,,,16,24,24,24,,,,,,,,
+M,Artem,Kustov,,RU,90,,32,8,competed,,Артём Кустов,,,,,32,50x,50x,32,,,,,,,,
+M,Denis,Portnov,,RU,74,,55,6,competed,,Денис Портнов,,,,,55,65x,65x,55,,,,,,,,
+M,Dmitriy,Sanin,,RU,55,,24,9,competed,,Дмитрий Санин,,,,,24,24,24,24,,,,,,,,
+M,Danila,Sapegin,,RU,92,,65,1,competed,,Данила Сапегин,,,,,50,65,65,65,,,,,,,,
+M,Artem,Sharovatov,,RU,64,,55,5,competed,,Артём Шароватов,,,,,55,55,,55,,,,,,,,
+M,Andrey,Solovev,,RU,54,,16,11,competed,,Андрей Соловьёв,,,,,16,24x,24x,16,,,,,,,,

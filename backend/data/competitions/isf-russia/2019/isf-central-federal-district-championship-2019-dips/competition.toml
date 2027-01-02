@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2019-bryansk-central-federal-district-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Central Federal District Championship"
+start_date = "2019-07-20"
+city = "Bryansk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

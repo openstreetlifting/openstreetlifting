@@ -1,0 +1,11 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,75,Ilya,Plaksin,,RU,68.3,,110,2,competed,,Илья Плаксин,,,,,40,50,50,50,40,55,60,60,,,,
+Open,M,75,Daniil,Sletin,,RU,74.3,,170,1,competed,,Даниил Слетин,,,,,60,65,70,70,85,92.5,100,100,,,,
+Open,M,82.5,Sergey,Burdin,,RU,80.9,,145,2,competed,,Сергей Бурдин,,,,,50,57.5,60,60,70,80,85,85,,,,
+Open,M,82.5,Anton,Goncharov,,RU,77.6,,120,3,competed,,Антон Гончаров,,,,,45,55x,55x,45,75,85x,95x,75,,,,
+Open,M,82.5,Aleksandr,Lebedev,2,RU,78.4,,100,4,competed,,Александр Лебедев,,,,,30,45x,45x,30,70,85x,85x,70,,,,
+Open,M,82.5,Gleb,Mukhachev,,RU,80.6,,150,1,competed,,Глеб Мухачев,,,,,45,55,60x,55,80,95,95,95,,,,
+Open,M,90,Nikita,Alpatov,,RU,89.5,,200,1,competed,,Никита Алпатов,,,,,45,60,72.5,72.5,100,115,127.5,127.5,,,,
+Open,M,90,Dmitriy,Onishchuk,,RU,84.4,,110,2,competed,,Дмитрий Онищук,,,,,40,45x,45x,40,50,70,70,70,,,,
+Sub-Juniors,M,,Maksim,Provatorov,,RU,74.3,,35,2,competed,,Максим Проваторов,,,,,5,10,15,15,5,10,20,20,,,,
+Sub-Juniors,M,,Andrey,Zadneprovskiy,,RU,52.5,,52.5,1,competed,,Андрей Заднепровский,,,,,15,20,27.5,27.5,10,20,25,25,,,,

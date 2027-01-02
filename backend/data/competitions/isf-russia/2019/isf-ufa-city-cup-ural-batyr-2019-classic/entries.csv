@@ -1,0 +1,13 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Serzhik,Varlamov,,RU,69.5,,128,1,competed,,,Сержик Варламов,,,,,48,52.5x,52.5x,48,75,77.5,80,80,,,,
+Open,M,60,Rustam,Abdrakhimov,,RU,59.5,,75,1,competed,,,Рустам Абдрахимов,,,,,35,40x,40x,35,35,40,45x,40,,,,
+Open,M,67.5,Denis,Gabbasov,,RU,64.8,,170,1,competed,,,Денис Габбасов,,,,,60,65,70,70,90,95,100,100,,,,
+Open,M,67.5,Kirill,Tsimbolenko,,RU,67.1,,112.5,2,competed,,,Кирилл Цимболенко,,,,,30,52.5,60x,52.5,60,95x,95x,60,,,,
+Open,M,67.5,Ilnur,Zubairov,,RU,64.6,,80,3,competed,,,Ильнур Зубаиров,,,,,30,35,40x,35,30,40,45,45,,,,
+Open,M,75,Vladislav,Lazarev,,RU,71.2,,147.5,1,competed,,,Владислав Лазарев,,,,,60,62.5,64x,62.5,80,85,87x,85,,,,
+Open,M,82.5,Vyacheslav,Rychapov,,RU,80.3,,165,1,competed,,,Вячеслав Рычапов,,,,,50,60,65,65,90,100,100,100,,,,
+Open,M,90,Pavel,Egorov,1,RU,85.5,,,,disqualified,Bombed the pull-up and the dips,bombed,Павел Егоров,,,,,70x,70x,70x,,100x,107x,,,,,,
+Open,M,90+,Rubin,Gaynullin,,RU,99.5,,,,disqualified,Bombed the pull-up and the dips,bombed,Рубин Гайнуллин,,,,,60x,60x,60x,,85x,100x,115x,,,,,
+Open,F,52,Linara,Ermakova,,RU,51.7,,40,1,competed,,,Линара Ермакова,,,,,10,,12.5,12.5,25,27.5,28.75x,27.5,,,,
+Sub-Juniors,M,67.5,Aleksandr,Barskov,,RU,65.3,,75,2,competed,,,Александр Барсков,,,,,35,37.5x,37.5x,35,40,50x,50x,40,,,,
+Sub-Juniors,M,67.5,Saveliy,Mindiyarov,,RU,62,,122.5,1,competed,,,Савелий Миндияров,,,,,45,52.5,55x,52.5,60,70,75x,70,,,,

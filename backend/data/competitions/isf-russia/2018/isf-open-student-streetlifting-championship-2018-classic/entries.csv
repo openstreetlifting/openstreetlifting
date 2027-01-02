@@ -1,0 +1,8 @@
+Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,Ilya,Arkhipkin,,RU,60.9,,122.5,6,competed,,Илья Архипкин,,,,,,,,55,,,,67.5,,,,
+M,Evgeniy,Bugaev,,RU,74.9,,155,2,competed,,Евгений Бугаев,,,,,,,,70,,,,85,,,,
+M,Aleksandr,Galitskiy,,RU,67.5,,150,4,competed,,Александр Галицкий,,,,,,,,65,,,,85,,,,
+M,Grigoriy,Mankovskiy,,RU,79,,165,1,competed,,Григорий Маньковский,,,,,,,,60,,,,105,,,,
+M,Andrey,Petrov,,RU,81.8,,85,7,competed,,Андрей Петров,,,,,,,,0,,,,85,,,,
+M,Ivan,Solovev,,RU,70.7,,145,5,competed,,Иван Соловьев,,,,,,,,57.5,,,,87.5,,,,
+M,Vladimir,Svetlov-Ilin,,RU,74.9,,155,2,competed,,Владимир Светлов-Ильин,,,,,,,,55,,,,100,,,,

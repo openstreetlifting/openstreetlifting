@@ -1,0 +1,18 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2018-krasnoyarsk-isf-masters-streetlifting-tournament-within-the-siberian-power-sh/",
+    "ISF archive protocol under the old rules, 2017–2019 (categories and places as printed)",
+]
+
+[competition]
+name = "Masters Streetlifting Tournament within the Siberian Power Show Exhibition"
+start_date = "2018-03-17"
+end_date = "2018-03-18"
+city = "Krasnoyarsk"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

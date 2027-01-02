@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2021-chita-zabaykalsky-krai-cup-and-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Zabaykalsky Krai Cup and Championship"
+start_date = "2021-12-05"
+city = "Chita"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

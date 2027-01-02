@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2021-staraya-russa-novgorod-open-regional-tournament/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Novgorod Open Regional Tournament"
+start_date = "2021-05-29"
+city = "Staraya Russa"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

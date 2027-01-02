@@ -1,0 +1,17 @@
+event = "D"
+sources = [
+    "https://streetlifting.pro/en/results/pt-1359/",
+    "PowerTable final protocol, competition 1359 (powertable.ru)",
+]
+
+[competition]
+name = "Nizhny Novgorod Region Open Cup"
+start_date = "2023-04-22"
+city = "Nizhny Novgorod"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

@@ -1,0 +1,12 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters M3,M,67.5,Aleksey,Kolosov,,RU,67.1,,,,disqualified,Bombed the dips,bombed,Алексей Колосов,,,,,52.5,55,57.5x,55,60x,65x,65x,,,,,
+Masters M3,M,75,Igor,Popov,,RU,75,,125,1,competed,,,Игорь Попов,,,,,55,,,55,70,,,70,,,,
+Open,M,67.5,Aleksandr,Sokolov,,RU,67,,150,1,competed,,,Александр Соколов,,,,,30,45,60,60,40,75,90,90,,,,
+Open,M,75,Sergey,Rogachev,,RU,71.55,,105,2,competed,,,Сергей Рогачев,,,,,40,42.5,45,45,50,60x,60,60,,,,
+Open,M,75,Nikita,Rylov,,RU,73.4,,155,1,competed,,,Никита Рылов,,,,,65,67.5x,70x,65,80x,80,90,90,,,,
+Open,M,82.5,Andrey,Tember,,RU,81.75,,160,1,competed,,,Андрей Тембер,,,,,55,60,67.5x,60,90,100,110x,100,,,,
+Open,M,90,Rustam,Naumov,,RU,89.5,,165,1,competed,,,Рустам Наумов,,,,,50,65,72.5x,65,60,85,100,100,,,,
+Open,M,100,Dmitriy,Eremkin,,RU,97,,165,1,competed,,,Дмитрий Ерёмкин,,,,,55x,55x,55,55,100,105,110,110,,,,
+Open,M,110,Artem,Khafizov,,RU,114.7,,190,1,competed,,,Артём Хафизов,,,,,60,70,80x,70,95,110,120,120,,,,
+Sub-Juniors,M,75,Vadim,Pashchenko,,RU,75,,82.5,1,competed,,,Вадим Пащенко,,,,,32.5,35,40,40,35,37.5,42.5,42.5,,,,
+Sub-Juniors,F,56,Nikol,Dudareva,,RU,55.15,,12.5,1,competed,,,Николь Дударева,,,,,5,7.5,10,10,2.5,5x,,2.5,,,,

@@ -1,0 +1,17 @@
+event = "P"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2020-reutov-moscow-region-cup/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Moscow Region Cup"
+start_date = "2020-03-14"
+city = "Reutov"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

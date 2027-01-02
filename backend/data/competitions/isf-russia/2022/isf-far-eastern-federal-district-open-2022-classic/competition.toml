@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2022-chita-far-eastern-federal-district-open-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Far Eastern Federal District Open Championship"
+start_date = "2022-03-19"
+city = "Chita"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

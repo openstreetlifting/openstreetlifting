@@ -1,0 +1,10 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,65,Valeriy,Kishchenko,,RU,59,,135,1,competed,,Валерий Кищенко,,,,,50,55,60,60,65,75,80x,75,,,,
+Open,M,75,Pavel,Putenev,,RU,69,,181.25,1,competed,,Павел Путенёв,,,,,67.5,71.25,75,75,100,105,106.25,106.25,,,,
+Open,M,95,Igor,Shmidt,,RU,90,,145,1,competed,,Игорь Шмидт,,,,,35,50,60,60,60,75,85,85,,,,
+Open,F,45,Gulnara,Ilyazova,,RU,44,,37.5,1,competed,,Гульнара Ильязова,,,,,12.5,15x,15x,12.5,22.5,25,26.25x,25,,,,
+Sub-Juniors,M,65,Vyacheslav,Bashkov,,RU,56.5,,77.5,2,competed,,Вячеслав Башков,,,,,37.5,40,42.5,42.5,32.5,35x,35,35,,,,
+Sub-Juniors,M,65,Sergey,Kolpakov,,RU,64.8,,140,1,competed,,Сергей Колпаков,,,,,60x,60,62.5x,60,80x,80,85x,80,,,,
+Sub-Juniors,M,75,Ilyas,Abelkenov,1,RU,71.2,,127.5,1,competed,,Ильяс Абелькенов,,,,,40,45,55x,45,80,82.5,85x,82.5,,,,
+Sub-Juniors,M,75,Sergey,Bashkov,,RU,66,,90,3,competed,,Сергей Башков,,,,,40,45,47.5,47.5,40,42.5x,42.5,42.5,,,,
+Sub-Juniors,M,75,Aleksey,Sidoryuk,,RU,72.8,,95,2,competed,,Алексей Сидорюк,,,,,25,35,45,45,40,50,60x,50,,,,

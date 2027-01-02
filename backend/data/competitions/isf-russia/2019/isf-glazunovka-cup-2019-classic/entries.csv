@@ -1,0 +1,9 @@
+Division,Sex,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,Sergey,Bulatov,2,RU,86.2,,105,2,competed,,Сергей Булатов,,,,,25,30x,30,30,75,,,75,,,,
+Open,M,Andrey,Gordin,,RU,97.8,,70,4,competed,,Андрей Гордин,,,,,30,35x,35x,30,40,45x,,40,,,,
+Open,M,Aleksey,Moskvin,,RU,78.8,,77,3,competed,,Алексей Москвин,,,,,32,42.5x,52.5x,32,45,55x,55x,45,,,,
+Open,M,Artem,Soldatov,,RU,69.8,,140,1,competed,,Артем Солдатов,,,,,60,65,70,70,60,65,70,70,,,,
+Sub-Juniors,M,Dmitriy,Bazov,,RU,84.4,,37.5,4,competed,,Дмитрий Базов,,,,,15x,15,20x,15,20,22.5x,22.5,22.5,,,,
+Sub-Juniors,M,Sergey,Bulatov,1,RU,61.2,,40,3,competed,,Сергей Булатов,,,,,20,,,20,20,,,20,,,,
+Sub-Juniors,M,Daniil,Golovkin,,RU,64.2,,47.5,2,competed,,Даниил Головкин,,,,,15,20,25,25,10,15,22.5,22.5,,,,
+Sub-Juniors,M,Maksim,Pogrebnoy,,RU,68.3,,75,1,competed,,Максим Погребной,,,,,35,,,35,40,,,40,,,,

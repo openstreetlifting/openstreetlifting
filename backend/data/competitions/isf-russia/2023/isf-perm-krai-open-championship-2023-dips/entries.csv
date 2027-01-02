@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,67.5,Danila,Gaptyulzyanov,,RU,61.65,,60,1,competed,,Данила Гаптюльзянов,,,,,,,,,60x,60x,60,60,,,,
+Juniors,M,75,Dmitriy,Melentev,,RU,71.4,,62.5,1,competed,,Дмитрий Мелентьев,,,,,,,,,50,57.5,62.5,62.5,,,,
+Open,M,75,Andrey,Chetin,,RU,70.3,,57.5,1,competed,,Андрей Четин,,,,,,,,,40x,50,57.5,57.5,,,,
+Open,M,82.5,Ilya,Chernykh,,RU,79,,70,1,competed,,Илья Черных,,,,,,,,,60,65,70,70,,,,
+Open,M,82.5,Valeriy,Gribanov,,RU,82.1,,55,2,competed,,Валерий Грибанов,,,,,,,,,50,52.5,55,55,,,,

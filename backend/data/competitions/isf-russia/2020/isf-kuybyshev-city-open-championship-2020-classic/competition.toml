@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-2020-kuybyshev-city-open-championship/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Kuybyshev City Open Championship"
+start_date = "2020-01-19"
+city = "Kuybyshev"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

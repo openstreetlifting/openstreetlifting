@@ -1,0 +1,17 @@
+event = "PD"
+sources = [
+    "https://streetlifting.pro/en/results/isf-rus-ch-2019/",
+    "ISF official protocol (Excel), ISF archive",
+]
+
+[competition]
+name = "Russian Championship"
+start_date = "2019-09-29"
+city = "Moscow"
+country = "RU"
+status = "completed"
+rank_by = "total"
+
+[federation]
+name = "ISF Russia"
+country = "RU"

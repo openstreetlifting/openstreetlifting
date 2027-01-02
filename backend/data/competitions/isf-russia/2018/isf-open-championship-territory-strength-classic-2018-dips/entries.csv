@@ -1,0 +1,8 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Juniors,M,75,Aleksandr,Chaplinskiy,,RU,,,70,1,competed,,Александр Чаплинский,,,,,,,,,70,80x,80x,70,,,,
+Juniors,M,75,Aleksandr,Pismenskiy,,RU,,,70,2,competed,,Александр Письменский,,,,,,,,,70,80x,80x,70,,,,
+Juniors,F,45,Marina,Klimenkova,,RU,,,17.5,1,competed,,Марина Клименкова,,,,,,,,,5,12.5,17.5,17.5,,,,
+Juniors,F,65,Irina,Kolegova,,RU,,,10,1,competed,,Ирина Колегова,,,,,,,,,10,12.5x,12.5x,10,,,,
+Open,M,85,Roman,Abbasov,,RU,,,120,1,competed,,Роман Аббасов,,,,,,,,,100,110,120,120,,,,
+Open,M,85+,Vitaliy,Nikolaev,,RU,,,135,1,competed,,Виталий Николаев,,,,,,,,,105,120,135,135,,,,
+Open,F,55,Kristina,Meshkova,,RU,,,15,1,competed,,Кристина Мешкова,,,,,,,,,5,10,15,15,,,,

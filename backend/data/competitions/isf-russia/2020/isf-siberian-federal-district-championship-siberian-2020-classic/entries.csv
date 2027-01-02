@@ -1,0 +1,8 @@
+Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+M,67.5,Aleksey,Savinov,,RU,63.8,,120,1,competed,,Алексей Савинов,,,,,50,55x,55x,50,65,70x,70,70,,,,
+M,82.5,Vladislav,Chistyakov,,RU,73.4,,160,2,competed,,Владислав Чистяков,,,,,65,70x,70x,65,90,95,100x,95,,,,
+M,82.5,Aleksey,Khvan,,RU,78.1,,182.5,1,competed,,Алексей Хван,,,,,60,67.5,70x,67.5,115,120x,120x,115,,,,
+M,82.5,Vasiliy,Kuznetsov,,RU,73.5,,135,5,competed,,Василий Кузнецов,,,,,55,60x,60x,55,70,75,80,80,,,,
+M,82.5,Roman,Ponomarev,,RU,73.7,,155,3,competed,,Роман Пономарев,,,,,60,65,70x,65,80,90,105x,90,,,,
+M,82.5,Anton,Popov,,RU,81.3,,137.5,4,competed,,Антон Попов,,,,,50,55,57.5,57.5,80,95x,95x,80,,,,
+F,52,Irina,Kotelnikova,,RU,51.5,,43.75,1,competed,,Ирина Котельникова,,,,,16,17.5,18.75,18.75,25,27.5x,27.5x,25,,,,

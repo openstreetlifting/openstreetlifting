@@ -1,0 +1,11 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Masters,F,48,Inna,Babenko,,RU,48,,22.5,1,competed,,Инна Бабенко,,,,,15,20,22.5,22.5,,,,,,,,
+Open,M,,Nikita,Alfimov,,RU,73.2,,40,3,competed,,Никита Алфимов,,,,,35,40,45x,40,,,,,,,,
+Open,M,,Sergey,Chupakhin,,RU,71.6,,65,1,competed,,Сергей Чупахин,,,,,60,65,70x,65,,,,,,,,
+Open,M,,Maksim,Pokhlebin,,RU,66.7,,60,2,competed,,Максим Похлебин,,,,,55,60,65x,60,,,,,,,,
+Open,F,56,Anna,Chernova,,RU,52.6,,35,1,competed,,Анна Чернова,,,,,25,30,35,35,,,,,,,,
+Open,F,56,Yuliya,Ukhtina,,RU,55.9,,7.5,2,competed,,Юлия Ухтина,,,,,4,5,7.5,7.5,,,,,,,,
+Sub-Juniors,M,52,Aleksey,Babenko,,RU,44.4,,27.5,1,competed,,Алексей Бабенко,,,,,22.5,25,27.5,27.5,,,,,,,,
+Sub-Juniors,M,67.5,Emil,Fizlov,1,RU,55.1,,40,1,competed,,Эмиль Физлов,,,,,35,40,42.5x,40,,,,,,,,
+Sub-Juniors,M,67.5,Egor,Tyushkevich,,RU,60.3,,37.5,2,competed,,Егор Тюшкевич,,,,,35,37.5,45x,37.5,,,,,,,,
+Sub-Juniors,M,75,Aleksandr,Zemtsovskiy,,RU,72.6,,55,1,competed,,Александр Земцовский,,,,,50,55,57x,55,,,,,,,,

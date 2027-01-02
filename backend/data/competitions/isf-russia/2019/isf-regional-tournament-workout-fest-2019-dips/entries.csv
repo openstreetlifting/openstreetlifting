@@ -1,0 +1,6 @@
+Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,NativeName,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
+Open,M,67.5,Ivan,Lobov,,RU,65.4,,70,2,competed,,Иван Лобов,,,,,,,,,60,70,,70,,,,
+Open,M,67.5,Aleksandr,Smolenskiy,,RU,63.7,,80,1,competed,,Александр Смоленский,,,,,,,,,60,70,80,80,,,,
+Open,M,82.5,Artem,Berezhnoy,,RU,80,,110,1,competed,,Артём Бережной,,,,,,,,,100,110,,110,,,,
+Open,M,90,Andrey,Gavrilov,,RU,84.25,,80,1,competed,,Андрей Гаврилов,,,,,,,,,60,70,80,80,,,,
+Sub-Juniors,M,82.5,Aleksey,Goncharov,,RU,75.5,,65,1,competed,,Алексей Гончаров,,,,,,,,,62.5,65,,65,,,,
