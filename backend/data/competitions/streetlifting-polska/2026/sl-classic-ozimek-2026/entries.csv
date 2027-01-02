@@ -1,5 +1,5 @@
 Division,Sex,WeightClassKg,FirstName,LastName,Disambiguation,Country,BodyweightKg,ReportedRis,TotalKg,Place,Status,StatusReason,DisqualifiedFor,MuscleUp1Kg,MuscleUp2Kg,MuscleUp3Kg,BestMuscleUpKg,PullUp1Kg,PullUp2Kg,PullUp3Kg,BestPullUpKg,Dips1Kg,Dips2Kg,Dips3Kg,BestDipsKg,Squat1Kg,Squat2Kg,Squat3Kg,BestSquatKg
-Dynamis,M,,,Daniel,,PL,,,37.5,1,competed,,,,,,,,,,17.5,,,,20,,,,
+Dynamis,M,,Daniel,Dynastia,,PL,,,37.5,1,competed,,,,,,,,,,17.5,,,,20,,,,
 Open,M,75,Sebastian,Górniak,,PL,,,,,disqualified,No valid pull-up,bombed,,,,,,,,,,,,67.5,,,,
 Open,M,75,Michał,Klatka,,PL,,,100,6,competed,,,,,,,,,,40,,,,60,,,,
 Open,M,75,Dawid,Korcz,,PL,,,157.5,1,competed,,,,,,,,,,72.5,,,,85,,,,
@@ -26,5 +26,5 @@ Open,F,,Dominika,Czaja,,PL,,,47.5,1,competed,,,,,,,,,,17.5,,,,30,,,,
 Open,F,,Maja,Jakubiec,,PL,,,35,3,competed,,,,,,,,,,7.5,,,,27.5,,,,
 Open,F,,Laura,Kroll,,PL,,,32.5,4,competed,,,,,,,,,,10,,,,22.5,,,,
 Open,F,,Agnieszka,Lukas,,PL,,,32,5,competed,,,,,,,,,,17,,,,15,,,,
-Open,F,,Ola,Musioł,,PL,,,27.5,6,competed,,,,,,,,,,12.5,,,,15,,,,
+Open,F,,Aleksandra,Musioł,,PL,,,27.5,6,competed,,,,,,,,,,12.5,,,,15,,,,
 Open,F,,Zuzanna,Ujma,,PL,,,42,2,competed,,,,,,,,,,15,,,,27,,,,
