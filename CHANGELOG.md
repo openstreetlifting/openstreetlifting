@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.98.1](https://github.com/openstreethub/openstreetlifting/compare/v0.98.0...v0.98.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **data:** correct the slug of the Russian North 2018 pull-up competition ([#1203](https://github.com/openstreethub/openstreetlifting/issues/1203)) ([1c430da](https://github.com/openstreethub/openstreetlifting/commit/1c430da8a6804e5543f3efa30097797c1c749b4e))
+* **data:** name the movement in split competitions ([#1202](https://github.com/openstreethub/openstreetlifting/issues/1202)) ([000d99d](https://github.com/openstreethub/openstreetlifting/commit/000d99d3ed5f78313374fa6d83a744bc9ade89ec))
+
 ## [0.98.0](https://github.com/openstreethub/openstreetlifting/compare/v0.97.2...v0.98.0) (2027-01-02)
 
 
