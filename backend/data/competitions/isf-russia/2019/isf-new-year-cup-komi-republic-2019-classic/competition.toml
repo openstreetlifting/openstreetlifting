@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "New Year Cup of the Komi Republic"
+name = "New Year Cup of the Komi Republic Classic"
 start_date = "2019-12-15"
 city = "Syktyvkar"
 country = "RU"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Greek Cup in IPL Powerlifting, ISF Streetlifting and WSWCF Workout"
+name = "Greek Cup in IPL Powerlifting, ISF Streetlifting and WSWCF Workout Classic"
 start_date = "2017-12-03"
 country = "GR"
 status = "completed"

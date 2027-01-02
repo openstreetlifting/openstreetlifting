@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Kaliningrad City Open Championship"
+name = "Kaliningrad City Open Championship Pull-Up"
 start_date = "2022-05-07"
 city = "Kaliningrad"
 country = "RU"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Commonwealth Cup"
+name = "Commonwealth Cup Classic"
 start_date = "2026-08-22"
 end_date = "2026-08-23"
 city = "Moscow"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Central Federal District Championship"
+name = "Central Federal District Championship Classic"
 start_date = "2024-05-19"
 city = "Smolensk"
 country = "RU"

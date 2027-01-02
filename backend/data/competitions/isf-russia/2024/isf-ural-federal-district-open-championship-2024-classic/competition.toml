@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Ural Federal District Open Championship"
+name = "Ural Federal District Open Championship Classic"
 start_date = "2024-10-13"
 city = "Tyumen"
 country = "RU"

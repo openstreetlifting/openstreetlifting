@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Siberian Federal District Cup"
+name = "Siberian Federal District Cup Classic"
 start_date = "2024-05-04"
 end_date = "2024-05-05"
 city = "Omsk"

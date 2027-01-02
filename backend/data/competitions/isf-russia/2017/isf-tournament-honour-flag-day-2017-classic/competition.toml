@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Tournament in Honour of Flag Day"
+name = "Tournament in Honour of Flag Day Classic"
 start_date = "2017-08-22"
 city = "Rzhev"
 country = "RU"

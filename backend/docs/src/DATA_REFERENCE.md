@@ -44,7 +44,7 @@ name = "FinalRep"
 | ------------------------- | ------------------------------------------------------------------------- |
 | `event`                   | See [Event](#event). Required with results.                               |
 | `sources`                 | See [Sources](#sources).                                                  |
-| `competition.name`        | The competition's name.                                                   |
+| `competition.name`        | The competition's name; see [Split meets](#split-meets).                  |
 | `competition.series`      | Optional stable identifier shared by editions; see [Editions](#editions). |
 | `competition.start_date`  | The first day, as `YYYY-MM-DD`.                                           |
 | `competition.end_date`    | The last day; defaults to `start_date` when omitted.                      |
@@ -120,6 +120,22 @@ Give editions of the same competition the same `competition.series`, for example
 | `S`    | Squat     |
 
 Other combinations of these lifts, such as `PDS`, use the same letter order.
+
+### Split meets
+
+When one meet is recorded as several competitions by event, end each
+`competition.name` with the suffix for its event:
+
+| `event` | Suffix      | Example                        |
+| ------- | ----------- | ------------------------------ |
+| `M`     | `Muscle-Up` | `World Championship Muscle-Up` |
+| `P`     | `Pull-Up`   | `World Championship Pull-Up`   |
+| `D`     | `Dips`      | `World Championship Dips`      |
+| `S`     | `Squat`     | `World Championship Squat`     |
+| `PD`    | `Classic`   | `World Championship Classic`   |
+| `MPDS`  | `All4`      | `World Championship All4`      |
+
+Omit `Classic` when the meet's name already contains it.
 
 ### Status
 

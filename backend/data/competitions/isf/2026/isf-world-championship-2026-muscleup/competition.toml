@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "World Championship"
+name = "World Championship Muscle-Up"
 start_date = "2026-11-27"
 end_date = "2026-11-29"
 city = "Oral"

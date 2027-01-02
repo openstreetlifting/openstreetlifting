@@ -27,6 +27,7 @@ country = "FR"
 - Required: competition name, start date, country, `rank_by`, federation name, `sources`. Omit unknown optional fields and `end_date` for one-day events. Add `venue` when the source names it.
 - Country codes are ISO 3166-1 alpha-2; regions are ISO 3166-2 subdivision names.
 - `name` drops the federation and year (`Dutch Streetlifting Nationals`, `EUROS` from `EUROS 24`) but keeps identifying edition numbers (`Australian Open Event 3`).
+- When one meet is split into several competitions, end each `name` with its contest; see [Split meets](../../../../backend/docs/src/DATA_REFERENCE.md#split-meets).
 - `event` lists contested movements in `MPDS` order: `MPDS`, `PD` (Classic), also `PDS`, `DS`, `M`. Uncontested movement cells stay empty.
 - RIS: calculated for `MPDS`. A non-MPDS event ranks by published RIS only with `rank_by = "ris"` and no weight classes anywhere; see [non-MPDS RIS](../../../../backend/docs/src/DATA_REFERENCE.md#ris-for-non-mpds-events).
 - `status`: `draft`, `upcoming`, `live`, `completed`, `cancelled`.

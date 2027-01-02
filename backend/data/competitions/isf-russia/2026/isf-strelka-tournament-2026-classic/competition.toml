@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Strelka Tournament"
+name = "Strelka Tournament Classic"
 start_date = "2026-02-22"
 city = "Nizhny Novgorod"
 country = "RU"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Glazunovka Cup"
+name = "Glazunovka Cup Classic"
 start_date = "2019-11-04"
 city = "Glazunovka"
 country = "RU"

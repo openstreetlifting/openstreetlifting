@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Sevastopol City Open Championship"
+name = "Sevastopol City Open Championship Pull-Up"
 start_date = "2020-02-16"
 city = "Sevastopol"
 country = "RU"

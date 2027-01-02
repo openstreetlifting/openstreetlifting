@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = 'Regional Tournament "Workout Fest"'
+name = 'Regional Tournament "Workout Fest" Pull-Up'
 start_date = "2019-08-04"
 city = "Omsk"
 country = "RU"

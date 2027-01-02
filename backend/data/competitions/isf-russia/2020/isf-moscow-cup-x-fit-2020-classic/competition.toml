@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Moscow Cup X-Fit"
+name = "Moscow Cup X-Fit Classic"
 start_date = "2020-02-23"
 city = "Moscow"
 country = "RU"

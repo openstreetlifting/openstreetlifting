@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Yakutsk City Tournament"
+name = "Yakutsk City Tournament Dips"
 start_date = "2019-06-16"
 city = "Yakutsk"
 country = "RU"

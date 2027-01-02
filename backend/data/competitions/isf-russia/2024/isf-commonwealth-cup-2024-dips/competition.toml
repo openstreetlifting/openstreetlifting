@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Commonwealth Cup"
+name = "Commonwealth Cup Dips"
 start_date = "2024-08-30"
 end_date = "2024-08-31"
 city = "Moscow"

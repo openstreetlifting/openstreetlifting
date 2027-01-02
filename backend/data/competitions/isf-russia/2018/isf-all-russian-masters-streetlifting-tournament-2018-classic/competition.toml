@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = 'All-Russian Masters Streetlifting Tournament within the "Heritage" Multi-Tournament'
+name = 'All-Russian Masters Streetlifting Tournament within the "Heritage" Multi-Tournament Classic'
 start_date = "2018-08-25"
 end_date = "2018-08-26"
 city = "Moscow"

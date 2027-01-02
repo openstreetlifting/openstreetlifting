@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Novosibirsk Region Championship"
+name = "Novosibirsk Region Championship Pull-Up"
 start_date = "2023-09-16"
 city = "Novosibirsk"
 country = "RU"

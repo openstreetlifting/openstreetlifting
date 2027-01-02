@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Bashkortostan Cup"
+name = "Bashkortostan Cup Pull-Up"
 start_date = "2019-12-01"
 city = "Tuymazy"
 country = "RU"

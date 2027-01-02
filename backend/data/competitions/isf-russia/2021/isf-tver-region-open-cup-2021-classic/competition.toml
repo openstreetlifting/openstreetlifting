@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Tver Region Open Cup"
+name = "Tver Region Open Cup Classic"
 start_date = "2021-11-27"
 city = "Tver"
 country = "RU"

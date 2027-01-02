@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Southern Federal District Open Championship"
+name = "Southern Federal District Open Championship Classic"
 start_date = "2022-07-23"
 city = "Krasnodar"
 country = "RU"

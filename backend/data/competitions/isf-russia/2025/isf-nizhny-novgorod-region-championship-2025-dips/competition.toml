@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Nizhny Novgorod Region Championship"
+name = "Nizhny Novgorod Region Championship Dips"
 start_date = "2025-11-30"
 city = "Nizhny Novgorod"
 country = "RU"

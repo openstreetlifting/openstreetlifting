@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Southern Russia Championship"
+name = "Southern Russia Championship Dips"
 start_date = "2023-11-18"
 city = "Krasnodar"
 country = "RU"
