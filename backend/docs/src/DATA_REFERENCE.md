@@ -4,7 +4,7 @@ OpenStreetlifting stores each competition in two files: `competition.toml` for
 its details and `entries.csv` for its results.
 
 You can browse a real example in the
-[FinalRep Worlds 2023 folder on GitHub](https://github.com/openstreetlifting/openstreetlifting/tree/main/backend/data/competitions/finalrep/2023/worlds-2023).
+[FinalRep Worlds 2023 folder on GitHub](https://github.com/openstreethub/openstreetlifting/tree/main/backend/data/competitions/finalrep/2023/worlds-2023).
 
 ## Competition Location
 

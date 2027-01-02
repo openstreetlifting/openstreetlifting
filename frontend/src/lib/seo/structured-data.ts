@@ -14,7 +14,7 @@ export function jsonLdScript(entry: JsonLd): string {
 }
 
 const SOCIAL_PROFILES = [
-  'https://github.com/openstreetlifting',
+  'https://github.com/openstreethub',
   'https://www.instagram.com/openstreetlifting',
 ];
 

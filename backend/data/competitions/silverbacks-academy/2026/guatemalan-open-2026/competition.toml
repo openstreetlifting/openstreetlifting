@@ -2,7 +2,7 @@ event = "MPDS"
 sources = [
     "FinalRep app",
     "https://final-rep.com/event-calendar/",
-    "https://github.com/openstreetlifting/openstreetlifting/issues/221",
+    "https://github.com/openstreethub/openstreetlifting/issues/221",
 ]
 
 [competition]

@@ -4,9 +4,9 @@
 
 OpenStreetlifting is an **open**, **collaborative** project building a **permanent** and **traceable** archive of all Streetlifting data, freely accessible to everyone.
 
-![CI Backend](https://github.com/openstreetlifting/openstreetlifting/actions/workflows/ci-backend.yaml/badge.svg)
-![CI Frontend](https://github.com/openstreetlifting/openstreetlifting/actions/workflows/ci-frontend.yaml/badge.svg)
-[![Release](https://img.shields.io/github/v/release/openstreetlifting/openstreetlifting)](https://openstreetlifting.org)
+![CI Backend](https://github.com/openstreethub/openstreetlifting/actions/workflows/ci-backend.yaml/badge.svg)
+![CI Frontend](https://github.com/openstreethub/openstreetlifting/actions/workflows/ci-frontend.yaml/badge.svg)
+[![Release](https://img.shields.io/github/v/release/openstreethub/openstreetlifting)](https://openstreetlifting.org)
 
 If you want to contribute data, or want to learn more about the project, please read the [book](https://docs.openstreetlifting.org)
 
@@ -33,7 +33,7 @@ cd backend && cargo run -p osl_importer --bin import -- competitions data/compet
 
 ## Contribute
 
-- [GitHub issues](https://github.com/openstreetlifting/openstreetlifting/issues)
+- [GitHub issues](https://github.com/openstreethub/openstreetlifting/issues)
 - [data contribution guide](https://docs.openstreetlifting.org/CONTRIBUTING_DATA.html).
 
 ## Corrections

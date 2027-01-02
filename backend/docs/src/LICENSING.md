@@ -13,7 +13,7 @@ happy.
 
 This covers the files in `backend/data/` and the data returned by the API,
 including calculated totals, placings and RIS scores. The full terms are in
-[LICENSE-DATA](https://github.com/openstreetlifting/openstreetlifting/blob/main/LICENSE-DATA).
+[LICENSE-DATA](https://github.com/openstreethub/openstreetlifting/blob/main/LICENSE-DATA).
 
 ### Credit
 
@@ -41,7 +41,7 @@ You can use, modify and share it under that licence's terms.
 
 AGPLv3 covers the repository outside `backend/data/`, except for third-party
 material with its own licence. The full terms are in
-[LICENSE](https://github.com/openstreetlifting/openstreetlifting/blob/main/LICENSE).
+[LICENSE](https://github.com/openstreethub/openstreetlifting/blob/main/LICENSE).
 
 ## Sources and third-party material
 

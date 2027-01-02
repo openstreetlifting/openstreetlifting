@@ -21,7 +21,7 @@ I will refuse any advertising or partnership that would harm the project.
 
 ## How to help
 
-If you have results from a competition that is not in the archive yet, you can open a pull request on [Github](https://github.com/openstreetlifting/openstreetlifting), see: [Contributing Data](./CONTRIBUTING_DATA.md). You can also contact me, see: [contact page](https://openstreetlifting.org/contact)
+If you have results from a competition that is not in the archive yet, you can open a pull request on [Github](https://github.com/openstreethub/openstreetlifting), see: [Contributing Data](./CONTRIBUTING_DATA.md). You can also contact me, see: [contact page](https://openstreetlifting.org/contact)
 
 ## Acknowledgments
 

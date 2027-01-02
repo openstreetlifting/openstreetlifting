@@ -31,7 +31,7 @@ pagination details so you can request the remaining pages.
 
 For available requests, filters and response fields, see the
 [API reference](https://api.openstreetlifting.org/swagger-ui/). You can also find
-the [OpenAPI specification](https://github.com/openstreetlifting/openstreetlifting/blob/main/backend/openapi.json)
+the [OpenAPI specification](https://github.com/openstreethub/openstreetlifting/blob/main/backend/openapi.json)
 on GitHub.
 
 ## Bulk download

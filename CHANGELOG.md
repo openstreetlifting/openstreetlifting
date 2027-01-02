@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.97.2](https://github.com/openstreethub/openstreetlifting/compare/v0.97.1...v0.97.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **data:** set missing AJIAL Streetlifting 2026 countries to Morocco ([bf055f4](https://github.com/openstreethub/openstreetlifting/commit/bf055f4f5a69612df55881e587111869169b61f0))
+
+## [0.97.1](https://github.com/openstreethub/openstreetlifting/compare/v0.97.0...v0.97.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* rename GitHub organization to openstreethub ([ba81d29](https://github.com/openstreethub/openstreetlifting/commit/ba81d294ebaeb866eb5ce3fb473e8e7ce57e8853))
+
+## [0.97.0](https://github.com/openstreethub/openstreetlifting/compare/v0.96.0...v0.97.0) (2026-12-29)
+
+
+### Features
+
+* **data:** import AJIAL Streetlifting 2026 ([#1197](https://github.com/openstreethub/openstreetlifting/issues/1197)) ([f370fef](https://github.com/openstreethub/openstreetlifting/commit/f370fef6ad7129ceb62dfc25768b261a61956edd))
+
+## [0.96.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.95.0...v0.96.0) (2026-12-28)
+
+
+### Features
+
+* **data:** import SLI Finale Nazionale Push & Pull 2026 ([#1195](https://github.com/openstreetlifting/openstreetlifting/issues/1195)) ([8757a79](https://github.com/openstreetlifting/openstreetlifting/commit/8757a7912d3f1fb99ecad6af9985048caa451bcf))
+* **data:** import SLI Finale Nazionale Street 4 2026 ([#1196](https://github.com/openstreetlifting/openstreetlifting/issues/1196)) ([a7f4475](https://github.com/openstreetlifting/openstreetlifting/commit/a7f447525327bf10f371f06ddd75b358c882faaa))
+
+
+### Bug Fixes
+
+* **deps:** update frontend dependencies ([#1193](https://github.com/openstreetlifting/openstreetlifting/issues/1193)) ([1ad085d](https://github.com/openstreetlifting/openstreetlifting/commit/1ad085d746d1fa4fa39fbcb20850e112ceea515a))
+
+## [0.95.0](https://github.com/openstreetlifting/openstreetlifting/compare/v0.94.2...v0.95.0) (2026-12-24)
+
+
+### Features
+
+* brand ([674100e](https://github.com/openstreetlifting/openstreetlifting/commit/674100ed23f2b9a2846bc29fbe3ea68fa1d6f9e2))
+* clean out brand old logos ([99d36a7](https://github.com/openstreetlifting/openstreetlifting/commit/99d36a7289e886c4a85232a49d49cf54bf3d20fc))
+* frontend static new DA ([3591fcd](https://github.com/openstreetlifting/openstreetlifting/commit/3591fcdd1f557c9260e5195adfd543cf8e519004))
+
 ## [0.94.2](https://github.com/openstreetlifting/openstreetlifting/compare/v0.94.1...v0.94.2) (2026-12-21)
 
 

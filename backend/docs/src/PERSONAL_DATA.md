@@ -40,7 +40,7 @@ record is used to detect later imports of matching names; changed spellings or
 identity fields may need additional checks.
 
 For commands and file formats, see the
-[athlete-data README](https://github.com/openstreetlifting/openstreetlifting/blob/main/backend/data/athletes/README.md).
+[athlete-data README](https://github.com/openstreethub/openstreetlifting/blob/main/backend/data/athletes/README.md).
 
 ## Earlier copies
 

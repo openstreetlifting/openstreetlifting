@@ -382,7 +382,7 @@
     <Button
       variant="outline"
       size="control"
-      href={`https://github.com/openstreetlifting/openstreetlifting/edit/main/backend/data/competitions/${editPath}`}
+      href={`https://github.com/openstreethub/openstreetlifting/edit/main/backend/data/competitions/${editPath}`}
       target="_blank"
       rel="noopener noreferrer"
       class="shrink-0 gap-2 text-secondary hover:text-ink"

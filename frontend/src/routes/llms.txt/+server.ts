@@ -33,7 +33,7 @@ Pages use /en, /fr, /de, /it, or /pl prefixes. Athlete pages live at /en/athlete
 - [API reference](https://api.openstreetlifting.org/swagger-ui/): public JSON API behind the site
 - [Documentation](https://docs.openstreetlifting.org/): how the archive is built, the data format and how to contribute
 - [Licensing](https://docs.openstreetlifting.org/LICENSING.html): terms for reusing the data and the code
-- [Source and data files](https://github.com/openstreetlifting/openstreetlifting)
+- [Source and data files](https://github.com/openstreethub/openstreetlifting)
 `;
 
   return new Response(body, {

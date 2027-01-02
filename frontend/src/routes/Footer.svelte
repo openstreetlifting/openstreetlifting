@@ -42,7 +42,7 @@
           {/if}
           {#if buildInfo.version}
             <a
-              href="https://github.com/openstreetlifting/openstreetlifting/releases/tag/v{buildInfo.version}"
+              href="https://github.com/openstreethub/openstreetlifting/releases/tag/v{buildInfo.version}"
               target="_blank"
               rel="noopener noreferrer"
               class="transition-colors hover:text-ink"
@@ -56,7 +56,7 @@
             {/if}
 
             <a
-              href="https://github.com/openstreetlifting/openstreetlifting/commit/{buildInfo.sha}"
+              href="https://github.com/openstreethub/openstreetlifting/commit/{buildInfo.sha}"
               target="_blank"
               rel="noopener noreferrer"
               class="transition-colors hover:text-ink"
@@ -68,7 +68,7 @@
           {/if}
         </span>
         <a
-          href="https://github.com/openstreetlifting"
+          href="https://github.com/openstreethub"
           target="_blank"
           rel="noopener noreferrer"
           class={ICON}
