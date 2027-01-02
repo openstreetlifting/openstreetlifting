@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Moscow Region Cup"
+name = "Moscow Region Cup Pull-Up"
 start_date = "2019-04-06"
 city = "Chekhov"
 country = "RU"

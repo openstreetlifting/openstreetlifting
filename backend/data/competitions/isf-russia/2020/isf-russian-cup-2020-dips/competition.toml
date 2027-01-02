@@ -6,7 +6,7 @@ sources = [
 ]
 
 [competition]
-name = "Russian Cup"
+name = "Russian Cup Dips"
 start_date = "2020-11-07"
 end_date = "2020-11-08"
 city = "Moscow"

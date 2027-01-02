@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = '"Strength of Spirit" Tournament'
+name = '"Strength of Spirit" Tournament Classic'
 start_date = "2026-04-26"
 city = "Arzamas"
 country = "RU"

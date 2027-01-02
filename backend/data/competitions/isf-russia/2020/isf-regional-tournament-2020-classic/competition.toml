@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Regional Tournament"
+name = "Regional Tournament Classic"
 start_date = "2020-10-04"
 city = "Omsk"
 country = "RU"

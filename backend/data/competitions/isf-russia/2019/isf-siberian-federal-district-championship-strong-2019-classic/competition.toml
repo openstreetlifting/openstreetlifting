@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = 'Siberian Federal District Championship "Strong Siberia"'
+name = 'Siberian Federal District Championship "Strong Siberia" Classic'
 start_date = "2019-07-27"
 city = "Berdsk"
 country = "RU"

@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Moscow Region Cup"
+name = "Moscow Region Cup Classic"
 start_date = "2020-03-14"
 city = "Reutov"
 country = "RU"

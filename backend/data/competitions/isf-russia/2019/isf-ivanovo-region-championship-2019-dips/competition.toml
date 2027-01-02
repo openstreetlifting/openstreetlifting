@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Ivanovo Region Championship"
+name = "Ivanovo Region Championship Dips"
 start_date = "2019-09-08"
 city = "Ivanovo"
 country = "RU"

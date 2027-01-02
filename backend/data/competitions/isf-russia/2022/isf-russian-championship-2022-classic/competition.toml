@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Russian Championship"
+name = "Russian Championship Classic"
 start_date = "2022-05-07"
 end_date = "2022-05-08"
 city = "Moscow"

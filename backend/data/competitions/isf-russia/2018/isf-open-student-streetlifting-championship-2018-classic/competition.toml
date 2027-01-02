@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Open Student Streetlifting Championship"
+name = "Open Student Streetlifting Championship Classic"
 start_date = "2018-05-27"
 city = "Novosibirsk"
 country = "RU"

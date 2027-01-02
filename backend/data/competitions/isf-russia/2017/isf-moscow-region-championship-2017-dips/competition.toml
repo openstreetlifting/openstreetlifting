@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Moscow Region Championship"
+name = "Moscow Region Championship Dips"
 start_date = "2017-08-19"
 city = "Chekhov"
 country = "RU"

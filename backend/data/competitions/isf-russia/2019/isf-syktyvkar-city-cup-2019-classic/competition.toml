@@ -5,7 +5,7 @@ sources = [
 ]
 
 [competition]
-name = "Syktyvkar City Cup"
+name = "Syktyvkar City Cup Classic"
 start_date = "2019-05-12"
 city = "Syktyvkar"
 country = "RU"
